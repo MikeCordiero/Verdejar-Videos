@@ -14,3 +14,4 @@
 | 2026-11-27 | brown-tips-on-houseplant-leaves | sintoma | planta-fala | Brown tips?! I'm not dying, I'm telling you something! |
 | 2026-11-28 | how-to-force-hyacinth-bulbs-for-christmas | erros | segredo | Hyacinths at Christmas?! The secret is a fake winter! |
 | 2026-11-29 | how-often-to-water-aloe-vera | erros | erro | Stop giving your aloe vera sips! Do this instead! |
+| 2026-11-29 | living-alternatives-to-a-cut-christmas-tree | lista | lista | Tree in the bin by January?! Try these 4! |

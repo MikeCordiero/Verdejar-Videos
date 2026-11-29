@@ -1,0 +1,30 @@
+{
+  "artigo": {
+    "endereco": "living-alternatives-to-a-cut-christmas-tree",
+    "titulo": "Living alternatives to a cut Christmas tree",
+    "planta": "Italian cypress"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "4 Christmas trees with roots",
+  "natal": true,
+  "planta": {
+    "forma": "arvore",
+    "vaso": "terracota"
+  },
+  "pronuncia": {
+    "Norfolk": "NOR-fuk"
+  },
+  "legenda": "A Christmas tree with roots doesn't end up by the bins in January. A potted spruce, a rosemary cone, an Italian cypress or a Norfolk Island pine: each one wants a different home.",
+  "beats": [
+    {"texto": "Tree in the bin by January?! Try these 4!", "cena": "triste", "enfase": ["bin"], "choque": true},
+    {"texto": "Good news! A tree with roots keeps growing after Christmas.", "cena": "calma", "enfase": ["roots"]},
+    {"texto": "The potted spruce. The classic, for a short stay indoors.", "cena": "item", "item": {"nome": "Potted spruce", "forma": "arvore", "vaso": "terracota"}, "enfase": ["short"]},
+    {"texto": "The rosemary cone. Small, for a sunny windowsill.", "cena": "item", "item": {"nome": "Rosemary cone", "forma": "arvore", "vaso": "verde"}, "enfase": ["sunny"]},
+    {"texto": "The Italian cypress. Decorate it outside, on a sunny balcony.", "cena": "item", "item": {"nome": "Italian cypress", "forma": "arvore", "vaso": "creme"}, "enfase": ["outside,"]},
+    {"texto": "And the one that stays all year?! The Norfolk Island pine.", "cena": "item", "item": {"nome": "Norfolk pine", "forma": "arvore", "vaso": "azul"}, "enfase": ["all", "year?!"], "choque": true},
+    {"texto": "It's a houseplant. Give it a bright window.", "cena": "feliz", "enfase": ["bright"]},
+    {"texto": "Every tree is different. There's an app that helps you care for yours.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
