@@ -1,0 +1,20 @@
+{
+  "artigo": {"endereco": "how-often-to-water-aloe-vera", "titulo": "How often should you water aloe vera?", "planta": "Aloe vera"},
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Stop sipping your aloe",
+  "natal": false,
+  "planta": {"forma": "espada", "vaso": "terracota"},
+  "legenda": "Aloe vera stores water in its leaves and hates wet roots. Skip the little sips: wait until the compost is dry, then water thoroughly and let it drain.",
+  "beats": [
+    {"texto": "Stop giving your aloe vera sips! Do this instead!", "cena": "copo", "enfase": ["sips!"], "choque": true},
+    {"texto": "Relax! Aloe stores water in its thick leaves.", "cena": "calma", "enfase": ["leaves."]},
+    {"texto": "What it can't cope with is wet roots.", "cena": "afogar", "enfase": ["wet"], "choque": true},
+    {"texto": "So forget the calendar.", "cena": "calendario", "enfase": ["calendar."]},
+    {"texto": "Push a finger into the compost. Still damp?! Wait.", "cena": "dedo", "seco": false, "enfase": ["Wait."]},
+    {"texto": "Dry right down?! Soak it until water runs out.", "cena": "regar", "enfase": ["Soak"]},
+    {"texto": "And in winter, water far less.", "cena": "frio", "enfase": ["less."]},
+    {"texto": "Every aloe is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
