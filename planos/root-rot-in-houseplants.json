@@ -1,0 +1,81 @@
+{
+  "artigo": {
+    "endereco": "root-rot-in-houseplants",
+    "titulo": "Root rot in houseplants: signs and how to save the plant",
+    "planta": "Monstera"
+  },
+  "modelo": "sintoma",
+  "padrao": "erro",
+  "titulo": "Drooping in wet soil?",
+  "natal": false,
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "terracota"
+  },
+  "legenda": "A plant drooping in damp compost is often a root problem, not thirst. Firm, pale roots are healthy; dark, mushy ones are rotting.",
+  "beats": [
+    {
+      "texto": "Drooping in wet soil?! Don't water it again!",
+      "cena": "afogar",
+      "enfase": [
+        "wet"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! It might be the roots, not thirst.",
+      "cena": "calma",
+      "enfase": [
+        "roots,"
+      ]
+    },
+    {
+      "texto": "Rotten roots can't drink, so it droops like it's thirsty.",
+      "cena": "triste",
+      "enfase": [
+        "Rotten"
+      ]
+    },
+    {
+      "texto": "Check the soil first. Still damp?! Look at the roots.",
+      "cena": "dedo",
+      "seco": false,
+      "enfase": [
+        "damp?!"
+      ]
+    },
+    {
+      "texto": "Firm and pale is healthy. Dark and mushy is rot.",
+      "cena": "afogar",
+      "enfase": [
+        "mushy"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Cut away the rot. Repot in fresh compost.",
+      "cena": "feliz",
+      "enfase": [
+        "fresh"
+      ]
+    },
+    {
+      "texto": "Then water far less, only once the top is dry.",
+      "cena": "regar",
+      "enfase": [
+        "less,"
+      ]
+    },
+    {
+      "texto": "Every plant drinks differently. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
