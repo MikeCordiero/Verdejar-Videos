@@ -15,3 +15,4 @@
 | 2026-11-28 | how-to-force-hyacinth-bulbs-for-christmas | erros | segredo | Hyacinths at Christmas?! The secret is a fake winter! |
 | 2026-11-29 | how-often-to-water-aloe-vera | erros | erro | Stop giving your aloe vera sips! Do this instead! |
 | 2026-11-29 | living-alternatives-to-a-cut-christmas-tree | lista | lista | Tree in the bin by January?! Try these 4! |
+| 2026-11-30 | how-to-care-for-a-zz-plant | erros | mito | Your ZZ plant isn't indestructible! 3 mistakes kill it! |

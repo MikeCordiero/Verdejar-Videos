@@ -1,0 +1,20 @@
+{
+  "artigo": {"endereco": "how-to-care-for-a-zz-plant", "titulo": "How to care for a ZZ plant?", "planta": "ZZ plant"},
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "3 mistakes that kill a ZZ",
+  "natal": false,
+  "planta": {"forma": "espada", "vaso": "creme"},
+  "legenda": "A ZZ plant forgives drought, not soggy soil. What kills it is too much care: wait until the soil is dry right down, then water and empty the saucer.",
+  "beats": [
+    {"texto": "Your ZZ plant isn't indestructible! 3 mistakes kill it!", "cena": "triste", "enfase": ["indestructible!"], "choque": true},
+    {"texto": "Relax! It just needs less care than you think.", "cena": "calma", "enfase": ["less"]},
+    {"texto": "Mistake one: watering by routine.", "cena": "calendario", "enfase": ["routine."]},
+    {"texto": "Mistake two: a pot that's too big. The soil stays wet.", "cena": "triste", "enfase": ["too big."]},
+    {"texto": "And the worst one?! A saucer full of water, soaking the roots.", "cena": "afogar", "enfase": ["saucer"], "choque": true},
+    {"texto": "The fix?! Wait until the soil is dry right down.", "cena": "dedo", "seco": true, "enfase": ["dry"]},
+    {"texto": "Then water until it runs out, and empty the saucer.", "cena": "regar", "enfase": ["empty"]},
+    {"texto": "Every ZZ is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
