@@ -1,0 +1,21 @@
+{
+  "artigo": {"endereco": "pink-jasmine-not-flowering-or-drying-out", "titulo": "Why is my pink jasmine not flowering or drying out?", "planta": "Pink jasmine"},
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "No flowers on your jasmine?",
+  "natal": true,
+  "planta": {"forma": "flor", "vaso": "rosa", "corFlor": "branco"},
+  "legenda": "A pink jasmine with no buds usually had a warm or dim autumn, or was pruned too late. Crispy leaves point to dry air from the heating or thirsty compost.",
+  "beats": [
+    {"texto": "Why won't your pink jasmine flower?! Here's the fix!", "cena": "triste", "enfase": ["flower?!"], "choque": true},
+    {"texto": "Don't panic! It's telling you what it's missing.", "cena": "calma", "enfase": ["missing."]},
+    {"texto": "A warm autumn. It needs cool nights to make buds.", "cena": "ar-seco", "enfase": ["cool"]},
+    {"texto": "A dim corner. It wants a bright window.", "cena": "pouca-luz", "enfase": ["bright"]},
+    {"texto": "And pruned after summer?! The buds go with it.", "cena": "triste", "enfase": ["after summer?!"], "choque": true},
+    {"texto": "Crispy leaves?! That's dry air from the heating.", "cena": "ar-seco", "enfase": ["Crispy"]},
+    {"texto": "So check the soil first.", "cena": "dedo", "seco": true, "enfase": ["soil"]},
+    {"texto": "Water deeply when it starts to dry, and empty the saucer.", "cena": "regar", "enfase": ["deeply"]},
+    {"texto": "Every jasmine is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
