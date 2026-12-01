@@ -1,4 +1,4 @@
-// Rede de segurança do bot do «Comment APP» (o imediato é o worker/, avisado pela Meta).
+// O bot do «Comment APP» (corre de 15 em 15 minutos: ver .github/workflows/responder.yml).
 // A quem comenta APP num Reel (Instagram ou Facebook), manda por
 // mensagem privada a ligação da app, e responde ao comentário para se ver que foi tratado.
 // Uso: node scripts/responder.mjs        (REAL=1 para enviar; sem isso só mostra o que faria)
@@ -42,10 +42,8 @@ async function tratar(rede, c, eu) {
   if (feitos.has(c.id) || !PALAVRA.test(c.text || c.message || '')) return;
   if (eu && (c.username === eu || c.from?.id === FB_PAGE_ID)) return;           // os nossos próprios comentários
   if (!recente(c.timestamp || c.created_time, JANELA_H)) { feitos.add(c.id); return; }  // fora da janela da Meta
-  // O bot imediato (worker/) já pode ter respondido: se houver resposta nossa ao comentário, está feito.
-  if (rede === 'instagram' && ig?.username) {
-    try { const rs = await get(`/${c.id}/replies?fields=username`); if ((rs.data || []).some((x) => x.username === ig.username)) { feitos.add(c.id); return; } } catch {}
-  }
+  // Envia-se sempre, a cada comentário APP novo, mesmo que já haja uma resposta nossa ao
+  // comentário ou que a pessoa já tenha falado connosco (decisão do Miguel, dezembro de 2026).
   console.log(`${rede}: comentário ${c.id} («${(c.text || c.message || '').slice(0, 40)}»)`);
   if (!REAL) return;
   try {
