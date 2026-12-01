@@ -3,7 +3,8 @@
 # 1. «fazer»: quando um plano novo (planos/<endereco>.json) entra no main, valida-o, gera a
 #    voz (Kokoro, sempre a mesma voz feminina), anima e renderiza o MP4, e põe-no numa
 #    pré-release «video-<endereco>» para se ver no telemóvel.
-# 2. «publicar»: publica logo o Reel no Facebook e no Instagram (decisão do Miguel, novembro
+# 2. «publicar»: publica logo o Reel no Instagram — só lá: o Facebook deixou de receber os
+#    vídeos (decisão do Miguel, dezembro de 2026) — (decisão do Miguel, novembro
 #    de 2026: os vídeos já saem bem, deixou de os aprovar um a um). Para voltar a aprovar
 #    antes de publicar, repõe `environment: publicacao` no job «publicar».
 #
@@ -115,7 +116,7 @@ jobs:
             gh release delete "video-$e" --yes --cleanup-tag 2>/dev/null || true
             gh release create "video-$e" "saida/$e/video.mp4#$e.mp4" --prerelease \
               --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" \
-              --notes "Feito; a publicar no Facebook e no Instagram." \
+              --notes "Feito; a publicar no Instagram." \
               --target "${GITHUB_SHA}"
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
@@ -147,7 +148,7 @@ jobs:
         with:
           name: videos
           path: saida
-      - name: Publicar no Facebook e no Instagram
+      - name: Publicar no Instagram
         env:
           ENDERECOS: ${{ needs.fazer.outputs.enderecos }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -159,5 +160,5 @@ jobs:
           for e in $ENDERECOS; do
             export VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4"
             node scripts/publicar.mjs "saida/$e/plano.json" "saida/$e/video.mp4"
-            gh release edit "video-$e" --prerelease=false --notes "Publicado no Facebook e no Instagram em $(date -u +%F)."
+            gh release edit "video-$e" --prerelease=false --notes "Publicado no Instagram em $(date -u +%F)."
           done
