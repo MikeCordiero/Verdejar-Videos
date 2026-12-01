@@ -1,0 +1,21 @@
+{
+  "artigo": {"endereco": "monstera-aerial-roots", "titulo": "Monstera aerial roots: can you cut them off?", "planta": "Monstera"},
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Cut monstera aerial roots?",
+  "natal": false,
+  "planta": {"forma": "folhagem", "vaso": "terracota"},
+  "legenda": "Aerial roots are how a monstera grips and climbs, not a sign of trouble. Guide them to a moss pole, tuck them into the soil, or simply leave them.",
+  "beats": [
+    {"texto": "Cut your monstera's aerial roots?! Try these 3 instead!", "cena": "triste", "enfase": ["aerial roots?!"], "choque": true},
+    {"texto": "Relax! Those roots aren't a sign of trouble.", "cena": "calma", "enfase": ["Relax!"]},
+    {"texto": "Your monstera is a climber. The roots help it grip.", "cena": "feliz", "enfase": ["climber."]},
+    {"texto": "One: a moss pole. Guide the roots to it.", "cena": "feliz", "enfase": ["moss pole."]},
+    {"texto": "Two: tuck them into the soil. They take root.", "cena": "dedo", "seco": false, "enfase": ["soil."]},
+    {"texto": "Three: just leave them. It's only about looks.", "cena": "calma", "enfase": ["leave"]},
+    {"texto": "But mushy, smelly roots?! That's too much water.", "cena": "afogar", "enfase": ["mushy,"], "choque": true},
+    {"texto": "Check the soil before you water again.", "cena": "dedo", "seco": true, "enfase": ["check"]},
+    {"texto": "Every monstera is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

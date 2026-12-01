@@ -18,3 +18,4 @@
 | 2026-11-30 | how-to-care-for-a-zz-plant | erros | mito | Your ZZ plant isn't indestructible! 3 mistakes kill it! |
 | 2026-11-30 | pink-jasmine-not-flowering-or-drying-out | sintoma | pergunta | Why won't your pink jasmine flower?! Here's the fix! |
 | 2026-11-30 | root-rot-in-houseplants | sintoma | erro | Drooping in wet soil?! Don't water it again! |
+| 2026-12-01 | monstera-aerial-roots | erros | pergunta | Cut your monstera's aerial roots?! Try these 3 instead! |
