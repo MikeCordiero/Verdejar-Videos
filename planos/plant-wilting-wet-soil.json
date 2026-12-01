@@ -1,0 +1,28 @@
+{
+  "artigo": {
+    "endereco": "plant-wilting-wet-soil",
+    "titulo": "Why is my plant wilting when the soil is wet?",
+    "planta": "Peace lily"
+  },
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "Wilting in wet soil? 4 reasons",
+  "natal": false,
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "branco"
+  },
+  "legenda": "A plant wilting in wet compost is rarely thirsty: something is stopping the roots from drinking. Find the cause before you reach for the watering can.",
+  "beats": [
+    {"texto": "4 reasons your plant wilts in wet soil!", "cena": "triste", "enfase": ["wet"], "choque": true},
+    {"texto": "Don't panic! It's not thirst, so don't water again.", "cena": "calma", "enfase": ["thirst,"]},
+    {"texto": "One: roots without air. Soggy soil suffocates them.", "cena": "afogar", "enfase": ["air."]},
+    {"texto": "Two: heat. It droops in the afternoon and lifts at night.", "cena": "sol-forte", "enfase": ["heat."]},
+    {"texto": "Three: cold draughts from a window or a door.", "cena": "frio", "enfase": ["cold"]},
+    {"texto": "And the sneaky one?! Too much fertiliser. The salts burn the roots.", "cena": "triste", "enfase": ["fertiliser."], "choque": true},
+    {"texto": "Check the soil first. Still damp?! Fix the cause, not the water.", "cena": "dedo", "seco": false, "enfase": ["cause,"]},
+    {"texto": "Every plant drinks differently. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

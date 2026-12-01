@@ -20,3 +20,4 @@
 | 2026-11-30 | root-rot-in-houseplants | sintoma | erro | Drooping in wet soil?! Don't water it again! |
 | 2026-12-01 | monstera-aerial-roots | erros | pergunta | Cut your monstera's aerial roots?! Try these 3 instead! |
 | 2026-12-01 | christmas-plants-that-last-all-year | lista | mito | Christmas plants die in January?! Not these 4! |
+| 2026-12-01 | plant-wilting-wet-soil | sintoma | lista | 4 reasons your plant wilts in wet soil! |
