@@ -114,7 +114,11 @@ jobs:
             node scripts/montar.mjs "saida/$e"
             cp "planos/$e.json" "saida/$e/plano.json"
             gh release delete "video-$e" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "video-$e" "saida/$e/video.mp4#$e.mp4" --prerelease \
+            # O ficheiro da release tem de se chamar <endereco>.mp4: é esse o endereço que o
+            # «publicar» dá ao Instagram (VIDEO_URL). Com «video.mp4#$e.mp4» o «#» só mudava o
+            # rótulo, o ficheiro ficava «video.mp4» e o endereço dava 404.
+            cp "saida/$e/video.mp4" "saida/$e/$e.mp4"
+            gh release create "video-$e" "saida/$e/$e.mp4" --prerelease \
               --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" \
               --notes "Feito; a publicar no Instagram." \
               --target "${GITHUB_SHA}"

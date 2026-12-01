@@ -101,10 +101,12 @@ async function reelInstagram() {
   const pag = await graph(`/${FB_PAGE_ID}?fields=instagram_business_account&access_token=${encodeURIComponent(FB_PAGE_TOKEN)}`);
   const ig = pag.instagram_business_account?.id;
   if (!ig) { console.log('A página não tem Instagram profissional ligado: não publico no Instagram.'); return null; }
-  // O envio direto às vezes falha do lado da Meta (ProcessingFailedError): tenta-se três vezes,
-  // com um minuto entre cada, e depois pelo endereço público do vídeo, se houver.
-  const tentativas = [() => tentarDireto(ig), () => tentarDireto(ig), () => tentarDireto(ig)];
-  if (VIDEO_URL) tentativas.push(() => tentarPorEndereco(ig));
+  // O envio direto às vezes falha do lado da Meta (ProcessingFailedError, 2207076), e quando
+  // falha costuma falhar as três vezes seguidas. Por isso alterna-se com o envio pelo endereço
+  // público do vídeo (a release), que a Meta vai buscar ela própria; um minuto entre cada.
+  const direto = () => tentarDireto(ig);
+  const porEndereco = () => tentarPorEndereco(ig);
+  const tentativas = VIDEO_URL ? [direto, porEndereco, direto, porEndereco] : [direto, direto, direto];
   let id = null, ultimo;
   for (const [n, tentar] of tentativas.entries()) {
     try { id = await tentar(); break; }
