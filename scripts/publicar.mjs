@@ -1,4 +1,6 @@
-// Publica um vídeo como Reel na página do Facebook e no Instagram ligado a ela.
+// Publica um vídeo como Reel no Instagram ligado à página do Facebook. Só no Instagram:
+// o Facebook deixou de receber os vídeos (decisão do Miguel, dezembro de 2026; a página fica
+// com as publicações dos artigos, do Rega-WEB). `reelFacebook` fica para o dia em que voltem.
 // Uso: node scripts/publicar.mjs <plano.json> <video.mp4>
 // Precisa de FB_PAGE_ID e FB_PAGE_TOKEN (o token da PÁGINA, o mesmo do Rega-WEB).
 // O vídeo sobe direto do runner para a Meta (upload "resumable"): não precisa de endereço público.
@@ -120,7 +122,7 @@ async function reelInstagram() {
 
 await confirmarPagina();
 console.log(`A publicar: ${plano.artigo.titulo}\n---\n${legenda}\n---`);
-if (SO_INSTAGRAM) console.log('Só Instagram: o Facebook fica como está.');
-else await reelFacebook();
+// Só Instagram (dezembro de 2026). O SO_INSTAGRAM já não muda nada: fica aceite para não partir o fluxo.
+void SO_INSTAGRAM;
 try { await reelInstagram(); }
-catch (err) { console.error(`${SO_INSTAGRAM ? 'O' : 'O Facebook publicou, mas o'} Instagram falhou: ${err.message}`); process.exit(1); }
+catch (err) { console.error(`O Instagram falhou: ${err.message}`); process.exit(1); }

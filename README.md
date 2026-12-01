@@ -2,7 +2,7 @@
 
 Cada artigo novo do Caderno (verdejarapp.com/journal) ganha um vídeo vertical de 15–45 s,
 no estilo mostarda e pincel da marca, com a voz feminina de sempre e legendas palavra a
-palavra, publicado como Reel no Facebook e no Instagram.
+palavra, publicado como Reel no Instagram (desde dezembro de 2026, já não no Facebook).
 
 ```
 tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →  Reels
