@@ -1,13 +1,19 @@
-# O bot do «Comment APP»: de 5 em 5 minutos, manda a ligação da app por mensagem a quem
+# O bot do «Comment APP»: de 15 em 15 minutos, manda a ligação da app por mensagem a quem
 # comentou APP num Reel (Instagram e Facebook) e responde ao comentário.
 # Só corre com a variável BOT_ATIVO = true (Settings → Secrets and variables → Actions →
 # Variables), depois de a app da Meta ter as permissões de mensagens (ver README).
 # À mão (Run workflow), com «enviar» desligado, só mostra o que faria.
 name: responder
 
+#
+# Porquê um ciclo e não um cron de 15 minutos: o GitHub atrasa muito os crons frequentes (o de
+# 5 minutos corria, na prática, de 8 em 8 horas). Por isso cada execução fica viva quase 6 horas
+# (o máximo de um job) e corre o bot de 15 em 15 minutos; o cron de hora a hora só serve para
+# arrancar uma nova quando a anterior acaba (o «concurrency» não deixa correr duas). O repositório
+# é público: os minutos do GitHub Actions não se pagam.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       enviar:
@@ -26,24 +32,36 @@ jobs:
   responder:
     if: vars.BOT_ATIVO == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Responder aos comentários
+      - name: Responder aos comentários, de 15 em 15 minutos
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           REAL: ${{ (github.event_name == 'schedule' || inputs.enviar) && '1' || '0' }}
           BOT_FACEBOOK: ${{ vars.BOT_FACEBOOK }}
-        run: node scripts/responder.mjs
-      - name: Guardar quem já recebeu
-        if: always()
+          # À mão corre uma vez só; agendado, fica em ciclo até perto das 6 horas.
+          CICLO: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: |
-          if [ -n "$(git status --porcelain estado)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add estado && git commit -q -m "Bot: comentários respondidos" && git push -q
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          guardar() {
+            if [ -n "$(git status --porcelain estado)" ]; then
+              git add estado && git commit -q -m "Bot: comentários respondidos"
+              git pull -q --rebase && git push -q || echo "Não consegui guardar o estado agora; fica para a próxima volta."
+            fi
+          }
+          fim=$(( $(date +%s) + 5*3600 + 40*60 ))
+          falhas=0
+          while :; do
+            node scripts/responder.mjs || falhas=$((falhas + 1))
+            guardar
+            [ "$CICLO" = 1 ] || break
+            [ $(( $(date +%s) + 15*60 )) -lt "$fim" ] || break
+            sleep 900
+          done
+          [ "$falhas" = 0 ] || { echo "$falhas voltas com erros (ver acima)."; exit 1; }

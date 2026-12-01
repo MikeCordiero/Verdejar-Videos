@@ -65,13 +65,13 @@ Abrir `saida/rega/video.html` no browser também mostra o vídeo (com som e em l
 
 ## O bot do «Comment APP»
 
-O bot corre no GitHub (fluxo `responder`, de 5 em 5 minutos, com `BOT_ATIVO` = `true`).
+O bot corre no GitHub (fluxo `responder`, de 15 em 15 minutos, com `BOT_ATIVO` = `true`).
 **Por fazer, mais tarde:** a resposta imediata, com um pequeno serviço no Cloudflare avisado
 pela Meta (webhook de comentários). Já esteve escrito e foi retirado até haver tempo para o
 ligar: recupera-se do histórico com `git show 248b19a:worker/bot.js` (e `worker/wrangler.toml`,
 `.github/workflows/bot.yml` no mesmo commit), que também têm os passos de ligação.
 
-O fluxo `responder` (de 5 em 5 minutos) procura nos Reels dos últimos 30 dias comentários
+O fluxo `responder` (de 15 em 15 minutos, num ciclo de quase 6 horas por execução, porque o GitHub atrasava os crons frequentes) procura nos Reels dos últimos 30 dias comentários
 com «APP», manda a quem comentou uma mensagem privada com a ligação da App Store e responde
 ao comentário («Sent! Check your messages 📩»). Cada comentário só recebe uma vez
 (`estado/respondidos.json`). A Meta só deixa responder em privado até 7 dias depois do
