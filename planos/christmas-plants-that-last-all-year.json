@@ -1,0 +1,33 @@
+{
+  "artigo": {
+    "endereco": "christmas-plants-that-last-all-year",
+    "titulo": "Christmas plants that last all year",
+    "planta": "Christmas cactus"
+  },
+  "modelo": "lista",
+  "padrao": "mito",
+  "titulo": "4 Christmas plants that last",
+  "natal": true,
+  "planta": {
+    "forma": "cato",
+    "vaso": "terracota",
+    "corFlor": "rosa"
+  },
+  "pronuncia": {
+    "kalanchoe": "kal-un-KOH-ee",
+    "guzmania": "guz-MAY-nee-uh",
+    "anthurium": "an-THOO-ree-um"
+  },
+  "legenda": "Plenty of Christmas plants end up in the bin in January, and it doesn't have to be that way. A Christmas cactus, a kalanchoe, a guzmania and an anthurium can keep going long after the holidays.",
+  "beats": [
+    {"texto": "Christmas plants die in January?! Not these 4!", "cena": "triste", "enfase": ["January?!"], "choque": true},
+    {"texto": "Good news! What you do after the holidays keeps them going.", "cena": "calma", "enfase": ["after"]},
+    {"texto": "The Christmas cactus. It can live for decades.", "cena": "item", "item": {"nome": "Christmas cactus", "forma": "cato", "vaso": "terracota", "corFlor": "rosa"}, "enfase": ["decades."]},
+    {"texto": "The kalanchoe. Give it long, dark nights and it blooms again.", "cena": "item", "item": {"nome": "Kalanchoe", "forma": "flor", "vaso": "creme", "corFlor": "laranja"}, "enfase": ["dark"]},
+    {"texto": "The guzmania. It flowers once, but leaves pups behind.", "cena": "item", "item": {"nome": "Guzmania", "forma": "flor", "vaso": "verde", "corFlor": "vermelho", "bracteas": true}, "enfase": ["pups"]},
+    {"texto": "And the one that flowers beyond December?! The anthurium.", "cena": "item", "item": {"nome": "Anthurium", "forma": "flor", "vaso": "azul", "corFlor": "vermelho"}, "enfase": ["beyond", "December?!"], "choque": true},
+    {"texto": "Bright light, no direct sun, and it flowers again.", "cena": "feliz", "enfase": ["Bright"]},
+    {"texto": "Every plant is different. There's an app that helps you keep yours.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
