@@ -21,3 +21,4 @@
 | 2026-12-01 | monstera-aerial-roots | erros | pergunta | Cut your monstera's aerial roots?! Try these 3 instead! |
 | 2026-12-01 | christmas-plants-that-last-all-year | lista | mito | Christmas plants die in January?! Not these 4! |
 | 2026-12-01 | plant-wilting-wet-soil | sintoma | lista | 4 reasons your plant wilts in wet soil! |
+| 2026-12-02 | how-to-care-for-a-rubber-plant | erros | erro | Rubber plant dropping leaves?! Stop doing these 3 things! |

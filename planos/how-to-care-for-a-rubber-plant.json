@@ -1,0 +1,21 @@
+{
+  "artigo": {"endereco": "how-to-care-for-a-rubber-plant", "titulo": "How to care for a rubber plant (Ficus elastica)?", "planta": "Rubber plant"},
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "3 rubber plant mistakes",
+  "natal": false,
+  "planta": {"forma": "folhagem", "vaso": "terracota"},
+  "legenda": "A rubber plant looks tough, but dark corners, cold draughts and watering by the calendar make it drop leaves. Give it bright light and check the soil before you water.",
+  "beats": [
+    {"texto": "Rubber plant dropping leaves?! Stop doing these 3 things!", "cena": "triste", "enfase": ["dropping", "3"], "choque": true},
+    {"texto": "Relax! It's tough, but it's telling you something.", "cena": "calma", "enfase": ["telling"]},
+    {"texto": "Mistake one: a dark corner. It drops old leaves.", "cena": "pouca-luz", "enfase": ["dark"]},
+    {"texto": "Mistake two: cold draughts and icy windows.", "cena": "frio", "enfase": ["cold"]},
+    {"texto": "And the worst one?! Watering by the calendar.", "cena": "calendario", "enfase": ["calendar."], "choque": true},
+    {"texto": "Too much water rots the roots.", "cena": "afogar", "enfase": ["rots"]},
+    {"texto": "The fix?! Wait until the top layer of soil is dry.", "cena": "dedo", "seco": true, "enfase": ["dry."]},
+    {"texto": "Then water until it runs out, and empty the saucer.", "cena": "regar", "enfase": ["empty"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
