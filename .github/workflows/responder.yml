@@ -9,7 +9,9 @@ name: responder
 # Porquê um ciclo e não um cron de 15 minutos: o GitHub atrasa muito os crons frequentes (o de
 # 5 minutos corria, na prática, de 8 em 8 horas). Por isso cada execução fica viva quase 6 horas
 # (o máximo de um job) e corre o bot de 15 em 15 minutos; o cron de hora a hora só serve para
-# arrancar uma nova quando a anterior acaba (o «concurrency» não deixa correr duas). O repositório
+# arrancar uma nova se a corrente se perder. Na prática o GitHub só lança o cron uma ou duas
+# vezes por dia, por isso cada ciclo, ao acabar, lança o seguinte (passo «Lançar o ciclo
+# seguinte»); o «concurrency» não deixa correr dois. O repositório
 # é público: os minutos do GitHub Actions não se pagam.
 on:
   schedule:
@@ -20,9 +22,15 @@ on:
         description: 'Enviar mesmo (desligado = só mostra o que faria)'
         type: boolean
         default: false
+      ciclo:
+        description: 'Ficar em ciclo (de 15 em 15 minutos, quase 6 horas) e lançar o seguinte no fim'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  # Para cada ciclo lançar o seguinte (workflow_dispatch).
+  actions: write
 
 concurrency:
   group: responder
@@ -42,10 +50,10 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
-          REAL: ${{ (github.event_name == 'schedule' || inputs.enviar) && '1' || '0' }}
+          REAL: ${{ (github.event_name == 'schedule' || inputs.enviar || inputs.ciclo) && '1' || '0' }}
           BOT_FACEBOOK: ${{ vars.BOT_FACEBOOK }}
           # À mão corre uma vez só; agendado, fica em ciclo até perto das 6 horas.
-          CICLO: ${{ github.event_name == 'schedule' && '1' || '0' }}
+          CICLO: ${{ (github.event_name == 'schedule' || inputs.ciclo) && '1' || '0' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,3 +73,9 @@ jobs:
             sleep 900
           done
           [ "$falhas" = 0 ] || { echo "$falhas voltas com erros (ver acima)."; exit 1; }
+      - name: Lançar o ciclo seguinte
+        # Só enquanto o bot estiver ligado (BOT_ATIVO): desligá-lo também pára a corrente.
+        if: always() && vars.BOT_ATIVO == 'true' && (github.event_name == 'schedule' || inputs.ciclo)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run responder.yml --repo "$GITHUB_REPOSITORY" --ref main -f ciclo=true -f enviar=true
