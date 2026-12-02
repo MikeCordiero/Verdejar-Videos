@@ -1,0 +1,27 @@
+{
+  "artigo": {
+    "endereco": "mistletoe-at-christmas",
+    "titulo": "Mistletoe at Christmas: where it comes from and how to keep it fresh",
+    "planta": "Mistletoe"
+  },
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Mistletoe drying out?",
+  "natal": true,
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "branco"
+  },
+  "legenda": "Christmas mistletoe has no roots and needs no watering: what keeps a cut sprig green is the cool. Keep it away from fires, heaters and sunny windows, and hang it close to the day.",
+  "beats": [
+    {"texto": "Mistletoe drying out?! The one thing nobody tells you!", "cena": "ar-seco", "enfase": ["drying"], "choque": true},
+    {"texto": "Relax! It's a cut sprig. There's no watering to do.", "cena": "calma", "enfase": ["no", "watering"]},
+    {"texto": "Over a fireplace or a heater, it dries out much faster.", "cena": "ar-seco", "enfase": ["heater,"]},
+    {"texto": "A warm, sunny window does the same.", "cena": "sol-forte", "enfase": ["sunny"]},
+    {"texto": "Here's the secret. Keep it cool.", "cena": "frio", "enfase": ["cool."], "choque": true},
+    {"texto": "Hang it in a hallway that isn't heated much, close to the day.", "cena": "feliz", "enfase": ["hallway"]},
+    {"texto": "Want living green by the door?! There's an app that helps you care for it.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
