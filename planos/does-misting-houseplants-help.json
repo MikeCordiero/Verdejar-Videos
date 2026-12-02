@@ -1,0 +1,20 @@
+{
+  "artigo": {"endereco": "does-misting-houseplants-help", "titulo": "Does misting houseplants actually help?", "planta": "Boston fern"},
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Misting your fern?",
+  "natal": false,
+  "planta": {"forma": "folhagem", "vaso": "verde"},
+  "legenda": "Misting raises the humidity around a plant only until the water dries, which takes minutes. A humidifier or grouping plants does more, and the roots still need real watering.",
+  "beats": [
+    {"texto": "Misting your fern?! Here's what actually works instead!", "cena": "ar-seco", "enfase": ["Misting"], "choque": true},
+    {"texto": "Relax! The idea is good. The method isn't.", "cena": "calma", "enfase": ["method"]},
+    {"texto": "The mist dries in minutes. The air barely changes.", "cena": "ar-seco", "enfase": ["minutes."]},
+    {"texto": "And leaves that stay wet for hours can get spots.", "cena": "triste", "enfase": ["spots."]},
+    {"texto": "But here's the thing. Misting is not watering. It never reaches the roots!", "cena": "secura", "enfase": ["roots!"], "choque": true},
+    {"texto": "What works better? A humidifier, or plants grouped together.", "cena": "feliz", "enfase": ["humidifier,"]},
+    {"texto": "And for water, check the soil first. Water deeply when it's dry.", "cena": "dedo", "seco": true, "enfase": ["soil"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

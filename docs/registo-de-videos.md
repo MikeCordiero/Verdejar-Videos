@@ -23,3 +23,4 @@
 | 2026-12-01 | plant-wilting-wet-soil | sintoma | lista | 4 reasons your plant wilts in wet soil! |
 | 2026-12-02 | how-to-care-for-a-rubber-plant | erros | erro | Rubber plant dropping leaves?! Stop doing these 3 things! |
 | 2026-12-02 | mistletoe-at-christmas | erros | segredo | Mistletoe drying out?! The one thing nobody tells you! |
+| 2026-12-02 | does-misting-houseplants-help | erros | mito | Misting your fern?! Here's what actually works instead! |
