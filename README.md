@@ -18,6 +18,8 @@ tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →
 - **A música de fundo** são faixas da Meta Sound Collection em `assets/musica/` (ver o
   `LEIA-ME.md` de lá): uma por vídeo, baixinha e a baixar quando a voz fala. Sem faixas, só a voz.
 - **A animação** é `motor/modelo.html`: seis formas de planta, dezasseis cenas, três palcos.
+  O fundo muda com o `lugar` do plano (sala, cozinha, quarto, casa de banho, escritório,
+  janela, varanda ou o mostarda clássico), também fala a fala.
   Tudo é função do tempo da timeline (o mesmo fotograma sai sempre igual).
 - **A publicação** usa os mesmos Secrets da página que o Rega-WEB (`FB_PAGE_ID`,
   `FB_PAGE_TOKEN`) e sobe o vídeo direto para a Meta.

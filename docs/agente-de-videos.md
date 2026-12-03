@@ -23,7 +23,7 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
    nenhum, termina sem fazer nada.
 4. Lê o artigo inteiro (o MDX; ignora os `import` e os componentes como `<TabelaRega />`) e escreve `planos/<endereco>.json` seguindo as regras abaixo.
 5. Corre `node scripts/validar-plano.mjs planos/<endereco>.json`. Corrige até dizer `OK`.
-6. Acrescenta uma linha a `docs/registo-de-videos.md` (data, endereço, modelo, padrão, hook).
+6. Acrescenta uma linha a `docs/registo-de-videos.md` (data, endereço, modelo, padrão, hook; põe o lugar entre parênteses a seguir ao modelo, ex.: `erros (sala)`).
    Antes de escolher o padrão do hook, lê as últimas linhas do registo: **não repitas o padrão
    do vídeo anterior** (e evita o mesmo padrão três vezes nos últimos cinco).
 7. Faz commit (`Plano de vídeo: <título do artigo>`) e push para o `main`. Se o push para o
@@ -151,6 +151,34 @@ cena mostra o problema · o vídeo cumpre a promessa · padrão diferente do ví
 | `app` | a planta saudável com outras duas a crescer ao lado (penúltima fala) |
 | `link` | aparece «Comment APP and I'll send you the link!» (última fala) |
 
+## Os lugares (o fundo)
+
+O fundo já não é sempre o mostarda: a planta aparece **numa divisão da casa** que combine com
+o que se está a dizer. `"lugar"` no plano é o fundo do vídeo todo; `"lugar"` numa fala muda o
+fundo só a partir dessa fala (a câmara faz um corte rápido para a nova divisão). Traço simples,
+cada lugar com as suas cores:
+
+| `lugar` | o que se vê |
+|---|---|
+| `sala` | parede rosada, sofá com almofadas, quadro, candeeiro de pé, tapete |
+| `cozinha` | azulejos, armários, a planta na bancada, chaleira e frasco de utensílios |
+| `quarto` | parede lilás, cama com almofada, mesa de cabeceira com candeeiro, quadro da lua |
+| `casa-de-banho` | azulejos, espelho redondo, toalha, banheira com espuma |
+| `escritorio` | secretária com monitor, estante com livros |
+| `janela` | a planta no parapeito, janela grande com céu e cortinas |
+| `varanda` | céu, prédios ao longe, grade, chão de tijoleira |
+| `classico` | o fundo mostarda de sempre, com o sol |
+
+- **Escolhe sempre um `lugar` para o vídeo** que faça sentido: pouca luz → `quarto` ou
+  `escritorio`; humidade/vapor → `casa-de-banho` ou `cozinha`; sol forte → `janela` ou
+  `varanda`; aquecedor/ar seco → `sala`. Na dúvida, `sala`. Varia entre vídeos (vê o registo).
+- **Se o artigo fala de sítios** («5 places for your plant», «best spots for a pothos»), usa o
+  modelo `lista` com uma cena `item` por sítio, cada uma com o seu `lugar` e `item.nome` a
+  nomear o sítio («Living room», «Kitchen»…): a câmara passa de divisão em divisão. Também se
+  pode mudar de `lugar` nas cenas da planta (`feliz`, `pouca-luz`…).
+- O hook pode ficar em `classico` (o problema em grande plano) e a casa entrar a seguir.
+- Cenas em corte do vaso (`afogar`, `secura`, `dedo`) funcionam em qualquer lugar.
+
 ## As plantas
 
 `planta` (a do vídeo) e cada `item` têm: `forma` (`folhagem`, `flor`, `cato`, `espada`,
@@ -170,13 +198,14 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
   "padrao": "pergunta",
   "titulo": "Brown palm tips?",
   "natal": false,
+  "lugar": "sala",
   "planta": {"forma": "palmeira", "vaso": "terracota"},
   "legenda": "Brown tips on an areca palm are a message, not a death sentence. Dry air and thirsty soil are the usual suspects.",
   "beats": [
     {"texto": "Brown tips on your palm?!", "cena": "ar-seco", "enfase": ["Brown"], "choque": true},
     {"texto": "Don't panic! It's telling you something.", "cena": "calma", "enfase": ["telling"]},
     {"texto": "Dry air from the heater pulls water from the leaves.", "cena": "ar-seco", "enfase": ["heater"]},
-    {"texto": "Or the soil dried out completely.", "cena": "secura", "enfase": ["completely."]},
+    {"texto": "Or the soil dried out completely.", "cena": "secura", "lugar": "janela", "enfase": ["completely."]},
     {"texto": "Check the soil, water deeply, and move it away from heat.", "cena": "regar", "enfase": ["heat."]},
     {"texto": "Never sure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
     {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
@@ -185,6 +214,7 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
 ```
 
 `padrao` é um dos oito padrões do hook e `titulo` o título fixo do topo (ver «O hook»).
+`lugar` (no plano e, se quiseres, em cada fala) é o fundo (ver «Os lugares»).
 `legenda` é o texto do post (1 ou 2 frases, sem ligação, sem hashtags: o sistema
 acrescenta «Comment APP and I'll send you the link», a nota do artigo na bio e as hashtags). `artigo.planta` é o nome
 inglês da planta principal (vira a primeira hashtag).

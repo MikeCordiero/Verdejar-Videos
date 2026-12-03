@@ -11,8 +11,8 @@ html,body{margin:0;height:100%;background:#2B2620;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:#F2B544}
 #world{position:absolute;inset:0}
 #scene{position:absolute;inset:0}
-#band{position:absolute;left:0;top:0;width:1080px;height:760px;pointer-events:none;
-  background:linear-gradient(#F2B544 0%,rgba(242,181,68,.92) 38%,rgba(242,181,68,.55) 62%,rgba(242,181,68,0) 100%)}
+#band{--fundo:242 181 68;position:absolute;left:0;top:0;width:1080px;height:760px;pointer-events:none;
+  background:linear-gradient(rgb(var(--fundo)) 0%,rgb(var(--fundo) / .92) 38%,rgb(var(--fundo) / .55) 62%,rgb(var(--fundo) / 0) 100%)}
 #grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.32}
 #txt{position:absolute;inset:0;pointer-events:none;font-family:'Manrope';color:#2B2620}
 .cap{position:absolute;left:70px;right:70px;top:210px;text-align:center;font-weight:800;font-size:78px;line-height:1.12;letter-spacing:-1.5px;opacity:1}
@@ -169,9 +169,68 @@ function canOf(p){const g=G({},p);
 const CANTIP=[-246,-104];
 function tipOf(o,lp,s=1){const a=rad(o.r),x=lp[0]*s,y=lp[1]*s;return [o.x+x*Math.cos(a)-y*Math.sin(a),o.y+x*Math.sin(a)+y*Math.cos(a)];}
 
+/* ================= LUGARES — o fundo muda com a divisão da casa de que a fala trata =================
+   "lugar" no plano (o vídeo todo) ou em cada fala. Traço simples: só o que diz «isto é a sala». */
+const LUGARES={
+  classico:{parede:C.mustard,chao:C.olive},
+  sala:{parede:'#F2CDBB',chao:'#B07A52'},
+  cozinha:{parede:'#D5EBE3',chao:'#4F7F73'},
+  quarto:{parede:'#CBD0EC',chao:'#C99D70'},
+  'casa-de-banho':{parede:'#DCEFF3',chao:'#8FBAC2'},
+  escritorio:{parede:'#EFE3CC',chao:'#8C6A55'},
+  janela:{parede:'#F5EADB',chao:'#E9DCC7'},
+  varanda:{parede:'#BFE0F0',chao:'#C9744A'}};
+const lugarOk=n=>LUGARES[n]?n:'classico',lugarDa=b=>lugarOk(b.lugar||PLANO.lugar);
+const rgbDe=h=>{const n=parseInt(h.slice(1),16);return `${(n>>16)&255} ${(n>>8)&255} ${n&255}`;};
+const tabuas=(F,x0,x1,cor)=>{for(let x=x0+110;x<x1;x+=220)LN(`M${x} ${GY+4} L${x-90} 2400`,sh(cor,.84),5,F);LN(`M${x0} ${GY+150} L${x1} ${GY+150}`,sh(cor,.88),4,F);};
+/* desenha um lugar: a parede (pP, atrás de tudo) e o chão/frente (pF, à frente do chão, atrás do vaso).
+   cx: onde está o vaso; x0..x1: a largura da parede. Devolve {P,F} para mostrar/esconder. */
+function desenharLugar(nome,pP,pF,cx,x0,x1){const cor=LUGARES[nome],w=x1-x0,P=G({},pP),F=G({},pF);
+  R(x0,-600,w,GY+600,cor.parede,0,P);R(x0,GY-6,w,1200,cor.chao,0,F);
+  const p=G({transform:`translate(${cx-540},0)`},P),f=G({transform:`translate(${cx-540},0)`},F);
+  if(nome==='sala'){R(x0,GY-34,w,34,'#FBEDE4',0,P);tabuas(F,x0,x1,cor.chao);
+    R(735,560,230,250,'#6B4A30',10,p);R(755,580,190,210,'#A9D0C8',4,p);CI(805,635,20,'#F2B544',p);PA('M755 790 L815 705 L855 750 L895 680 L945 760 L945 790 Z','#5E7A55',p);
+    EL(931,1478,62,13,'#3A3530',p);R(926,900,10,580,'#3A3530',4,p);PA('M866 905 L996 905 L962 790 L900 790 Z','#FBE9C4',p);
+    R(-70,1100,480,250,'#5B8A8F',48,p);R(10,1150,150,140,'#F2B544',30,p,{transform:'rotate(-8 85 1220)'});R(185,1160,140,130,'#E9897A',30,p,{transform:'rotate(6 255 1225)'});
+    R(-90,1290,530,120,'#4E7A7F',36,p);R(370,1220,90,210,'#5B8A8F',40,p);R(0,1405,22,75,'#3A3530',6,p);R(400,1405,22,75,'#3A3530',6,p);
+    EL(540,GY+80,450,54,'#D96C5B',f);EL(540,GY+80,385,40,'none',f,{stroke:'#F6E3C9','stroke-width':8,'stroke-dasharray':'26 18'});}
+  else if(nome==='cozinha'){for(let y=860;y<GY;y+=70)LN(`M${x0} ${y} L${x1} ${y}`,'#F4FBF8',4,P);for(let x=x0;x<x1;x+=70)LN(`M${x} 830 L${x} ${GY}`,'#F4FBF8',4,P);
+    for(let x=x0;x<x1;x+=340){R(x+20,300,300,440,'#F7F1E6',14,P);R(x+150,690,60,12,'#B9AE98',6,P);}
+    R(x0,GY-10,w,48,'#EFE6D6',0,F);R(x0,GY+38,w,12,'#CFC2AC',0,F);for(let x=x0;x<x1;x+=270){R(x+14,GY+72,242,640,sh(cor.chao,1.14),12,F);R(x+105,GY+110,60,12,'#E9DCC2',6,F);}
+    PA('M245 1420 L302 1382 L308 1392 L252 1444 Z','#D9534F',p);PA('M110 1478 L250 1478 L236 1360 Q180 1328 124 1360 Z','#D9534F',p);EL(180,1352,42,12,'#B8403C',p);CI(180,1336,10,'#2B2620',p);LN('M128 1362 Q180 1286 232 1362','#2B2620',10,p);
+    LN('M880 1380 L858 1240','#7A4E2B',10,p);EL(856,1226,22,34,'#7A4E2B',p);LN('M918 1380 L936 1262','#3A3530',10,p);R(918,1196,40,62,'#3A3530',8,p,{transform:'rotate(10 938 1228)'});R(838,1336,124,144,'#F2B544',22,p);LN('M850 1380 L950 1380','#FDF8F2',8,p);}
+  else if(nome==='quarto'){tabuas(F,x0,x1,cor.chao);R(x0,GY-30,w,30,'#E3E6F6',0,P);
+    R(740,570,220,220,'#5A4632',12,p);R(756,586,188,188,'#F7F3EC',6,p);CI(850,680,56,'#F2C230',p);CI(874,662,50,'#F7F3EC',p);[[790,620],[905,740],[800,745]].forEach(([x,y])=>CI(x,y,6,'#9A8FC4',p));
+    R(-100,990,490,490,'#7A6AAE',60,p);R(-120,1260,540,120,'#F7F3EC',30,p);R(30,1186,210,104,'#FFFFFF',44,p);
+    R(-120,1316,550,136,'#E8907A',30,p);R(-120,1316,550,36,'#F0AE9C',16,p);R(-70,1440,24,40,'#5A4632',6,p);R(380,1440,24,40,'#5A4632',6,p);
+    CI(890,1170,120,'#FFF4C2',p,{opacity:.35});R(800,1290,190,190,'#B8875A',14,p);LN('M812 1380 L978 1380','#8F6540',5,p);CI(895,1336,8,'#5A4632',p);
+    R(880,1200,20,92,'#5A4632',4,p);PA('M834 1212 L946 1212 L924 1118 L856 1118 Z','#F6D98A',p);}
+  else if(nome==='casa-de-banho'){for(let y=GY-90;y>200;y-=90)LN(`M${x0} ${y} L${x1} ${y}`,'#FFFFFF',5,P);for(let x=x0;x<x1;x+=90)LN(`M${x} 200 L${x} ${GY}`,'#FFFFFF',5,P);
+    for(let r=0;r<6;r++)for(let x=x0+(r%2)*90;x<x1;x+=180)R(x,GY+r*90,90,90,sh(cor.chao,1.12),0,F);
+    CI(230,770,132,'#9AA9AD',p);CI(230,770,114,'#E8F6FA',p);LN('M168 732 L210 690','#FFFFFF',12,p);
+    LN('M60 1010 L330 1010','#9AA9AD',10,p);R(110,1010,170,280,'#F0A8A0',18,p);R(110,1210,170,22,'#FDF8F2',0,p);
+    LN('M1000 1224 L1000 1150 Q1000 1118 968 1118 L948 1118','#9AA9AD',12,p);PA('M700 1240 L1140 1240 L1120 1420 Q1100 1470 1040 1470 L800 1470 Q740 1470 720 1420 Z','#FFFFFF',p);
+    R(690,1222,460,34,'#F2F6F7',16,p);CI(785,1476,16,'#9AA9AD',p);CI(1060,1476,16,'#9AA9AD',p);[[800,1210,26],[845,1196,34],[892,1208,24],[930,1200,20]].forEach(([x,y,r])=>CI(x,y,r,'#FFFFFF',p,{stroke:'#CFE6EC','stroke-width':4}));}
+  else if(nome==='escritorio'){tabuas(F,x0,x1,cor.chao);R(x0,GY-30,w,30,'#F8EFDF',0,P);
+    R(40,900,290,184,'#2B2620',14,p);R(56,916,258,152,'#9EC3D6',6,p);LN('M84 1036 L144 994 L196 1014 L290 952','#F2B544',9,p);R(170,1084,30,58,'#2B2620',0,p);R(122,1132,126,12,'#2B2620',6,p);
+    R(-60,1140,480,34,'#7A4E2B',8,p);R(-30,1170,26,310,'#5C3A1F',4,p);R(370,1170,26,310,'#5C3A1F',4,p);
+    R(790,820,220,660,'#8F6540',12,p);const LIV=['#D96C5B','#5B8A8F','#F2B544','#9A8FC4','#5E7A55','#E9897A'];
+    [[836,980],[996,1140],[1156,1300],[1316,1466]].forEach(([y0,y1],k)=>{R(800,y1,200,14,'#6E4A2E',0,p);let x=812;for(let j=0;x<980;j++){const bw=22+((j*7+k*5)%3)*8,bh=(y1-y0)-12-((j*11+k)%4)*14;R(x,y1-bh,Math.min(bw,992-x),bh,LIV[(j+k*2)%6],4,p);x+=bw+5;}});}
+  else if(nome==='janela'){R(170,520,740,910,'#FFFFFF',18,p);R(196,546,688,858,'#BFE0EE',8,p);
+    [[340,700,70],[420,690,52],[700,860,60],[760,870,44]].forEach(([x,y,r])=>EL(x,y,r*1.5,r*.8,'#FFFFFF',p,{opacity:.9}));CI(780,640,46,'#F6D98A',p);
+    R(527,546,26,858,'#FFFFFF',0,p);R(196,960,688,26,'#FFFFFF',0,p);
+    PA('M110 480 L300 480 Q250 900 318 1436 L110 1436 Z','#D98B6A',p);PA('M970 480 L780 480 Q830 900 762 1436 L970 1436 Z','#D98B6A',p);LN('M80 480 L1000 480','#5A4632',12,p);
+    R(x0,GY-10,w,52,'#FFFFFF',0,F);R(x0,GY+42,w,14,'#DCCFBB',0,F);}
+  else if(nome==='varanda'){[[200,640,70],[300,620,50],[820,700,60],[900,690,46]].forEach(([x,y,r])=>EL(x,y,r*1.6,r*.8,'#FFFFFF',p,{opacity:.95}));
+    [[20,1010,150],[190,1080,120],[330,960,140],[700,1040,130],[850,980,150],[1010,1090,120]].forEach(([x,y,bw])=>{R(x,y,bw,GY-y,'#9CC3D6',4,p);for(let yy=y+30;yy<GY-60;yy+=60)for(let xx=x+22;xx<x+bw-20;xx+=40)R(xx,yy,16,24,'#D6EAF2',2,p);});
+    R(x0,1150,w,22,'#3E4A55',10,P);R(x0,GY-40,w,14,'#3E4A55',0,P);for(let x=x0;x<x1;x+=70)R(x,1170,12,GY-1170,'#3E4A55',0,P);
+    for(let y=GY+70;y<2400;y+=90)LN(`M${x0} ${y} L${x1} ${y}`,'#B0623C',5,F);for(let x=x0;x<x1;x+=130)LN(`M${x} ${GY} L${x-40} 2400`,'#B0623C',5,F);}
+  return {P,F};}
+
 /* ================= PALCO A — a casa ================= */
 const A=scene('casa'),pA=A.g;
 R(-700,-600,2500,3400,C.mustard,0,pA);
+const paredesA=G({},pA);
 const shA=shadowOf(pA),sunA=sunOf(pA,540),motesA=motesOf(pA,16);
 /* janela (luz e frio) */
 const janela=G({opacity:0},pA);R(760,520,300,420,'#FDF3D8',18,janela);R(760,520,300,420,'none',18,janela,{stroke:'#7A4E2B','stroke-width':16});LN('M910 528 L910 932 M768 730 L1052 730','#7A4E2B',12,janela);
@@ -183,6 +242,10 @@ const exA=G({},pA),exB=G({},pA);
 const extra1=plantaDe(exA,190,1290,.62,{forma:PLANO.planta.forma==='cato'?'espada':'cato',corFlor:'rosa'});potOf(exA,190,VASOS.lilas,.62);exA.insertBefore(exA.lastChild,exA.firstChild);
 const extra2=plantaDe(exB,880,1290,.6,{forma:PLANO.planta.forma==='espada'?'palmeira':'espada'});potOf(exB,880,VASOS.rosa,.6);exB.insertBefore(exB.lastChild,exB.firstChild);
 floorOf(pA);
+const frentesA=G({},pA);
+/* só se desenham os lugares que o plano usa no palco A */
+const salasA={};new Set(PLANO.beats.filter(b=>!['calendario','item','link'].includes(b.cena)).map(lugarDa)).forEach(n=>{if(n!=='classico')salasA[n]=desenharLugar(n,paredesA,frentesA,540,-700,1800);});
+Object.values(salasA).forEach(s=>{s.P.style.display='none';s.F.style.display='none';});
 const puddle=EL(540,GY+6,0,0,C.water,pA,{opacity:.85});
 const potA=potOf(pA,540,VASOS[PLANO.planta.vaso]||VASOS.azul);
 const clipP=N('clipPath',{id:'potIn'},defs);PA('M402 1218 L678 1218 L650 1470 L430 1470 Z','#000',clipP);
@@ -213,8 +276,8 @@ for(let i=0;i<14;i++){const g=G({opacity:0},pA);if(PLANO.natal){for(let k=0;k<3;
 
 /* ================= PALCO B — o calendário ================= */
 const B=scene('calendario'),pB=B.g;
-R(-700,-600,2500,3400,C.mustard,0,pB);
-const shB=shadowOf(pB),sunB=sunOf(pB,820),motesB=motesOf(pB,12);floorOf(pB);
+const fundoB=R(-700,-600,2500,3400,C.mustard,0,pB);
+const shB=shadowOf(pB),sunB=sunOf(pB,820),motesB=motesOf(pB,12),chaoB=floorOf(pB);
 const calG=G({transform:'translate(250,820)'},pB);
 CI(0,-70,10,C.ink,calG);LN('M0 -70 L-110 -6 M0 -70 L110 -6',C.ink,5,calG);R(-176,-14,352,440,C.rust,14,calG);
 const DAYS=[['FRIDAY','13'],['SATURDAY','14'],['SUNDAY','15'],['MONDAY','16'],['TUESDAY','17'],['WEDNESDAY','18'],['THURSDAY','19']];
@@ -229,8 +292,13 @@ const L=scene('lista'),pL=L.g;
 const ITEMBEATS=PLANO.beats.filter(b=>b.cena==='item');const ITENS=[];const idxItem=new Map();ITEMBEATS.forEach(b=>{const n=((b.item||{}).nome||'').toLowerCase();let i=ITENS.findIndex(x=>((x.item||{}).nome||'').toLowerCase()===n);if(i<0){ITENS.push(b);i=ITENS.length-1;}idxItem.set(b,i);});
 const NL=Math.max(1,ITENS.length),XL=i=>540+i*900;
 R(-1200,-600,1500+NL*900+1400,3400,C.mustard,0,pL);
+const paredesL=G({},pL);
 const shL=shadowOf(pL),motesL=motesOf(pL,20);
 const sunsL=ITENS.map((_,i)=>sunOf(pL,XL(i)));floorOf(pL,-1200,XL(NL)+900);
+/* cada planta da lista pode estar num lugar seu (a câmara passa de divisão em divisão) */
+const lugaresL=ITENS.map(lugarDa);const frentesL=G({},pL);
+lugaresL.forEach((n,i)=>{if(n==='classico')return;sunsL[i].g.setAttribute('opacity',0);
+  desenharLugar(n,paredesL,frentesL,XL(i),i===0?-1200:XL(i)-450,i===NL-1?XL(NL)+900:XL(i)+450);});
 const itensL=ITENS.map((b,i)=>{const it=b.item||{};const g=G({},pL);
   const pot=potOf(g,XL(i),VASOS[it.vaso]||Object.values(VASOS)[i%6]);EL(XL(i),1182,152,30,C.soilWet,g);
   const pl=plantaDe(g,XL(i),1184,1,it);
@@ -250,13 +318,13 @@ const luzes=[];if(PLANO.natal){const sv=$('#luzes');sv.style.display='block';con
 /* ================= ESTADO + RENDER ================= */
 const st={night:0,frio:0,vento:0,neve:0,calor:0,janela:0,geada:0,radiador:0,
   glass:{v:0,x:780,y:930,r:0},pour:0,cut:0,waterH:0,rot:0,seco:0,soilWet:1,dimple:0,crack:0,
-  can:{v:0,x:980,y:880,r:0},stream:0,puddle:0,canB:{v:0,x:1060,y:920,r:0},drift:0,fallen:0,extras:0,extras2:0,confetti:0,confT:0,spark:0};
+  can:{v:0,x:980,y:880,r:0},stream:0,sol:0,solA:1,puddle:0,canB:{v:0,x:1060,y:920,r:0},drift:0,fallen:0,extras:0,extras2:0,confetti:0,confT:0,spark:0};
 function render(){const t=tl.time();
   turb.setAttribute('seed',1+Math.floor(t*6)%4);
   $('#grain').style.backgroundPosition=`${(Math.floor(t*12)*97)%320}px ${(Math.floor(t*12)*61)%320}px`;
   luzes.forEach((c,i)=>c.setAttribute('opacity',.5+.5*(.5+.5*Math.sin(t*3+i*1.9))));
   if(A.g.style.display!=='none'){
-    renderSun(sunA,t);renderMotes(motesA,t);renderShadow(shA,t,700);plantA.render(t);extra1.render(t);extra2.render(t);
+    renderSun(sunA,t);sunA.g.setAttribute('opacity',Math.max(st.solA,st.sol));renderMotes(motesA,t);renderShadow(shA,t,700);plantA.render(t);extra1.render(t);extra2.render(t);
     nightA.setAttribute('opacity',st.night);frioA.setAttribute('opacity',st.frio*.35);janela.setAttribute('opacity',st.janela);geada.setAttribute('opacity',st.geada);radiador.setAttribute('opacity',st.radiador);
     ondas.forEach((o,i)=>{const ph=(t*.7+i*.25)%1;let d=`M${110+i*50} ${1170-ph*420}`;for(let k=1;k<6;k++)d+=` q${k%2?16:-16} -22 0 -44`;o.setAttribute('d',d);o.setAttribute('opacity',st.calor*.7*Math.sin(Math.PI*ph));});
     vento.forEach((v,i)=>{const ph=(t*.9+i*.17)%1,y=700+i*120;v.setAttribute('d',`M${1100-ph*1400} ${y} q-60 -18 -120 0 t-120 0`);v.setAttribute('opacity',st.vento*.8*Math.sin(Math.PI*ph));});
@@ -314,7 +382,7 @@ function legenda(beat,i){const d=document.createElement('div');d.className='cap'
 let palco=null;const CAMA={x:540,y:840,z:1.12};
 function irPara(sc,t0,camTo,first){if(first){scenes.forEach(s=>s.g.style.display='none');sc.g.style.display='block';sc.cam.x=camTo[0];sc.cam.y=camTo[1];sc.cam.z=camTo[2];sc.apply();palco=sc;return false;}
   if(palco!==sc){slide(Math.max(0,t0-.3),palco,sc,'x',96,camTo);palco=sc;return true;}return false;}
-function limparCasa(t0){tl.set(st,{cut:0,waterH:0,rot:0,seco:0,night:0,frio:0,vento:0,neve:0,calor:0,janela:0,geada:0,radiador:0,dimple:0,crack:0},t0);tl.set(plantA.s,{lean:0,treme:0,queima:0},t0);}
+function limparCasa(t0){tl.set(st,{sol:0,cut:0,waterH:0,rot:0,seco:0,night:0,frio:0,vento:0,neve:0,calor:0,janela:0,geada:0,radiador:0,dimple:0,crack:0},t0);tl.set(plantA.s,{lean:0,treme:0,queima:0},t0);}
 const P0={h:.3,ill:.62};
 const CENAS={
   triste(b,t0,d,first){irPara(A,t0,[540,860,1.45],first);if(first){Object.assign(plantA.s,{h:.25,ill:.72});st.fallen=1;}else{limparCasa(t0);T(plantA.s,t0,{h:.25,ill:.72},.7);tl.set(st,{fallen:1},t0);}
@@ -340,7 +408,7 @@ const CENAS={
     T(st,t0+d*.45,{puddle:1},.9,'power2.out');cam(A,t0+d*.4,540,860,1.12,Math.min(1.4,d*.6),'power2.inOut');
     T(plantA.s,t0+d*.3,{h:1,ill:0},Math.min(1.35,d*.7),'power2.out');T(st.can,t0+d*.62,{x:1040,y:860,r:4},.5,'power2.in');T(st.can,t0+d*.62+.4,{v:0},.12,'none');tl.set(st,{fallen:0},t0);},
   'pouca-luz'(b,t0,d,first){irPara(A,t0,[600,900,1.2],first);if(!first)limparCasa(t0);T(st,t0,{night:.42,janela:1},.6);T(plantA.s,t0,{h:.45,ill:.35,lean:18},Math.min(1.4,d),'sine.inOut');cam(A,t0,600,900,1.2,d);},
-  'sol-forte'(b,t0,d,first){irPara(A,t0,[540,880,1.25],first);if(!first)limparCasa(t0);T(sunA,t0,{heat:1,k:1.35},.8);tl.set(plantA.s,{queima:1},t0);T(plantA.s,t0+.2,{h:.55,ill:.6},Math.min(1.2,d));T(st,t0,{calor:1},.5);},
+  'sol-forte'(b,t0,d,first){irPara(A,t0,[540,880,1.25],first);if(!first)limparCasa(t0);T(sunA,t0,{heat:1,k:1.35},.8);T(st,t0,{sol:1},.4);tl.set(plantA.s,{queima:1},t0);T(plantA.s,t0+.2,{h:.55,ill:.6},Math.min(1.2,d));T(st,t0,{calor:1},.5);},
   frio(b,t0,d,first){irPara(A,t0,[600,900,1.2],first);if(!first)limparCasa(t0);T(st,t0,{frio:1,vento:1,neve:1,janela:1,geada:1},.5);tl.set(plantA.s,{treme:1},t0);T(plantA.s,t0,{h:.45,ill:.35},.8);cam(A,t0,600,900,1.2,d);},
   'ar-seco'(b,t0,d,first){irPara(A,t0,[460,1000,1.2],first);if(!first)limparCasa(t0);T(st,t0,{radiador:1,calor:1},.5);tl.set(plantA.s,{queima:1},t0);T(plantA.s,t0+.2,{ill:.45,h:.6},Math.min(1.2,d));cam(A,t0,460,1000,1.2,d);},
   feliz(b,t0,d,first){irPara(A,t0,[540,860,1.25],first);if(!first)limparCasa(t0);T(plantA.s,t0,{h:1,ill:0},.8,'back.out(1.4)');tl.set(st,{fallen:0},t0);T(st,t0,{spark:1},.3,'none');T(st,t0+d-.3,{spark:0},.3,'none');cam(A,t0,540,880,1.3,d);},
@@ -351,7 +419,20 @@ const CENAS={
   link(b,t0,d){const pill=$('#pill');pill.textContent='';(b.texto||'').replace(/[?!]*\?[?!]*/g,'?').split(/(\bAPP\b)/).forEach(parte=>{if(parte==='APP'){const s=document.createElement('span');s.className='s';s.textContent='APP';pill.appendChild(s);}else pill.appendChild(document.createTextNode(parte));});
     tl.fromTo('#pill',{opacity:0,y:40,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(1.5)',immediateRender:false},t0);}
 };
-PLANO.beats.forEach((b,i)=>{const f=CENAS[b.cena]||CENAS.calma;f(b,b.t0,b.t1-b.t0,i===0);if(b.cena!=='link')legenda(b,i);});
+/* lugares: a faixa do topo toma a cor da parede; no palco A, mudar de divisão é um corte com «whip» */
+const band=$('#band');let lugarA=null;
+function corDoTopo(hex,at,ja){if(ja)band.style.setProperty('--fundo',rgbDe(hex));else tl.set(band,{'--fundo':rgbDe(hex)},at);}
+function mudarLugarA(n,at,ja){lugarA=n;Object.entries(salasA).forEach(([k,s])=>{const v=k===n?'block':'none';if(ja){s.P.style.display=v;s.F.style.display=v;}else tl.set([s.P,s.F],{display:v},at);});
+  if(ja)st.solA=n==='classico'?1:0;else tl.set(st,{solA:n==='classico'?1:0},at);corDoTopo(LUGARES[n].parede,at,ja);}
+const palcoDa=c=>c==='calendario'?B:c==='item'?L:c==='link'?null:A;
+PLANO.beats.forEach((b,i)=>{const f=CENAS[b.cena]||CENAS.calma,sc=palcoDa(b.cena),lg=lugarDa(b),antes=palco,ja=i===0,at=Math.max(0,b.t0-.04);
+  if(sc===A&&!ja&&antes===A&&lugarA!==lg)slide(Math.max(0,b.t0-.3),A,A,'x',96);
+  f(b,b.t0,b.t1-b.t0,ja);
+  if(sc===A&&lugarA!==lg)mudarLugarA(lg,at,ja);
+  if(sc===B){const c=LUGARES[lg];if(ja){fundoB.setAttribute('fill',c.parede);chaoB.setAttribute('fill',c.chao);sunB.g.setAttribute('opacity',lg==='classico'?1:0);}
+    else{tl.set(fundoB,{attr:{fill:c.parede}},at);tl.set(chaoB,{attr:{fill:c.chao}},at);tl.set(sunB.g,{attr:{opacity:lg==='classico'?1:0}},at);}corDoTopo(c.parede,at,ja);}
+  if(sc===L)corDoTopo(LUGARES[lugaresL[idxItem.get(b)]].parede,ja?0:Math.max(0,b.t0-.2),ja);
+  if(b.cena!=='link')legenda(b,i);});
 /* título fixo no topo: o hook em versão curta, do primeiro frame até à fala da app */
 if(PLANO.titulo){const T=$('#titulo');T.textContent=String(PLANO.titulo).replace(/\.$/,'');TXT.classList.add('comtitulo');
   tl.set(T,{opacity:1,y:0,scale:1},0);tl.fromTo(T,{scale:1.08},{scale:1,duration:.5,ease:'back.out(2)',immediateRender:false},0);
