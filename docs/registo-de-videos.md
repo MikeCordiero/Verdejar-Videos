@@ -26,3 +26,4 @@
 | 2026-12-02 | does-misting-houseplants-help | erros | mito | Misting your fern?! Here's what actually works instead! |
 | 2026-12-03 | how-to-care-for-an-areca-palm | erros | lista | Areca palm looking sad?! Avoid these 4 mistakes! |
 | 2026-12-03 | 5-plants-for-5-spots-in-your-home | lista | pergunta | Plant in the wrong spot?! 4 spots, 4 plants! |
+| 2026-12-03 | top-3-plants-for-your-bedroom | lista (quarto) | mito | Bedroom too dark for plants?! Not these 3! |

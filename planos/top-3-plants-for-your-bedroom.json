@@ -1,0 +1,31 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-your-bedroom",
+    "titulo": "Top 3 plants for your bedroom, and why",
+    "planta": "Snake plant"
+  },
+  "modelo": "lista",
+  "padrao": "mito",
+  "titulo": "3 plants for a dim bedroom",
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {
+    "forma": "espada",
+    "vaso": "terracota"
+  },
+  "pronuncia": {
+    "pothos": "POH-thos"
+  },
+  "legenda": "A bedroom is where we look at our plants least, so it calls for calm plants that live in half-light and forgive a little neglect. Snake plant, prayer plant and pothos all fit.",
+  "beats": [
+    {"texto": "Bedroom too dark for plants?! Not these 3!", "cena": "pouca-luz", "enfase": ["dark"], "choque": true},
+    {"texto": "Good news! Some plants are happy in half-light.", "cena": "calma", "enfase": ["half-light."]},
+    {"texto": "The snake plant. It asks for very little.", "cena": "item", "item": {"nome": "Snake plant", "forma": "espada", "vaso": "terracota"}, "enfase": ["little."]},
+    {"texto": "The pothos. It trails down from a high shelf.", "cena": "item", "item": {"nome": "Pothos", "forma": "folhagem", "vaso": "creme"}, "enfase": ["trails"]},
+    {"texto": "And the surprise?! The prayer plant folds its leaves at night.", "cena": "item", "item": {"nome": "Prayer plant", "forma": "folhagem", "vaso": "lilas"}, "enfase": ["night."], "choque": true},
+    {"texto": "It goes to sleep when you do.", "cena": "feliz", "enfase": ["sleep"]},
+    {"texto": "Keep them away from the radiator. Check the soil first.", "cena": "dedo", "enfase": ["radiator."]},
+    {"texto": "Every plant is different. There's an app that tells you when to water.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
