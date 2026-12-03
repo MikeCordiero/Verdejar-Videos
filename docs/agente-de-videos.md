@@ -120,12 +120,23 @@ a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant m
 - Uma ideia e uma reação nova da planta por fala; a cena muda a cada 2 a 4 segundos.
 - Pontes que reabrem a curiosidade a meio: «But here's the thing…», «And the worst one?».
 - Guarda o melhor ou o mais surpreendente para o fim da lista.
+- **A fala de partilha (nos vídeos que enumeram):** sempre que o vídeo conta coisas (top 5,
+  «4 best plants for…», «3 mistakes…», «3 signs…»), põe **uma fala só para pedir que o
+  partilhem, mesmo antes do último ponto da lista**: num top 5, entre a 4.ª e a 5.ª planta;
+  em «3 things you shouldn't do», entre a 2.ª e a 3.ª. Assim quem está a ver fica até ao fim
+  e o vídeo chega a mais gente. Curta (até 10 palavras), calorosa, a acabar em `!`, e a
+  levar ao último ponto. Exemplos (varia entre vídeos):
+  «Send this to a friend who needs to hear it!», «Know a plant killer? Send them this!»,
+  «Share this with someone whose plant needs help!», «Send this to your plant-loving friend!
+  And the last one?». A cena é a mesma da fala anterior (num `item`, repete o mesmo `item`,
+  com o mesmo nome: a câmara fica nessa planta). Conta para as palavras faladas. Nos vídeos
+  que não enumeram, não há fala de partilha.
 - Sem gordura: se uma fala não serve a promessa do hook, sai. 25 s vistos até ao fim valem mais
   do que 45 s abandonados a meio.
 
 **Antes do commit, confirma**: ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
 tensão + número ou recompensa (nos tops, número + tema) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
-cena mostra o problema · o vídeo cumpre a promessa · padrão diferente do vídeo anterior · sem
+cena mostra o problema · o vídeo cumpre a promessa · se enumera, a fala de partilha está antes do último ponto · padrão diferente do vídeo anterior · sem
 «Verdejar», sem estatísticas inventadas, sem números de rega.
 
 ## Os três modelos
@@ -138,6 +149,7 @@ cena mostra o problema · o vídeo cumpre a promessa · padrão diferente do ví
   `app` → `link`.
 - `lista` — listas («red plants for Christmas»): hook → 2 a 4 plantas com a cena `item`
   (uma por fala, com `item.nome` curto e a forma/cor mais parecida) → `app` → `link`.
+  A fala de partilha vai antes da última planta (ver «Segurar até ao fim»).
   O hook pode já mostrar a primeira planta (cena `item` com o mesmo nome) e pode ser só o
   anúncio da lista, sem pergunta («5 best plants for a dark bedroom!»): ver «O hook».
 
