@@ -8,6 +8,7 @@
   "padrao": "pergunta",
   "titulo": "4 spots, 4 plants",
   "natal": false,
+  "lugar": "sala",
   "planta": {
     "forma": "cato",
     "vaso": "terracota"
@@ -44,7 +45,8 @@
       },
       "enfase": [
         "sunny"
-      ]
+      ],
+      "lugar": "janela"
     },
     {
       "texto": "A north-facing window?! A calathea. Bright, but no direct sun.",
@@ -57,7 +59,8 @@
       "enfase": [
         "no",
         "sun."
-      ]
+      ],
+      "lugar": "quarto"
     },
     {
       "texto": "A bathroom with a window?! A Boston fern. Humid air.",
@@ -69,7 +72,8 @@
       },
       "enfase": [
         "humid"
-      ]
+      ],
+      "lugar": "casa-de-banho"
     },
     {
       "texto": "A sunny balcony?! Rosemary. Full sun, like the Mediterranean.",
@@ -82,7 +86,8 @@
       "enfase": [
         "Mediterranean"
       ],
-      "choque": true
+      "choque": true,
+      "lugar": "varanda"
     },
     {
       "texto": "Pick the spot first. Half the work is done.",
