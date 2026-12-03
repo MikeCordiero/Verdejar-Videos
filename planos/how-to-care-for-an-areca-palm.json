@@ -1,0 +1,21 @@
+{
+  "artigo": {"endereco": "how-to-care-for-an-areca-palm", "titulo": "How to care for an areca palm?", "planta": "Areca palm"},
+  "modelo": "erros",
+  "padrao": "lista",
+  "titulo": "4 areca palm mistakes",
+  "natal": false,
+  "planta": {"forma": "palmeira", "vaso": "terracota"},
+  "legenda": "An areca palm asks for a little more attention than other palms: bright light without harsh sun, lightly moist soil and no dry heat or draughts. Check the soil before you water.",
+  "beats": [
+    {"texto": "Areca palm looking sad?! Avoid these 4 mistakes!", "cena": "triste", "enfase": ["sad?!", "4"], "choque": true},
+    {"texto": "Relax! It just needs a little more attention.", "cena": "calma", "enfase": ["attention."]},
+    {"texto": "Mistake one: a dark corner. It slowly weakens.", "cena": "pouca-luz", "enfase": ["dark"]},
+    {"texto": "Mistake two: a radiator right next to it. Hello, brown tips.", "cena": "ar-seco", "enfase": ["radiator", "brown"]},
+    {"texto": "Mistake three: water left in the saucer.", "cena": "afogar", "enfase": ["saucer."]},
+    {"texto": "And the worst one?! Letting it dry out completely, then drenching it.", "cena": "secura", "enfase": ["completely,"], "choque": true},
+    {"texto": "The fix?! Check the soil with your finger first.", "cena": "dedo", "enfase": ["finger"]},
+    {"texto": "Keep it lightly moist, never soggy.", "cena": "regar", "enfase": ["never"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
