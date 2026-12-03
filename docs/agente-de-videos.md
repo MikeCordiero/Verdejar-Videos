@@ -36,9 +36,10 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 
 - **O hook é o mais importante.** Os 2 primeiros segundos decidem se a pessoa fica: é aí que
   se perde a maior parte de quem vê. Segue a secção «O hook», abaixo, à letra.
-- **O hook e a fala seguinte são os mais expressivos** (a voz dá-lhes mais energia sozinha): o hook acaba em `?` ou `!`, e a segunda fala começa por uma interjeição com `!` («Relax!», «Don't panic!», «Good news!»). A pontuação é o que dá a entoação à voz.
+- **O hook e a fala seguinte são os mais expressivos** (a voz dá-lhes mais energia sozinha): o hook acaba em `?` ou `!`, e a segunda fala começa por uma interjeição com `!` («Relax!», «Don't panic!», «Good news!»; nos tops pode ser «Number one!» ou «First up!»). A pontuação é o que dá a entoação à voz.
 - **Dois tons, um a seguir ao outro.** Depois do hook, a segunda fala acalma e acolhe
   («Relax! It's probably just the watering»). O choque prende; a calma é a marca.
+  (Nos tops não há choque a acalmar: o hook anuncia a lista e o vídeo segue direto.)
 - **15 a 45 segundos, com calma**: 5 a 12 falas, 22 a 80 palavras faladas (sem contar a última). A voz fala ao ritmo normal, com pausas grandes entre frases e entre falas; frases curtas, uma ideia por fala. Mais curto é melhor quando o artigo é simples: não se enche para chegar aos 45.
 - **Inglês simples**, tom calmo e acolhedor. Sem superlativos («the best»), sem urgência
   («Download now»).
@@ -73,6 +74,14 @@ razão para ficar:
 **O mínimo é valor + tensão + (número ou recompensa).** O hook tem no máximo 9 palavras; o que
 não couber passa para a segunda fala, que aprofunda a tensão ou confirma a promessa.
 
+**Vídeos de enumerar (tops, «as 5 melhores plantas para…»): não é preciso começar com uma
+pergunta nem com um problema.** O hook pode anunciar logo a lista, de forma direta e com `!`:
+«5 plants that love a dark room!», «4 best plants for your bathroom!», «Top 3 plants for a
+sunny window!». Aqui o número concreto e o tema já chegam (não é preciso tensão), e o
+`padrao` é `lista` ou `ranking`. A segunda fala também não precisa de acalmar: pode ir
+direta à primeira planta ou confirmar a promessa («Number one is almost impossible to kill!»).
+A primeira cena pode ser logo a primeira planta (`item`) ou a planta `feliz`.
+
 **Escolhe um padrão** (vai em `"padrao"`; não repitas o do vídeo anterior, vê o registo):
 
 | `padrao` | o que é | exemplo |
@@ -90,12 +99,13 @@ Regras de sempre:
 
 - **Segunda pessoa e concreto**: «your plant», com a planta ou o sintoma nomeados («yellow
   leaves», «your jade plant»). Quem tem esse problema reconhece-se e fica.
-- **Começa logo pelo problema**: nada de «Hey», «Today», «Did you know», «In this video», «Let's».
+- **Começa logo pelo problema** (ou, nos tops, logo pela lista): nada de «Hey», «Today», «Did you know», «In this video», «Let's».
 - **Abre um ciclo que só fecha perto do fim**: se o hook promete três erros, o pior é o
   último; se pergunta porquê, a resposta certa chega na viragem, antes da fala da `app`.
 - **O hook promete o que o vídeo cumpre.** Nada de «this saves every plant».
 - **A primeira cena já mostra o problema em movimento** (`triste`, `afogar`, `ar-seco`,
-  `sol-forte`…): nunca uma planta feliz e parada no primeiro segundo.
+  `sol-forte`…): nunca uma planta feliz e parada no primeiro segundo. Nos tops, pode ser a
+  primeira planta da lista (`item`), que entra a crescer.
 - **Funciona sem som**: o texto do hook e o título fixo contam a história sozinhos.
 
 **O título fixo** (`"titulo"`): o hook em versão curta, **até 6 palavras e 34 caracteres**,
@@ -113,8 +123,8 @@ a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant m
 - Sem gordura: se uma fala não serve a promessa do hook, sai. 25 s vistos até ao fim valem mais
   do que 45 s abandonados a meio.
 
-**Antes do commit, confirma**: ≤ 9 palavras e começa pelo problema · tensão + número ou
-recompensa · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
+**Antes do commit, confirma**: ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
+tensão + número ou recompensa (nos tops, número + tema) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
 cena mostra o problema · o vídeo cumpre a promessa · padrão diferente do vídeo anterior · sem
 «Verdejar», sem estatísticas inventadas, sem números de rega.
 
@@ -128,7 +138,8 @@ cena mostra o problema · o vídeo cumpre a promessa · padrão diferente do ví
   `app` → `link`.
 - `lista` — listas («red plants for Christmas»): hook → 2 a 4 plantas com a cena `item`
   (uma por fala, com `item.nome` curto e a forma/cor mais parecida) → `app` → `link`.
-  O hook pode já mostrar a primeira planta (cena `item` com o mesmo nome).
+  O hook pode já mostrar a primeira planta (cena `item` com o mesmo nome) e pode ser só o
+  anúncio da lista, sem pergunta («5 best plants for a dark bedroom!»): ver «O hook».
 
 ## As cenas
 
