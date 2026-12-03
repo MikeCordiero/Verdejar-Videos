@@ -8,6 +8,7 @@ export const CENAS = ['triste', 'calma', 'copo', 'afogar', 'secura', 'calendario
 export const FORMAS = ['folhagem', 'flor', 'cato', 'espada', 'palmeira', 'arvore'];
 export const VASOS = ['azul', 'rosa', 'lilas', 'terracota', 'creme', 'verde'];
 export const CORES = ['vermelho', 'rosa', 'branco', 'roxo', 'amarelo', 'laranja'];
+export const LUGARES = ['classico', 'sala', 'cozinha', 'quarto', 'casa-de-banho', 'escritorio', 'janela', 'varanda'];
 export const PADROES = ['pergunta', 'erro', 'lista', 'ranking', 'antes-depois', 'mito', 'segredo', 'planta-fala'];
 
 export function validar(p, ficheiro = '') {
@@ -32,6 +33,7 @@ export function validar(p, ficheiro = '') {
   cfg(planta, 'planta');
   ok(typeof p.legenda === 'string' && p.legenda.length >= 20 && p.legenda.length <= 300, 'legenda (o texto do post, 20 a 300 caracteres) em falta');
   ok(!/https?:|www\./i.test(p.legenda || ''), 'a legenda não leva ligações (o Instagram não as abre; a ligação está na bio)');
+  if (p.lugar !== undefined) ok(LUGARES.includes(p.lugar), `lugar (o fundo do vídeo) tem de ser um de: ${LUGARES.join(', ')}`);
   const beats = Array.isArray(p.beats) ? p.beats : [];
   ok(beats.length >= 5 && beats.length <= 12, 'entre 5 e 12 falas (beats)');
   let palavras = 0;
@@ -44,6 +46,7 @@ export function validar(p, ficheiro = '') {
     ok(!/\b\d+\s*(days?|weeks?|times a)\b/i.test(b.texto || ''), `${onde}: sem números de rega ("every 7 days"): cada casa é diferente, e os números são da app`);
     (b.enfase || []).forEach((w) => ok((b.texto || '').toLowerCase().includes(String(w).toLowerCase()), `${onde}: a ênfase "${w}" não está no texto`));
     ok((b.enfase || []).length <= 2, `${onde}: no máximo 2 palavras em ênfase`);
+    if (b.lugar !== undefined) ok(LUGARES.includes(b.lugar), `${onde}: lugar "${b.lugar}" não existe (lugares: ${LUGARES.join(', ')})`);
     if (b.cena === 'item') { ok(b.item && typeof b.item === 'object', `${onde}: a cena "item" precisa de "item"`); if (b.item) { cfg(b.item, `${onde}.item`); ok(typeof b.item.nome === 'string' && b.item.nome.length > 1 && b.item.nome.length <= 22, `${onde}.item.nome (até 22 caracteres) em falta`); } }
     if (b.cena !== 'link') palavras += (b.texto || '').split(/\s+/).filter(Boolean).length;
   });

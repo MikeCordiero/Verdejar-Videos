@@ -1,0 +1,19 @@
+{
+ "artigo": {"endereco": "lugares", "titulo": "Exemplo: 5 sítios para a tua planta", "planta": "Pothos"},
+ "modelo": "lista", "padrao": "lista", "titulo": "5 spots your plant loves",
+ "natal": false,
+ "lugar": "sala",
+ "planta": {"forma": "folhagem", "vaso": "terracota"},
+ "beats": [
+  {"texto": "5 spots your plant will love!", "cena": "triste", "lugar": "classico", "enfase": ["love!"], "choque": true},
+  {"texto": "Good news! Your home has more than one.", "cena": "calma", "lugar": "classico", "enfase": ["home"]},
+  {"texto": "The living room, near bright indirect light.", "cena": "item", "lugar": "sala", "item": {"nome": "Living room", "forma": "folhagem", "vaso": "terracota"}, "enfase": ["living"]},
+  {"texto": "The kitchen, where steam keeps the air humid.", "cena": "item", "lugar": "cozinha", "item": {"nome": "Kitchen", "forma": "espada", "vaso": "creme"}, "enfase": ["kitchen,"]},
+  {"texto": "The bedroom, right next to your bed.", "cena": "item", "lugar": "quarto", "item": {"nome": "Bedroom", "forma": "palmeira", "vaso": "azul"}, "enfase": ["bed."]},
+  {"texto": "The bathroom loves ferns and pothos.", "cena": "item", "lugar": "casa-de-banho", "item": {"nome": "Bathroom", "forma": "folhagem", "vaso": "rosa"}, "enfase": ["bathroom"]},
+  {"texto": "And a bright windowsill, best of all!", "cena": "feliz", "lugar": "janela", "enfase": ["windowsill,"]},
+  {"texto": "Not sure what each spot needs? There's an app for that.", "cena": "app", "lugar": "janela", "enfase": ["app"]},
+  {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+ ],
+ "legenda": "Every room can be a home for a plant. Pick the spot that matches its light."
+}
