@@ -1,0 +1,23 @@
+{
+  "artigo": {"endereco": "how-to-keep-a-poinsettia-alive-after-christmas", "titulo": "How to keep a poinsettia alive after Christmas", "planta": "Poinsettia"},
+  "modelo": "erros",
+  "padrao": "lista",
+  "titulo": "Don't bin your poinsettia",
+  "natal": true,
+  "lugar": "sala",
+  "planta": {"forma": "flor", "vaso": "creme", "corFlor": "vermelho", "bracteas": true},
+  "legenda": "A poinsettia doesn't have to go in the bin in January. Winter light, a spring prune, summer growth and long dark autumn nights can bring the colour back.",
+  "beats": [
+    {"texto": "Don't bin your poinsettia! 4 steps keep it alive!", "cena": "triste", "enfase": ["bin", "4"], "choque": true},
+    {"texto": "Relax! It can live all year.", "cena": "calma", "enfase": ["all year"]},
+    {"texto": "Step one: winter. Bright light, no draughts.", "cena": "frio", "lugar": "janela", "enfase": ["draughts."]},
+    {"texto": "Water when the surface is dry.", "cena": "dedo", "seco": true, "enfase": ["dry."]},
+    {"texto": "Step two: in spring, prune it hard and repot.", "cena": "feliz", "lugar": "sala", "enfase": ["prune"]},
+    {"texto": "Step three: summer. Let it grow.", "cena": "feliz", "lugar": "varanda", "enfase": ["grow."]},
+    {"texto": "Know someone with a poinsettia?! Send them this!", "cena": "feliz", "enfase": ["Send"]},
+    {"texto": "Step four: from October, total darkness every night.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["darkness"], "choque": true},
+    {"texto": "Even one lamp keeps it green.", "cena": "pouca-luz", "enfase": ["lamp"]},
+    {"texto": "Every season is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

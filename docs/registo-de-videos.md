@@ -27,3 +27,4 @@
 | 2026-12-03 | how-to-care-for-an-areca-palm | erros | lista | Areca palm looking sad?! Avoid these 4 mistakes! |
 | 2026-12-03 | 5-plants-for-5-spots-in-your-home | lista | pergunta | Plant in the wrong spot?! 4 spots, 4 plants! |
 | 2026-12-03 | top-3-plants-for-your-bedroom | lista (quarto) | mito | Bedroom too dark for plants?! Not these 3! |
+| 2026-12-03 | how-to-keep-a-poinsettia-alive-after-christmas | erros (sala) | lista | Don't bin your poinsettia! 4 steps keep it alive! |
