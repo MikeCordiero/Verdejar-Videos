@@ -1,0 +1,22 @@
+{
+  "artigo": {"endereco": "why-are-my-houseplant-leaves-curling", "titulo": "Why are my houseplant's leaves curling?", "planta": "Monstera"},
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Your plant's leaves curling?",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "verde"},
+  "legenda": "Curling leaves are an early warning, not a death sentence. Feel the soil before you water: dry and soggy roots can look exactly the same on the leaves.",
+  "beats": [
+    {"texto": "Your plant's leaves curling?! Here are 4 reasons!", "cena": "triste", "lugar": "classico", "enfase": ["curling?!"], "choque": true},
+    {"texto": "Don't panic! A curling leaf is an early warning.", "cena": "calma", "lugar": "janela", "enfase": ["warning."]},
+    {"texto": "One. Dry, crumbly soil. It's thirsty.", "cena": "secura", "enfase": ["thirsty."]},
+    {"texto": "Two. Strong direct sun, or heat.", "cena": "sol-forte", "enfase": ["sun,"]},
+    {"texto": "Three. Dry air from the heating.", "cena": "ar-seco", "lugar": "sala", "enfase": ["heating"]},
+    {"texto": "Send this to a friend with a curling plant!", "cena": "ar-seco", "enfase": ["friend"]},
+    {"texto": "And the last one?! Soggy soil looks just like thirst!", "cena": "afogar", "enfase": ["Soggy"], "choque": true},
+    {"texto": "So check the soil first. Water only when it's dry.", "cena": "dedo", "seco": true, "enfase": ["first."]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
