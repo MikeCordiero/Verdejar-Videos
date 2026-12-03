@@ -76,8 +76,8 @@ não couber passa para a segunda fala, que aprofunda a tensão ou confirma a pro
 
 **Vídeos de enumerar (tops, «as 5 melhores plantas para…»): não é preciso começar com uma
 pergunta nem com um problema.** O hook pode anunciar logo a lista, de forma direta e com `!`:
-«5 plants that love a dark room!», «4 best plants for your bathroom!», «Top 3 plants for a
-sunny window!». Aqui o número concreto e o tema já chegam (não é preciso tensão), e o
+«5 plants that will love your dark bedroom!», «4 best plants for your bathroom!», «Top 3 plants
+for your sunny window!» (sempre a falar com quem vê: ver «Fala diretamente com quem vê»). Aqui o número concreto e o tema já chegam (não é preciso tensão), e o
 `padrao` é `lista` ou `ranking`. A segunda fala também não precisa de acalmar: pode ir
 direta à primeira planta ou confirmar a promessa («Number one is almost impossible to kill!»).
 A primeira cena pode ser logo a primeira planta (`item`) ou a planta `feliz`.
@@ -97,8 +97,13 @@ A primeira cena pode ser logo a primeira planta (`item`) ou a planta `feliz`.
 
 Regras de sempre:
 
-- **Segunda pessoa e concreto**: «your plant», com a planta ou o sintoma nomeados («yellow
-  leaves», «your jade plant»). Quem tem esse problema reconhece-se e fica.
+- **Fala diretamente com quem vê** (`you`/`your`, ou `I`/`my` no `planta-fala`): é a pessoa e
+  a casa *dela*, não um tema. «Is your bedroom too dark for plants?!», não «Bedroom too dark
+  for plants?!»; «Is your plant in the wrong spot?!», não «Plant in the wrong spot?!». Vale
+  também para os tops («4 plants that will love your bathroom!») e, quando couber, para o
+  título fixo («Your bedroom too dark?»). O validador recusa um hook sem `you`/`your`/`I`/`my`.
+- **Concreto**: a planta ou o sintoma nomeados («yellow leaves», «your jade plant»). Quem tem
+  esse problema reconhece-se e fica.
 - **Começa logo pelo problema** (ou, nos tops, logo pela lista): nada de «Hey», «Today», «Did you know», «In this video», «Let's».
 - **Abre um ciclo que só fecha perto do fim**: se o hook promete três erros, o pior é o
   último; se pergunta porquê, a resposta certa chega na viragem, antes da fala da `app`.
@@ -135,7 +140,7 @@ a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant m
   do que 45 s abandonados a meio.
 
 **Antes do commit, confirma**: ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
-tensão + número ou recompensa (nos tops, número + tema) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
+tensão + número ou recompensa (nos tops, número + tema) · fala com quem vê (`you`/`your`) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
 cena mostra o problema · o vídeo cumpre a promessa · se enumera, a fala de partilha está antes do último ponto · padrão diferente do vídeo anterior · sem
 «Verdejar», sem estatísticas inventadas, sem números de rega.
 
@@ -151,7 +156,7 @@ cena mostra o problema · o vídeo cumpre a promessa · se enumera, a fala de pa
   (uma por fala, com `item.nome` curto e a forma/cor mais parecida) → `app` → `link`.
   A fala de partilha vai antes da última planta (ver «Segurar até ao fim»).
   O hook pode já mostrar a primeira planta (cena `item` com o mesmo nome) e pode ser só o
-  anúncio da lista, sem pergunta («5 best plants for a dark bedroom!»): ver «O hook».
+  anúncio da lista, sem pergunta («5 best plants for your dark bedroom!»): ver «O hook».
 
 ## As cenas
 

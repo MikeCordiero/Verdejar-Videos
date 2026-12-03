@@ -58,6 +58,7 @@ export function validar(p, ficheiro = '') {
   const hook = (beats[0]?.texto || '').trim();
   ok(!/^(hey|hi|hello|today|so,?|did you know|in this video|let's|let me|welcome|here's how|watering a plant)\b/i.test(hook), 'o hook começa logo pelo problema: sem rodeios ("Today…", "Did you know…", "Hey…")');
   ok(/[?!]$/.test(hook), 'o hook acaba em "?!", "?" ou "!"');
+  ok(/\b(you|your|you're|yours|yourself|i|i'm|my|me)\b/i.test(hook), 'o hook fala diretamente com quem vê: "your bedroom", "you" (ou "I"/"my" no planta-fala), não "Bedroom too dark…"');
   ok(PADROES.includes(p.padrao), `padrao (o padrão do hook) tem de ser um de: ${PADROES.join(', ')}`);
   const t = typeof p.titulo === 'string' ? p.titulo.trim() : '';
   ok(t.length >= 3 && t.length <= 34 && t.split(/\s+/).length <= 6, 'titulo (o título fixo no topo: o hook em versão curta, até 6 palavras e 34 caracteres) em falta');
