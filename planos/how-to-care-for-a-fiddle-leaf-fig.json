@@ -1,0 +1,101 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-fiddle-leaf-fig",
+    "titulo": "How to care for a fiddle-leaf fig (Ficus lyrata)?",
+    "planta": "Fiddle-leaf fig"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Your fig isn't fussy",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "creme"
+  },
+  "legenda": "A fiddle-leaf fig isn't as fussy as its reputation says. It wants bright light, soil that dries between waterings and, above all, a spot where it can settle.",
+  "beats": [
+    {
+      "texto": "Your fiddle-leaf fig isn't fussy! Avoid these 3 mistakes!",
+      "cena": "triste",
+      "lugar": "classico",
+      "enfase": [
+        "fussy!",
+        "3"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! It just hates change.",
+      "cena": "calma",
+      "lugar": "sala",
+      "enfase": [
+        "change."
+      ]
+    },
+    {
+      "texto": "Mistake one: a dark corner. Leaves drop.",
+      "cena": "pouca-luz",
+      "enfase": [
+        "dark"
+      ]
+    },
+    {
+      "texto": "Mistake two: watering on a fixed day.",
+      "cena": "calendario",
+      "enfase": [
+        "fixed"
+      ]
+    },
+    {
+      "texto": "Wet roots rot.",
+      "cena": "afogar",
+      "enfase": [
+        "rot."
+      ]
+    },
+    {
+      "texto": "Send this to a friend with a sulking fig!",
+      "cena": "afogar",
+      "enfase": [
+        "sulking"
+      ]
+    },
+    {
+      "texto": "And the worst one?! Moving it around.",
+      "cena": "triste",
+      "lugar": "escritorio",
+      "enfase": [
+        "Moving"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Pick a bright spot. Then leave it there.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": [
+        "leave"
+      ]
+    },
+    {
+      "texto": "Water when the top layer of soil is dry.",
+      "cena": "dedo",
+      "seco": true,
+      "enfase": [
+        "dry."
+      ]
+    },
+    {
+      "texto": "Every plant is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
