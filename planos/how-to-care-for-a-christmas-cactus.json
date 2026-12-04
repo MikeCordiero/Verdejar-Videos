@@ -1,0 +1,30 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-christmas-cactus",
+    "titulo": "How to care for a Christmas cactus?",
+    "planta": "Christmas cactus"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "3 Christmas cactus mistakes",
+  "natal": true,
+  "lugar": "janela",
+  "planta": {
+    "forma": "flor",
+    "vaso": "terracota",
+    "corFlor": "rosa"
+  },
+  "legenda": "A Christmas cactus is a forest cactus, not a desert one. Bright light without harsh sun, soil that dries between waterings, and no moving it while it's in bud.",
+  "beats": [
+    {"texto": "3 ways you're treating your Christmas cactus wrong!", "cena": "triste", "lugar": "classico", "enfase": ["wrong!", "3"], "choque": true},
+    {"texto": "Relax! It's a forest cactus, not a desert one.", "cena": "calma", "lugar": "janela", "enfase": ["forest"]},
+    {"texto": "Mistake one: harsh midday sun. The segments shrivel.", "cena": "sol-forte", "enfase": ["midday"]},
+    {"texto": "Mistake two: soggy soil. The roots rot.", "cena": "afogar", "enfase": ["soggy"]},
+    {"texto": "Know someone with a Christmas cactus? Send them this!", "cena": "afogar", "enfase": ["Send"]},
+    {"texto": "And the worst one?! Moving it while it's in bud.", "cena": "triste", "lugar": "sala", "enfase": ["Moving"], "choque": true},
+    {"texto": "The buds drop. Pick a bright spot and leave it there.", "cena": "feliz", "lugar": "janela", "enfase": ["leave"]},
+    {"texto": "Water only when the soil has dried.", "cena": "dedo", "seco": true, "enfase": ["dried."]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

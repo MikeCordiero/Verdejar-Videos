@@ -30,3 +30,4 @@
 | 2026-12-03 | how-to-keep-a-poinsettia-alive-after-christmas | erros (sala) | lista | Don't bin your poinsettia! 4 steps keep it alive! |
 | 2026-12-03 | why-are-my-houseplant-leaves-curling | sintoma (janela) | pergunta | Your plant's leaves curling?! Here are 4 reasons! |
 | 2026-12-04 | how-to-care-for-a-fiddle-leaf-fig | erros (sala) | mito | Your fiddle-leaf fig isn't fussy! Avoid these 3 mistakes! |
+| 2026-12-04 | how-to-care-for-a-christmas-cactus | erros (janela) | erro | 3 ways you're treating your Christmas cactus wrong! |
