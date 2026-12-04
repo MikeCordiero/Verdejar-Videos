@@ -1,0 +1,115 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-your-living-room",
+    "titulo": "Top 3 plants for your living room, and why",
+    "planta": "Monstera"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your living room",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "terracota"
+  },
+  "pronuncia": {
+    "monstera": "mon-STAIR-uh"
+  },
+  "legenda": "The living room has the biggest window and the most space, so it suits plants that want light and room to grow. Monstera, fiddle-leaf fig and rubber plant all fit.",
+  "beats": [
+    {
+      "texto": "3 plants that will love your living room!",
+      "cena": "item",
+      "item": {
+        "nome": "Monstera",
+        "forma": "folhagem",
+        "vaso": "terracota"
+      },
+      "enfase": [
+        "love"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "First up! The monstera fills an empty corner.",
+      "cena": "item",
+      "item": {
+        "nome": "Monstera",
+        "forma": "folhagem",
+        "vaso": "terracota"
+      },
+      "enfase": [
+        "corner."
+      ]
+    },
+    {
+      "texto": "Give it bright light, or new leaves grow without holes.",
+      "cena": "pouca-luz",
+      "enfase": [
+        "holes."
+      ]
+    },
+    {
+      "texto": "Next, the fiddle-leaf fig. Pick its spot and leave it.",
+      "cena": "item",
+      "item": {
+        "nome": "Fiddle-leaf fig",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "leave"
+      ]
+    },
+    {
+      "texto": "Know someone with an empty corner?! Send them this!",
+      "cena": "item",
+      "item": {
+        "nome": "Fiddle-leaf fig",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "And the rubber plant. The most forgiving one.",
+      "cena": "item",
+      "item": {
+        "nome": "Rubber plant",
+        "forma": "folhagem",
+        "vaso": "azul"
+      },
+      "enfase": [
+        "forgiving"
+      ]
+    },
+    {
+      "texto": "Keep them away from radiators and draughts.",
+      "cena": "ar-seco",
+      "enfase": [
+        "radiators"
+      ]
+    },
+    {
+      "texto": "And check the soil before you water.",
+      "cena": "dedo",
+      "enfase": [
+        "soil"
+      ]
+    },
+    {
+      "texto": "Every window is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
