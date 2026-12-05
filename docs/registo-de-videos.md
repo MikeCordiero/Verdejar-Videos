@@ -32,3 +32,4 @@
 | 2026-12-04 | how-to-care-for-a-fiddle-leaf-fig | erros (sala) | mito | Your fiddle-leaf fig isn't fussy! Avoid these 3 mistakes! |
 | 2026-12-04 | how-to-care-for-a-christmas-cactus | erros (janela) | erro | 3 ways you're treating your Christmas cactus wrong! |
 | 2026-12-04 | top-3-plants-for-your-living-room | lista (sala) | lista | 3 plants that will love your living room! |
+| 2026-12-05 | world-soil-day-your-potting-soil | sintoma (sala) | segredo | Nobody checks this in your pots! 4 warning signs! |

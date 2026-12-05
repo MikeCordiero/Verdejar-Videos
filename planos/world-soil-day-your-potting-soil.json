@@ -1,0 +1,92 @@
+{
+  "artigo": {
+    "endereco": "world-soil-day-your-potting-soil",
+    "titulo": "World Soil Day: what about the soil in your pots?",
+    "planta": "Pothos"
+  },
+  "modelo": "sintoma",
+  "padrao": "segredo",
+  "titulo": "Is your soil worn out?",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "creme"
+  },
+  "pronuncia": {
+    "pothos": "POH-thos"
+  },
+  "legenda": "Today is World Soil Day, and this year it's about compacted soil. The compost in your pots slowly gets tight too, and the roots feel it first.",
+  "beats": [
+    {
+      "texto": "Nobody checks this in your pots! 4 warning signs!",
+      "cena": "afogar",
+      "enfase": [
+        "Nobody"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! It's just tired soil.",
+      "cena": "calma",
+      "enfase": [
+        "tired"
+      ]
+    },
+    {
+      "texto": "One. Water sits on top and soaks in slowly.",
+      "cena": "afogar",
+      "enfase": [
+        "sits"
+      ]
+    },
+    {
+      "texto": "Two. The soil has sunk away from the rim.",
+      "cena": "secura",
+      "enfase": [
+        "sunk"
+      ]
+    },
+    {
+      "texto": "Three. Roots poke out of the drainage hole.",
+      "cena": "triste",
+      "enfase": [
+        "Roots"
+      ]
+    },
+    {
+      "texto": "Know someone with tired old pots?! Send them this!",
+      "cena": "triste",
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "And four! It wilts even though the soil is damp.",
+      "cena": "dedo",
+      "seco": false,
+      "enfase": [
+        "damp."
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Don't repot now. Water less, only when it's dry.",
+      "cena": "regar",
+      "enfase": [
+        "less,"
+      ]
+    },
+    {
+      "texto": "Every pot is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
