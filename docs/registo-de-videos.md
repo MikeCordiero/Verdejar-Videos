@@ -41,3 +41,4 @@
 | 2026-12-06 | free-alternative-to-folly | erros (escritorio) | lista | 3 things that change your fiddle-leaf fig's watering! |
 | 2026-12-06 | alternative-to-plantora | erros (janela) | pergunta | Moved your orchid?! Here's why your reminder's now wrong! |
 | 2026-12-06 | alternative-to-plantnet | erros (varanda) | antes-depois | From mystery plant to thriving ivy in two steps! |
+| 2026-12-06 | alternative-to-letplant | erros (sala) | mito | Think your palm needs a moisture sensor?! It doesn't! |

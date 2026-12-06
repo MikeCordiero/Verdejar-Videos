@@ -1,0 +1,28 @@
+{
+  "artigo": {
+    "endereco": "alternative-to-letplant",
+    "titulo": "Alternative to LetPlant: all free, no Premium and no sensor",
+    "planta": "Areca palm"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Sensor for your palm?",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "palmeira",
+    "vaso": "creme"
+  },
+  "legenda": "A moisture sensor isn't the only way to know when to water. Your finger in the soil tells you whether your areca palm is dry or still damp.",
+  "beats": [
+    {"texto": "Think your palm needs a moisture sensor?! It doesn't!", "cena": "triste", "lugar": "classico", "enfase": ["sensor"], "choque": true},
+    {"texto": "Relax! Your finger already does the job.", "cena": "calma", "lugar": "sala", "enfase": ["finger"]},
+    {"texto": "Touch the soil before you water.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Still damp?! Leave it for now.", "cena": "dedo", "seco": false, "enfase": ["damp?!"]},
+    {"texto": "Dry?! Then it's time to water.", "cena": "regar", "enfase": ["Dry?!"]},
+    {"texto": "Your areca drinks one way in July.", "cena": "feliz", "enfase": ["July."]},
+    {"texto": "And another way in January.", "cena": "frio", "enfase": ["January."]},
+    {"texto": "No gadgets needed. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
