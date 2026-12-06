@@ -39,3 +39,5 @@
 | 2026-12-06 | free-alternative-to-picturethis | erros (quarto) | planta-fala | I'm your peace lily. You're drowning me this winter! |
 | 2026-12-06 | free-alternative-to-blossom | erros (janela) | mito | Watering your aloe by pot size alone?! Not enough! |
 | 2026-12-06 | free-alternative-to-folly | erros (escritorio) | lista | 3 things that change your fiddle-leaf fig's watering! |
+| 2026-12-06 | alternative-to-plantora | erros (janela) | pergunta | Moved your orchid?! Here's why your reminder's now wrong! |
+| 2026-12-06 | alternative-to-plantnet | erros (varanda) | antes-depois | From mystery plant to thriving ivy in two steps! |

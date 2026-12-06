@@ -1,0 +1,29 @@
+{
+  "artigo": {
+    "endereco": "alternative-to-plantnet",
+    "titulo": "Alternative to Pl@ntNet for looking after houseplants",
+    "planta": "English ivy"
+  },
+  "modelo": "erros",
+  "padrao": "antes-depois",
+  "titulo": "Mystery plant to thriving ivy",
+  "natal": false,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "terracota"
+  },
+  "legenda": "Knowing a plant's name is only the first step. An ivy on a shady balcony drinks differently in summer and winter, so feel the soil before you water.",
+  "beats": [
+    {"texto": "From mystery plant to thriving ivy in two steps!", "cena": "triste", "lugar": "classico", "enfase": ["mystery", "thriving"], "choque": true},
+    {"texto": "Good news! Step one is just finding its name.", "cena": "calma", "lugar": "varanda", "enfase": ["name."]},
+    {"texto": "Snap a leaf with an identification app.", "cena": "feliz", "enfase": ["leaf"]},
+    {"texto": "Send this to a friend with a mystery plant!", "cena": "feliz", "enfase": ["friend"]},
+    {"texto": "Step two?! Knowing when it needs water.", "cena": "secura", "enfase": ["when"]},
+    {"texto": "On a shady balcony, ivy drinks one way in July.", "cena": "feliz", "enfase": ["July."]},
+    {"texto": "And another way in January.", "cena": "frio", "enfase": ["January."]},
+    {"texto": "So check the soil first, and water when it's dry.", "cena": "regar", "enfase": ["soil"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
