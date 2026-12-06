@@ -1,0 +1,29 @@
+{
+  "artigo": {
+    "endereco": "alternative-to-plantora",
+    "titulo": "Alternative to Plantora: reminders that work themselves out",
+    "planta": "Moth orchid"
+  },
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Moved your orchid?",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "rosa"
+  },
+  "legenda": "A moth orchid doesn't drink the same in every room, or in every month. A reminder you set once can't keep up, so feel the soil before you water.",
+  "beats": [
+    {"texto": "Moved your orchid?! Here's why your reminder's now wrong!", "cena": "triste", "lugar": "classico", "enfase": ["Moved", "wrong!"], "choque": true},
+    {"texto": "Relax! It's an easy one to fix.", "cena": "calma", "lugar": "janela", "enfase": ["easy"]},
+    {"texto": "A reminder you set yourself stays the same, every time.", "cena": "calendario", "enfase": ["same,"]},
+    {"texto": "But by a window, an orchid drinks at one pace.", "cena": "feliz", "enfase": ["window,"]},
+    {"texto": "In the bathroom, at another.", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["another."]},
+    {"texto": "And the month changes it again.", "cena": "calendario", "enfase": ["month"]},
+    {"texto": "The fix?! Touch the soil, and only water when it's dry.", "cena": "dedo", "seco": true, "enfase": ["soil,"]},
+    {"texto": "Every spot is different. There's an app that works it out for you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
