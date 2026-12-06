@@ -1,0 +1,87 @@
+{
+  "artigo": {
+    "endereco": "free-alternative-to-picturethis",
+    "titulo": "Free alternative to PictureThis for plant care",
+    "planta": "Peace lily"
+  },
+  "modelo": "erros",
+  "padrao": "planta-fala",
+  "titulo": "Drowning your peace lily?",
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {
+    "forma": "flor",
+    "vaso": "lilas",
+    "corFlor": "branco"
+  },
+  "legenda": "Knowing your plant's name is only the start. A peace lily drinks much more slowly in January than in July, so a reminder that never changes ends up drowning it.",
+  "beats": [
+    {
+      "texto": "I'm your peace lily. You're drowning me this winter!",
+      "cena": "afogar",
+      "lugar": "classico",
+      "enfase": [
+        "drowning"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Don't panic! One simple check fixes it.",
+      "cena": "calma",
+      "lugar": "quarto",
+      "enfase": [
+        "check"
+      ]
+    },
+    {
+      "texto": "Knowing my name is a start. It's not enough.",
+      "cena": "triste",
+      "enfase": [
+        "name"
+      ]
+    },
+    {
+      "texto": "In July, by a bright window, I drink fast.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": [
+        "fast."
+      ]
+    },
+    {
+      "texto": "In January, I drink much more slowly.",
+      "cena": "frio",
+      "enfase": [
+        "slowly."
+      ]
+    },
+    {
+      "texto": "So a fixed reminder ends up drowning me.",
+      "cena": "calendario",
+      "lugar": "quarto",
+      "enfase": [
+        "drowning"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "The fix?! Check my soil first, and water when it's dry.",
+      "cena": "dedo",
+      "seco": true,
+      "enfase": [
+        "soil"
+      ]
+    },
+    {
+      "texto": "Every month is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}

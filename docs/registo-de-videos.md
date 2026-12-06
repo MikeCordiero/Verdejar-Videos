@@ -36,3 +36,4 @@
 | 2026-12-06 | how-to-care-for-a-spider-plant | erros (cozinha) | pergunta | Spider plant tips turning brown?! Check your water! |
 | 2026-12-06 | free-alternative-to-planta | erros (janela) | segredo | Your watering reminder forgets one thing: your pot! |
 | 2026-12-06 | free-alternative-to-greg | erros (sala) | erro | 2 watering mistakes that drown your ZZ plant! |
+| 2026-12-06 | free-alternative-to-picturethis | erros (quarto) | planta-fala | I'm your peace lily. You're drowning me this winter! |
