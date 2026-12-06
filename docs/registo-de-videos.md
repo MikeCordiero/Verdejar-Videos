@@ -37,3 +37,5 @@
 | 2026-12-06 | free-alternative-to-planta | erros (janela) | segredo | Your watering reminder forgets one thing: your pot! |
 | 2026-12-06 | free-alternative-to-greg | erros (sala) | erro | 2 watering mistakes that drown your ZZ plant! |
 | 2026-12-06 | free-alternative-to-picturethis | erros (quarto) | planta-fala | I'm your peace lily. You're drowning me this winter! |
+| 2026-12-06 | free-alternative-to-blossom | erros (janela) | mito | Watering your aloe by pot size alone?! Not enough! |
+| 2026-12-06 | free-alternative-to-folly | erros (escritorio) | lista | 3 things that change your fiddle-leaf fig's watering! |

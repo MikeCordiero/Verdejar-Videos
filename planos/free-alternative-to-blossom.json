@@ -1,0 +1,25 @@
+{
+  "artigo": {
+    "endereco": "free-alternative-to-blossom",
+    "titulo": "Free alternative to Blossom: unlimited watering and reminders",
+    "planta": "Aloe vera"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Pot size isn't enough",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "cato", "vaso": "terracota"},
+  "legenda": "Pot size matters, but so does what the pot is made of. Terracotta breathes and the compost dries faster than in plastic, so your aloe's rhythm changes too.",
+  "beats": [
+    {"texto": "Watering your aloe by pot size alone?! Not enough!", "cena": "afogar", "lugar": "classico", "enfase": ["size"], "choque": true},
+    {"texto": "Good news! The missing piece is easy to spot.", "cena": "calma", "lugar": "janela", "enfase": ["easy"]},
+    {"texto": "It's what the pot is made of.", "cena": "feliz", "enfase": ["made"]},
+    {"texto": "Terracotta breathes, so the soil dries faster.", "cena": "secura", "enfase": ["breathes,"]},
+    {"texto": "Plastic holds the water much longer.", "cena": "afogar", "enfase": ["longer."]},
+    {"texto": "Too much water shows in the leaves: mushy and brown.", "cena": "triste", "enfase": ["mushy"], "choque": true},
+    {"texto": "The fix?! Check the soil first. Still wet? Don't water.", "cena": "dedo", "seco": false, "enfase": ["soil"]},
+    {"texto": "Every pot is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
