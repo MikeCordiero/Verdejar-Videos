@@ -1,0 +1,94 @@
+{
+  "artigo": {
+    "endereco": "free-alternative-to-greg",
+    "titulo": "Free alternative to Greg: precision watering without Super Greg",
+    "planta": "ZZ plant"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "2 ZZ plant mistakes",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "espada",
+    "vaso": "azul"
+  },
+  "legenda": "The same ZZ plant drinks at different rates depending on the window. It stores its own water and handles overwatering badly, so feel the soil before you water.",
+  "beats": [
+    {
+      "texto": "2 watering mistakes that drown your ZZ plant!",
+      "cena": "afogar",
+      "lugar": "classico",
+      "enfase": [
+        "drown"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! Both are easy to fix.",
+      "cena": "calma",
+      "lugar": "sala",
+      "enfase": [
+        "easy"
+      ]
+    },
+    {
+      "texto": "Mistake one?! Same watering day for every plant.",
+      "cena": "calendario",
+      "enfase": [
+        "same"
+      ]
+    },
+    {
+      "texto": "By a sunny window, a ZZ drinks faster.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": [
+        "sunny"
+      ]
+    },
+    {
+      "texto": "Know someone with a ZZ? Send them this!",
+      "cena": "feliz",
+      "enfase": [
+        "Send"
+      ],
+      "lugar": "janela"
+    },
+    {
+      "texto": "And the worst one?! Watering before the soil dries out.",
+      "cena": "afogar",
+      "enfase": [
+        "before"
+      ],
+      "choque": true,
+      "lugar": "sala"
+    },
+    {
+      "texto": "A ZZ stores its own water. Too much drowns it.",
+      "cena": "triste",
+      "enfase": [
+        "stores"
+      ]
+    },
+    {
+      "texto": "The fix?! Feel the soil, and water when it's dry.",
+      "cena": "dedo",
+      "seco": true,
+      "enfase": [
+        "soil"
+      ]
+    },
+    {
+      "texto": "Every spot is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
