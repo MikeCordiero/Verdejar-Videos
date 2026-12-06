@@ -1,0 +1,23 @@
+{
+  "artigo": {"endereco": "how-to-care-for-an-anthurium", "titulo": "How to care for an anthurium?", "planta": "Anthurium"},
+  "modelo": "erros",
+  "padrao": "lista",
+  "titulo": "3 anthurium mistakes",
+  "natal": true,
+  "lugar": "sala",
+  "planta": {"forma": "flor", "vaso": "creme", "corFlor": "vermelho"},
+  "pronuncia": {"anthurium": "an-THOOR-ee-um", "Anthurium": "an-THOOR-ee-um"},
+  "legenda": "Your Christmas anthurium can bloom for years, not just for December. Keep it warm and bright, away from the radiator, and never leave the compost soggy.",
+  "beats": [
+    {"texto": "3 mistakes that ruin your Christmas anthurium!", "cena": "triste", "enfase": ["ruin"], "choque": true},
+    {"texto": "Relax! It can bloom for years.", "cena": "calma", "enfase": ["years."]},
+    {"texto": "One: next to the radiator. Brown leaf edges.", "cena": "ar-seco", "enfase": ["radiator."]},
+    {"texto": "Two: too little light. Leaves, but no flowers.", "cena": "pouca-luz", "enfase": ["flowers."]},
+    {"texto": "Send this to a friend with a new anthurium! And the worst one?", "cena": "pouca-luz", "enfase": ["worst"]},
+    {"texto": "Soggy compost. Wet roots start to rot.", "cena": "afogar", "enfase": ["rot."], "choque": true},
+    {"texto": "Give it bright light, out of direct sun.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "And water only when the top layer is dry.", "cena": "dedo", "enfase": ["dry."]},
+    {"texto": "Its thirst changes in winter. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
