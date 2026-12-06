@@ -34,3 +34,4 @@
 | 2026-12-04 | top-3-plants-for-your-living-room | lista (sala) | lista | 3 plants that will love your living room! |
 | 2026-12-05 | world-soil-day-your-potting-soil | sintoma (sala) | segredo | Nobody checks this in your pots! 4 warning signs! |
 | 2026-12-06 | how-to-care-for-a-spider-plant | erros (cozinha) | pergunta | Spider plant tips turning brown?! Check your water! |
+| 2026-12-06 | free-alternative-to-planta | erros (janela) | segredo | Your watering reminder forgets one thing: your pot! |

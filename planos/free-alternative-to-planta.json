@@ -1,0 +1,28 @@
+{
+  "artigo": {
+    "endereco": "free-alternative-to-planta",
+    "titulo": "Free alternative to Planta: what changes with Verdejar?",
+    "planta": "Monstera"
+  },
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Your pot changes everything",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "terracota"
+  },
+  "legenda": "Two plants on the same windowsill can need water at very different rhythms. The pot matters: terracotta loses water through its walls, plastic doesn't, so check the soil first.",
+  "beats": [
+    {"texto": "Your watering reminder forgets one thing: your pot!", "cena": "afogar", "lugar": "classico", "enfase": ["pot!"], "choque": true},
+    {"texto": "Relax! It's an easy thing to fix.", "cena": "calma", "lugar": "janela", "enfase": ["easy"]},
+    {"texto": "Two plants on the same windowsill can drink at very different rhythms.", "cena": "feliz", "enfase": ["different"]},
+    {"texto": "Terracotta loses water through its walls. Plastic doesn't.", "cena": "secura", "enfase": ["Terracotta"]},
+    {"texto": "And in winter, the same plant drinks more slowly.", "cena": "frio", "enfase": ["winter,"]},
+    {"texto": "So a fixed day gets one plant right, and the other wrong.", "cena": "calendario", "enfase": ["wrong."], "choque": true},
+    {"texto": "The fix?! Check the soil first, then water when it's dry.", "cena": "dedo", "seco": true, "enfase": ["soil"]},
+    {"texto": "Every pot is different. There's an app that does the sums for you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
