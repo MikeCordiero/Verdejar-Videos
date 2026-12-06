@@ -1,0 +1,26 @@
+{
+  "artigo": {
+    "endereco": "free-alternative-to-folly",
+    "titulo": "Free alternative to Folly: Smart Care without Folly Pro",
+    "planta": "Fiddle-leaf fig"
+  },
+  "modelo": "erros",
+  "padrao": "lista",
+  "titulo": "3 things your fig feels",
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {"forma": "arvore", "vaso": "creme"},
+  "legenda": "A fiddle-leaf fig doesn't drink on a fixed schedule. The pot, the light and the season all change how fast the soil dries out.",
+  "beats": [
+    {"texto": "3 things that change your fiddle-leaf fig's watering!", "cena": "triste", "lugar": "classico", "enfase": ["3", "change"], "choque": true},
+    {"texto": "First up! The size of the pot.", "cena": "calma", "lugar": "escritorio", "enfase": ["pot."]},
+    {"texto": "A bigger pot holds more water, so it waits longer.", "cena": "regar", "enfase": ["bigger"]},
+    {"texto": "Number two! The light where it lives.", "cena": "pouca-luz", "enfase": ["light"]},
+    {"texto": "By a bright window, the soil dries faster.", "cena": "feliz", "lugar": "janela", "enfase": ["faster."]},
+    {"texto": "Know someone with a fiddle-leaf fig? Send them this!", "cena": "feliz", "lugar": "janela", "enfase": ["Send"]},
+    {"texto": "And the last one?! The season, and the weather outside.", "cena": "frio", "lugar": "escritorio", "enfase": ["season,"], "choque": true},
+    {"texto": "So a fixed schedule won't work. Check the soil first.", "cena": "dedo", "seco": true, "enfase": ["soil"]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
