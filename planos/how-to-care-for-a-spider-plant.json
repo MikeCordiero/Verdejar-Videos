@@ -1,0 +1,28 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-spider-plant",
+    "titulo": "How to care for a spider plant?",
+    "planta": "Spider plant"
+  },
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Spider plant brown tips?",
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "creme"
+  },
+  "legenda": "A spider plant forgives almost anything except the wrong water. If the tips turn brown, try rainwater or filtered water, and check the soil before you water.",
+  "beats": [
+    {"texto": "Spider plant tips turning brown?! Check your water!", "cena": "triste", "lugar": "classico", "enfase": ["brown?!", "water!"], "choque": true},
+    {"texto": "Relax! It forgives almost anything, except the wrong water.", "cena": "calma", "lugar": "cozinha", "enfase": ["wrong"]},
+    {"texto": "Chlorine and fluoride in tap water can brown the tips.", "cena": "triste", "enfase": ["tap"]},
+    {"texto": "Try rainwater, filtered or distilled water instead.", "cena": "regar", "enfase": ["rainwater,"]},
+    {"texto": "But here's the thing. A full saucer is worse than a missed watering.", "cena": "afogar", "enfase": ["saucer"], "choque": true},
+    {"texto": "Let the surface dry a little, then water.", "cena": "dedo", "seco": true, "enfase": ["dry"]},
+    {"texto": "Give it bright, indirect light, and it fills up with babies.", "cena": "feliz", "lugar": "janela", "enfase": ["babies."]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
