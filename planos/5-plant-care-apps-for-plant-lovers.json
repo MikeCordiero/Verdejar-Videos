@@ -1,0 +1,26 @@
+{
+  "artigo": {
+    "endereco": "5-plant-care-apps-for-plant-lovers",
+    "titulo": "5 plant care apps for plant lovers",
+    "planta": "Calathea"
+  },
+  "modelo": "erros",
+  "padrao": "planta-fala",
+  "titulo": "Winter changes my thirst",
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {"forma": "folhagem", "vaso": "lilas"},
+  "legenda": "A calathea by a north-facing window doesn't drink the same in July and in January. Let your finger in the soil confirm when it's time.",
+  "beats": [
+    {"texto": "I'm your calathea, and winter changes my thirst!", "cena": "frio", "lugar": "classico", "enfase": ["winter"], "choque": true},
+    {"texto": "Don't worry! I'm fussy, but I'm easy to read.", "cena": "calma", "lugar": "quarto", "enfase": ["easy"]},
+    {"texto": "In July, my soil dries out faster.", "cena": "secura", "enfase": ["July,"]},
+    {"texto": "In January, it stays damp for longer.", "cena": "dedo", "seco": false, "enfase": ["January,"]},
+    {"texto": "A fixed schedule can't keep up with that.", "cena": "calendario", "enfase": ["fixed"]},
+    {"texto": "So push your finger in the soil first.", "cena": "dedo", "seco": true, "enfase": ["finger"]},
+    {"texto": "Dry?! Then water me deeply.", "cena": "regar", "enfase": ["Dry?!"]},
+    {"texto": "My rhythm changes all year. There's an app that follows it.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "pronuncia": {"calathea": "kal-uh-THEE-uh"}
+}

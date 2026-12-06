@@ -1,0 +1,25 @@
+{
+  "artigo": {
+    "endereco": "5-free-plant-care-apps",
+    "titulo": "5 free plant care apps, and what each one gives for free",
+    "planta": "Pothos"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "One reminder, two pots?",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "terracota"},
+  "legenda": "A pothos in plastic and a pothos in terracotta don't dry out at the same pace. A reminder set by hand gives them both the same date.",
+  "beats": [
+    {"texto": "One watering reminder for all your pothos?! Big mistake!", "cena": "afogar", "lugar": "classico", "enfase": ["One", "mistake!"], "choque": true},
+    {"texto": "Relax! It's an easy one to fix.", "cena": "calma", "lugar": "janela", "enfase": ["easy"]},
+    {"texto": "In a plastic pot, the soil stays damp for longer.", "cena": "afogar", "enfase": ["plastic"]},
+    {"texto": "The same plant in terracotta dries out faster.", "cena": "secura", "enfase": ["terracotta"]},
+    {"texto": "But a reminder set by hand gives both the same date.", "cena": "calendario", "enfase": ["same"]},
+    {"texto": "So check the soil first.", "cena": "dedo", "seco": true, "enfase": ["soil"]},
+    {"texto": "Dry?! Then water deeply.", "cena": "regar", "enfase": ["Dry?!"]},
+    {"texto": "Every pot is different. There's a free app that works it out.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
