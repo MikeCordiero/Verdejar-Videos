@@ -1,0 +1,108 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-your-kitchen",
+    "titulo": "Top 3 plants for your kitchen, and why",
+    "planta": "Spider plant"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your kitchen",
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {
+    "forma": "espada",
+    "vaso": "azul"
+  },
+  "legenda": "A kitchen has little free space and a hob that heats up in seconds. Spider plant, Chinese money plant and thyme cope with all of that, and one of them goes in the pan.",
+  "beats": [
+    {
+      "texto": "3 plants that will love your kitchen!",
+      "cena": "item",
+      "item": {
+        "nome": "Spider plant",
+        "forma": "espada",
+        "vaso": "azul"
+      },
+      "enfase": [
+        "kitchen!"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "First up! The spider plant hangs off the worktop.",
+      "cena": "item",
+      "item": {
+        "nome": "Spider plant",
+        "forma": "espada",
+        "vaso": "azul"
+      },
+      "enfase": [
+        "hangs"
+      ]
+    },
+    {
+      "texto": "Next, the Chinese money plant, for a bright corner.",
+      "cena": "item",
+      "item": {
+        "nome": "Money plant",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "bright"
+      ]
+    },
+    {
+      "texto": "Know a home cook?! Send them this!",
+      "cena": "item",
+      "item": {
+        "nome": "Money plant",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "And the last one?! Thyme. You can cook with it!",
+      "cena": "item",
+      "item": {
+        "nome": "Thyme",
+        "forma": "folhagem",
+        "vaso": "terracota"
+      },
+      "enfase": [
+        "cook"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "It wants the sunniest windowsill.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": [
+        "sunniest"
+      ]
+    },
+    {
+      "texto": "Keep them away from the hob.",
+      "cena": "ar-seco",
+      "lugar": "cozinha",
+      "enfase": [
+        "hob"
+      ]
+    },
+    {
+      "texto": "Check the soil first. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
