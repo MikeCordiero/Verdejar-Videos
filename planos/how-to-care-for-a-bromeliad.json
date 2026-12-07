@@ -1,0 +1,22 @@
+{
+  "artigo": {"endereco": "how-to-care-for-a-bromeliad", "titulo": "How to care for a bromeliad?", "planta": "Bromeliad"},
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Your bromeliad's secret cup",
+  "natal": true,
+  "lugar": "sala",
+  "planta": {"forma": "flor", "vaso": "verde", "corFlor": "vermelho", "bracteas": true},
+  "legenda": "A bromeliad drinks from the cup in the middle of its leaves, not just from the soil. Keep a little fresh water there and the compost just moist.",
+  "beats": [
+    {"texto": "The one thing your bromeliad needs that nobody mentions!", "cena": "triste", "enfase": ["nobody"], "choque": true},
+    {"texto": "Relax! It just drinks in its own way.", "cena": "calma", "enfase": ["own"]},
+    {"texto": "Where the leaves meet, there's a cup.", "cena": "feliz", "enfase": ["cup."]},
+    {"texto": "Keep a little water in it, ideally rainwater.", "cena": "copo", "enfase": ["rainwater."]},
+    {"texto": "But don't let it sit for weeks. Tip it out and refill.", "cena": "copo", "enfase": ["refill."]},
+    {"texto": "And the soil?! Just moist. Check it first.", "cena": "dedo", "seco": false, "enfase": ["moist."]},
+    {"texto": "Soft centre?! That's too much water.", "cena": "afogar", "enfase": ["Soft"], "choque": true},
+    {"texto": "Keep it away from radiators and cold glass.", "cena": "ar-seco", "enfase": ["radiators"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

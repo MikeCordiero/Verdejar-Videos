@@ -46,3 +46,4 @@
 | 2026-12-06 | 5-free-plant-care-apps | erros (janela) | erro | One watering reminder for all your pothos?! Big mistake! |
 | 2026-12-06 | how-to-care-for-an-anthurium | erros (sala) | lista | 3 mistakes that ruin your Christmas anthurium! |
 | 2026-12-07 | how-often-to-water-a-rubber-plant | erros (janela) | mito | Little and often drowns your rubber plant! Here's why! |
+| 2026-12-07 | how-to-care-for-a-bromeliad | erros (sala) | segredo | The one thing your bromeliad needs that nobody mentions! |
