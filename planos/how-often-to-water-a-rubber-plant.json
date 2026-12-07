@@ -1,0 +1,22 @@
+{
+  "artigo": {"endereco": "how-often-to-water-a-rubber-plant", "titulo": "How often should you water a rubber plant?", "planta": "Rubber plant"},
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Little and often? No!",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "creme"},
+  "legenda": "Little sips keep a rubber plant's soil wet all the time, and the roots can't breathe. Let the top of the soil dry, then water thoroughly.",
+  "beats": [
+    {"texto": "Little and often drowns your rubber plant! Here's why!", "cena": "afogar", "enfase": ["drowns"], "choque": true},
+    {"texto": "Relax! It just needs a different habit.", "cena": "calma", "enfase": ["habit."]},
+    {"texto": "Little sips keep the soil wet all the time.", "cena": "copo", "enfase": ["wet"]},
+    {"texto": "The roots can't breathe, and the leaves turn yellow.", "cena": "triste", "enfase": ["yellow."], "choque": true},
+    {"texto": "The fix?! Check the soil first. Still damp?! Wait.", "cena": "dedo", "seco": false, "enfase": ["Wait."]},
+    {"texto": "Top of the soil dry?! Water slowly until it drains.", "cena": "regar", "enfase": ["slowly"]},
+    {"texto": "Then empty the saucer.", "cena": "regar", "enfase": ["saucer."]},
+    {"texto": "In winter it drinks less. Wait longer.", "cena": "frio", "enfase": ["winter"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

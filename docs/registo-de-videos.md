@@ -45,3 +45,4 @@
 | 2026-12-06 | 5-plant-care-apps-for-plant-lovers | erros (quarto) | planta-fala | I'm your calathea, and winter changes my thirst! |
 | 2026-12-06 | 5-free-plant-care-apps | erros (janela) | erro | One watering reminder for all your pothos?! Big mistake! |
 | 2026-12-06 | how-to-care-for-an-anthurium | erros (sala) | lista | 3 mistakes that ruin your Christmas anthurium! |
+| 2026-12-07 | how-often-to-water-a-rubber-plant | erros (janela) | mito | Little and often drowns your rubber plant! Here's why! |
