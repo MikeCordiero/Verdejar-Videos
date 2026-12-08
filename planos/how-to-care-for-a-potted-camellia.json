@@ -1,0 +1,22 @@
+{
+  "artigo": {"endereco": "how-to-care-for-a-potted-camellia", "titulo": "How to care for a potted camellia in winter", "planta": "Camellia"},
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Camellia buds dropping?",
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {"forma": "flor", "vaso": "terracota", "corFlor": "rosa"},
+  "legenda": "A camellia is an outdoor shrub: warm, heated rooms make its buds drop. Give it part shade, cool nights and compost that stays lightly moist.",
+  "beats": [
+    {"texto": "Camellia buds dropping?! Stop keeping it indoors!", "cena": "ar-seco", "lugar": "sala", "enfase": ["dropping?!"], "choque": true},
+    {"texto": "Relax! A camellia is an outdoor shrub.", "cena": "calma", "lugar": "varanda", "enfase": ["outdoor"]},
+    {"texto": "It needs cool nights to open its flowers.", "cena": "frio", "enfase": ["cool"]},
+    {"texto": "Give it part shade, away from cold wind.", "cena": "feliz", "enfase": ["shade,"]},
+    {"texto": "Want it for Christmas?! Only briefly, in a cool room.", "cena": "feliz", "lugar": "janela", "enfase": ["briefly,"]},
+    {"texto": "But here's the thing. The buds formed last summer.", "cena": "sol-forte", "lugar": "varanda", "enfase": ["summer."]},
+    {"texto": "A thirsty summer means dropped buds in winter.", "cena": "secura", "enfase": ["thirsty"], "choque": true},
+    {"texto": "Keep the compost lightly moist. Check the soil first.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
