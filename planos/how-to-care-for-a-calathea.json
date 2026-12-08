@@ -1,0 +1,23 @@
+{
+  "artigo": {"endereco": "how-to-care-for-a-calathea", "titulo": "How to care for a calathea (Goeppertia)?", "planta": "Calathea"},
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Your calathea going crispy?",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "creme"},
+  "legenda": "Crispy brown edges on a calathea usually come down to three things: the water, dry air and uneven watering. Fix those and the patterned leaves stay beautiful.",
+  "beats": [
+    {"texto": "Your calathea going crispy?! It's one of 3 things!", "cena": "triste", "lugar": "classico", "enfase": ["crispy?!"], "choque": true},
+    {"texto": "Relax! It's not fussy. It's just honest.", "cena": "calma", "lugar": "sala", "enfase": ["honest."]},
+    {"texto": "First, tap water. It can brown the tips.", "cena": "copo", "enfase": ["tap"]},
+    {"texto": "Try rainwater or distilled water.", "cena": "regar", "enfase": ["rainwater"]},
+    {"texto": "Second, dry air. Keep it away from the heater.", "cena": "ar-seco", "enfase": ["heater."]},
+    {"texto": "A bright, humid bathroom helps.", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["bathroom"]},
+    {"texto": "Send this to a friend with a crispy calathea!", "cena": "feliz", "enfase": ["friend"]},
+    {"texto": "And the third?! Uneven watering.", "cena": "secura", "enfase": ["Uneven"], "choque": true},
+    {"texto": "Keep it moist, never soggy. Check the soil first.", "cena": "dedo", "seco": false, "enfase": ["soil"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

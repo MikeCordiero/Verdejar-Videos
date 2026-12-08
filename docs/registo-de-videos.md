@@ -48,3 +48,4 @@
 | 2026-12-07 | how-often-to-water-a-rubber-plant | erros (janela) | mito | Little and often drowns your rubber plant! Here's why! |
 | 2026-12-07 | how-to-care-for-a-bromeliad | erros (sala) | segredo | The one thing your bromeliad needs that nobody mentions! |
 | 2026-12-07 | top-3-plants-for-your-kitchen | lista (cozinha) | lista | 3 plants that will love your kitchen! |
+| 2026-12-08 | how-to-care-for-a-calathea | erros (sala) | pergunta | Your calathea going crispy?! It's one of 3 things! |
