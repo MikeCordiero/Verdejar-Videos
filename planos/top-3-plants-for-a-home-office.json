@@ -1,0 +1,120 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-a-home-office",
+    "titulo": "Top 3 plants for a home office, and why",
+    "planta": "ZZ plant"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your home office",
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {
+    "forma": "espada",
+    "vaso": "verde"
+  },
+  "legenda": "A home office is darker than it looks, and the plant is the last thing on your mind. The ZZ plant, the heartleaf philodendron and the dragon tree cope with all of that.",
+  "beats": [
+    {
+      "texto": "3 plants that will love your home office!",
+      "cena": "item",
+      "item": {
+        "nome": "ZZ plant",
+        "forma": "espada",
+        "vaso": "verde"
+      },
+      "enfase": [
+        "office!"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "First up! The ZZ plant lives on your desk.",
+      "cena": "item",
+      "item": {
+        "nome": "ZZ plant",
+        "forma": "espada",
+        "vaso": "verde"
+      },
+      "enfase": [
+        "desk."
+      ]
+    },
+    {
+      "texto": "It even copes with lamplight and busy weeks.",
+      "cena": "item",
+      "item": {
+        "nome": "ZZ plant",
+        "forma": "espada",
+        "vaso": "verde"
+      },
+      "enfase": [
+        "lamplight"
+      ]
+    },
+    {
+      "texto": "Next, the heartleaf philodendron trails from a bookshelf.",
+      "cena": "item",
+      "item": {
+        "nome": "Philodendron",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "trails"
+      ]
+    },
+    {
+      "texto": "Know someone who works from home?! Send them this!",
+      "cena": "item",
+      "item": {
+        "nome": "Philodendron",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "And the last one?! The dragon tree, for the corner.",
+      "cena": "item",
+      "item": {
+        "nome": "Dragon tree",
+        "forma": "palmeira",
+        "vaso": "terracota"
+      },
+      "enfase": [
+        "corner."
+      ],
+      "choque": true
+    },
+    {
+      "texto": "It wants to be near the window.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": [
+        "window."
+      ]
+    },
+    {
+      "texto": "Keep all three away from the heater under your desk.",
+      "cena": "ar-seco",
+      "lugar": "escritorio",
+      "enfase": [
+        "heater"
+      ]
+    },
+    {
+      "texto": "Check the soil first. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
