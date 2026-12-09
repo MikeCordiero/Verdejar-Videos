@@ -1,0 +1,75 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-a-hallway",
+    "titulo": "Top 3 plants for a hallway, and why",
+    "planta": "Cast iron plant"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your hallway",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "espada",
+    "vaso": "terracota"
+  },
+  "legenda": "A hallway has little light, cold draughts from the front door and barely any room. The cast iron plant, the parlour palm and the Japanese aralia each handle a different part of it.",
+  "beats": [
+    {
+      "texto": "3 plants that will love your hallway!",
+      "cena": "item",
+      "item": {"nome": "Cast iron plant", "forma": "espada", "vaso": "terracota"},
+      "enfase": ["hallway!"],
+      "choque": true
+    },
+    {
+      "texto": "First up! The cast iron plant takes the darkest corner.",
+      "cena": "item",
+      "item": {"nome": "Cast iron plant", "forma": "espada", "vaso": "terracota"},
+      "enfase": ["darkest"]
+    },
+    {
+      "texto": "No window?! It copes. Just no direct sun.",
+      "cena": "pouca-luz",
+      "enfase": ["copes."]
+    },
+    {
+      "texto": "Next, the parlour palm, halfway along.",
+      "cena": "item",
+      "item": {"nome": "Parlour palm", "forma": "palmeira", "vaso": "creme"},
+      "enfase": ["halfway"]
+    },
+    {
+      "texto": "Not by the front door. Cold draughts drop its leaves.",
+      "cena": "frio",
+      "enfase": ["draughts"]
+    },
+    {
+      "texto": "Know someone with a gloomy hallway?! Send them this!",
+      "cena": "frio",
+      "enfase": ["Send"]
+    },
+    {
+      "texto": "And the last one?! The Japanese aralia likes it cool.",
+      "cena": "item",
+      "item": {"nome": "Japanese aralia", "forma": "folhagem", "vaso": "verde"},
+      "enfase": ["cool."],
+      "choque": true
+    },
+    {
+      "texto": "Give it a bright entrance near the glass.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": ["bright"]
+    },
+    {
+      "texto": "Each one drinks differently. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": ["app"]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
