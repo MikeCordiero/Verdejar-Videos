@@ -1,0 +1,94 @@
+{
+  "artigo": {
+    "endereco": "how-to-grow-nandina-in-a-pot",
+    "titulo": "How to grow nandina (heavenly bamboo) in a pot",
+    "planta": "Nandina"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "No berries on your nandina?",
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "terracota",
+    "corFlor": "vermelho"
+  },
+  "pronuncia": {
+    "nandina": "nan-DEE-nuh"
+  },
+  "legenda": "A nandina without red berries is usually down to the variety or the secateurs. Keep it outdoors in sun, and prune only the oldest canes in late winter.",
+  "beats": [
+    {
+      "texto": "No red berries on your nandina?! Here's why!",
+      "cena": "triste",
+      "lugar": "classico",
+      "enfase": [
+        "berries"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! It's usually one of three things.",
+      "cena": "calma",
+      "lugar": "varanda",
+      "enfase": [
+        "three"
+      ]
+    },
+    {
+      "texto": "First, the variety. Many dwarf ones barely berry.",
+      "cena": "triste",
+      "enfase": [
+        "variety."
+      ]
+    },
+    {
+      "texto": "Second, pollination. Two plants close together help.",
+      "cena": "feliz",
+      "enfase": [
+        "Two"
+      ]
+    },
+    {
+      "texto": "Know a bare nandina? Send this! And the last one?",
+      "cena": "feliz",
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "Pruning. Berries form at the tips. Shearing cuts them off.",
+      "cena": "triste",
+      "enfase": [
+        "shearing"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Prune in late winter, oldest canes only. Never shear.",
+      "cena": "feliz",
+      "enfase": [
+        "Never"
+      ]
+    },
+    {
+      "texto": "Check the soil first, and let the pot drain.",
+      "cena": "dedo",
+      "enfase": [
+        "soil"
+      ]
+    },
+    {
+      "texto": "Every balcony is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
