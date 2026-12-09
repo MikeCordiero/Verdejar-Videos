@@ -51,3 +51,4 @@
 | 2026-12-08 | how-to-care-for-a-calathea | erros (sala) | pergunta | Your calathea going crispy?! It's one of 3 things! |
 | 2026-12-08 | how-to-care-for-a-potted-camellia | erros (varanda) | erro | Camellia buds dropping?! Stop keeping it indoors! |
 | 2026-12-08 | top-3-plants-for-a-home-office | lista (escritorio) | lista | 3 plants that will love your home office! |
+| 2026-12-09 | how-to-propagate-a-spider-plant | erros (janela) | erro | Cutting your spider plant babies?! Wait for this! |

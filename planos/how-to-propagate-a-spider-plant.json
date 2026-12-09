@@ -1,0 +1,93 @@
+{
+  "artigo": {
+    "endereco": "how-to-propagate-a-spider-plant",
+    "titulo": "How to propagate a spider plant from its babies?",
+    "planta": "Spider plant"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Don't cut the babies yet",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "azul"
+  },
+  "legenda": "Every baby on a spider plant is a new plant waiting for a pot. Let it root in moist compost before you cut the stalk, and the parent hardly notices.",
+  "beats": [
+    {
+      "texto": "Cutting your spider plant babies?! Wait for this!",
+      "cena": "triste",
+      "lugar": "classico",
+      "enfase": [
+        "babies?!",
+        "Wait"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Good news! Each baby is a new plant, ready to grow.",
+      "cena": "calma",
+      "lugar": "janela",
+      "enfase": [
+        "new"
+      ]
+    },
+    {
+      "texto": "First, look for short white roots.",
+      "cena": "feliz",
+      "enfase": [
+        "roots"
+      ]
+    },
+    {
+      "texto": "Rest it on moist compost and pin it down.",
+      "cena": "dedo",
+      "seco": false,
+      "enfase": [
+        "pin"
+      ]
+    },
+    {
+      "texto": "Once it feels firm, cut the stalk.",
+      "cena": "feliz",
+      "enfase": [
+        "firm,"
+      ]
+    },
+    {
+      "texto": "Prefer water?! Only the base goes in, never the leaves.",
+      "cena": "regar",
+      "enfase": [
+        "base"
+      ]
+    },
+    {
+      "texto": "But here's the thing. A big, soggy pot rots new roots.",
+      "cena": "afogar",
+      "enfase": [
+        "soggy"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Keep it small, moist, never soggy.",
+      "cena": "dedo",
+      "seco": false,
+      "enfase": [
+        "small,"
+      ]
+    },
+    {
+      "texto": "Every pot is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
