@@ -1,0 +1,78 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-a-bathroom-with-a-window",
+    "titulo": "Top 3 plants for a bathroom with a window, and why",
+    "planta": "Bird's nest fern"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your bathroom",
+  "natal": false,
+  "lugar": "casa-de-banho",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "azul"
+  },
+  "legenda": "A bathroom with a window gives plants humid air every day without any effort. The bird's nest fern, the maidenhair fern and the air plant each make the most of it.",
+  "beats": [
+    {
+      "texto": "3 plants that will love your steamy bathroom!",
+      "cena": "item",
+      "item": {"nome": "Bird's nest fern", "forma": "folhagem", "vaso": "azul"},
+      "enfase": ["steamy"],
+      "choque": true
+    },
+    {
+      "texto": "First up! The bird's nest fern loves the steam.",
+      "cena": "item",
+      "item": {"nome": "Bird's nest fern", "forma": "folhagem", "vaso": "azul"},
+      "enfase": ["steam."]
+    },
+    {
+      "texto": "It forgives a late watering, too.",
+      "cena": "dedo",
+      "enfase": ["forgives"]
+    },
+    {
+      "texto": "Next, the maidenhair fern. It needs humid air.",
+      "cena": "item",
+      "item": {"nome": "Maidenhair fern", "forma": "folhagem", "vaso": "creme"},
+      "enfase": ["humid"]
+    },
+    {
+      "texto": "In a heated room, its fronds crisp up.",
+      "cena": "ar-seco",
+      "lugar": "sala",
+      "enfase": ["crisp"]
+    },
+    {
+      "texto": "Send this to a friend with a bare bathroom!",
+      "cena": "ar-seco",
+      "enfase": ["Send"]
+    },
+    {
+      "texto": "And the last one?! The air plant needs no soil.",
+      "cena": "item",
+      "lugar": "casa-de-banho",
+      "item": {"nome": "Air plant", "forma": "espada", "vaso": "lilas"},
+      "enfase": ["no soil."],
+      "choque": true
+    },
+    {
+      "texto": "Keep it by the glass, and let it dry upside down.",
+      "cena": "feliz",
+      "lugar": "janela",
+      "enfase": ["upside down."]
+    },
+    {
+      "texto": "Same steam, different thirst. There's an app that tells you when.",
+      "cena": "app",
+      "lugar": "casa-de-banho",
+      "enfase": ["app"]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}

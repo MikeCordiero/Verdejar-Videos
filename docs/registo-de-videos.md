@@ -56,3 +56,4 @@
 | 2026-12-09 | top-3-plants-for-a-hallway | lista (sala) | lista | 3 plants that will love your hallway! |
 | 2026-12-10 | how-to-care-for-aloe-vera | erros (janela) | antes-depois | From mushy to firm: your aloe needs one change! |
 | 2026-12-10 | orchid-gift-christmas-winter-care | erros (sala) | erro | 3 mistakes that drop your Christmas orchid's buds! |
+| 2026-12-10 | top-3-plants-for-a-bathroom-with-a-window | lista (casa-de-banho) | lista | 3 plants that will love your steamy bathroom! |
