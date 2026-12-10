@@ -1,0 +1,110 @@
+{
+  "artigo": {
+    "endereco": "orchid-gift-christmas-winter-care",
+    "titulo": "Got an orchid for Christmas? How to care for it in winter",
+    "planta": "Moth orchid"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "3 Christmas orchid mistakes",
+  "natal": true,
+  "lugar": "sala",
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "rosa"
+  },
+  "legenda": "A Christmas orchid arrives in the hardest month of its year. Keep it away from radiators, cold glass and draughts, and water less while the days are short.",
+  "beats": [
+    {
+      "texto": "3 mistakes that drop your Christmas orchid's buds!",
+      "cena": "triste",
+      "lugar": "classico",
+      "enfase": [
+        "mistakes",
+        "buds!"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! Small habits keep it flowering.",
+      "cena": "calma",
+      "lugar": "sala",
+      "enfase": [
+        "flowering."
+      ]
+    },
+    {
+      "texto": "Mistake one: right next to the radiator.",
+      "cena": "ar-seco",
+      "enfase": [
+        "radiator."
+      ]
+    },
+    {
+      "texto": "Hot, dry air dries out the buds.",
+      "cena": "ar-seco",
+      "enfase": [
+        "dry"
+      ]
+    },
+    {
+      "texto": "Mistake two: watering like it's summer.",
+      "cena": "copo",
+      "enfase": [
+        "summer."
+      ]
+    },
+    {
+      "texto": "Cold, soggy bark rots the roots.",
+      "cena": "afogar",
+      "enfase": [
+        "rots"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Know someone who got an orchid? Send them this!",
+      "cena": "afogar",
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "Mistake three: cold glass and draughts!",
+      "cena": "frio",
+      "lugar": "janela",
+      "enfase": [
+        "draughts!"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Check the bark. Water when it's nearly dry.",
+      "cena": "dedo",
+      "seco": true,
+      "enfase": [
+        "bark."
+      ]
+    },
+    {
+      "texto": "Then pick a bright spot and leave it.",
+      "cena": "feliz",
+      "lugar": "sala",
+      "enfase": [
+        "leave"
+      ]
+    },
+    {
+      "texto": "Winter changes everything. An app tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
