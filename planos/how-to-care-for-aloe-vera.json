@@ -1,0 +1,22 @@
+{
+  "artigo": {"endereco": "how-to-care-for-aloe-vera", "titulo": "How to care for an aloe vera plant?", "planta": "Aloe vera"},
+  "modelo": "erros",
+  "padrao": "antes-depois",
+  "titulo": "Mushy aloe? One change",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "espada", "vaso": "terracota"},
+  "legenda": "Aloe vera stores water in its leaves and forgives forgetfulness, but not excess. Let the soil dry, give it real light and a fast-draining mix.",
+  "beats": [
+    {"texto": "From mushy to firm: your aloe needs one change!", "cena": "triste", "lugar": "classico", "enfase": ["mushy", "firm:"], "choque": true},
+    {"texto": "Relax! It's probably just the watering.", "cena": "calma", "lugar": "janela", "enfase": ["watering."]},
+    {"texto": "Water it too often, and the roots sit wet.", "cena": "afogar", "enfase": ["wet."]},
+    {"texto": "That's what turns the base soft and brown.", "cena": "triste", "enfase": ["soft"]},
+    {"texto": "The one change?! Let the soil dry out first.", "cena": "dedo", "seco": true, "enfase": ["dry"], "choque": true},
+    {"texto": "Then water deeply, and empty the saucer.", "cena": "regar", "enfase": ["saucer."]},
+    {"texto": "Give it bright light and a mix that drains fast.", "cena": "feliz", "enfase": ["light"]},
+    {"texto": "In winter it rests. Water even less.", "cena": "frio", "enfase": ["winter"]},
+    {"texto": "Every spot is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
