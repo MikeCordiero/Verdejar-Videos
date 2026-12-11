@@ -1,0 +1,28 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-chinese-money-plant",
+    "titulo": "How to care for a Chinese money plant (pilea)?",
+    "planta": "Chinese money plant"
+  },
+  "modelo": "sintoma",
+  "padrao": "planta-fala",
+  "titulo": "Your pilea is stretching?",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "verde"
+  },
+  "legenda": "A leaning, stretching pilea is asking for more light. Give it a bright spot out of strong sun, and let the top of the compost dry before you water.",
+  "beats": [
+    {"texto": "I'm stretching for one thing you forgot!", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["stretching", "forgot!"], "choque": true},
+    {"texto": "Relax! It's just light, and it's easy to fix.", "cena": "calma", "enfase": ["light,"]},
+    {"texto": "A long stem and spaced-out leaves mean too little light.", "cena": "pouca-luz", "enfase": ["spaced-out"]},
+    {"texto": "Move me near a bright window, out of strong summer sun.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "But here's the thing. Yellow, soft leaves mean too much water.", "cena": "afogar", "enfase": ["soft"], "choque": true},
+    {"texto": "Let the top layer of compost dry first.", "cena": "dedo", "seco": true, "enfase": ["dry"]},
+    {"texto": "Then water, and empty the saucer.", "cena": "regar", "enfase": ["empty"]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}
