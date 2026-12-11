@@ -1,0 +1,77 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-a-sunny-balcony",
+    "titulo": "Top 3 plants for a sunny balcony, and why",
+    "planta": "Lavender"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your sunny balcony",
+  "natal": false,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "terracota",
+    "corFlor": "roxo"
+  },
+  "legenda": "A sunny balcony is where most houseplants struggle and a few finally flower. Lavender, the geranium and bougainvillea all love the sun and hate soggy roots.",
+  "beats": [
+    {
+      "texto": "3 plants that will love your sunny balcony!",
+      "cena": "item",
+      "item": {"nome": "Lavender", "forma": "flor", "vaso": "terracota", "corFlor": "roxo"},
+      "enfase": ["sunny"],
+      "choque": true
+    },
+    {
+      "texto": "First up! Lavender wants full sun and dry-ish soil.",
+      "cena": "item",
+      "item": {"nome": "Lavender", "forma": "flor", "vaso": "terracota", "corFlor": "roxo"},
+      "enfase": ["full sun"]
+    },
+    {
+      "texto": "Wet roots kill it far more often than drought.",
+      "cena": "afogar",
+      "enfase": ["Wet roots"]
+    },
+    {
+      "texto": "Next, the geranium. It flowers on little water.",
+      "cena": "item",
+      "item": {"nome": "Geranium", "forma": "flor", "vaso": "creme", "corFlor": "vermelho"},
+      "enfase": ["little water."]
+    },
+    {
+      "texto": "Let it dry out between waterings.",
+      "cena": "dedo",
+      "enfase": ["dry"]
+    },
+    {
+      "texto": "Send this to a friend with a bare balcony!",
+      "cena": "dedo",
+      "enfase": ["Send"]
+    },
+    {
+      "texto": "And the last one?! Bougainvillea needs the most sun.",
+      "cena": "item",
+      "item": {"nome": "Bougainvillea", "forma": "flor", "vaso": "rosa", "corFlor": "rosa"},
+      "enfase": ["most sun."],
+      "choque": true
+    },
+    {
+      "texto": "In shade, you get leaves instead of colour.",
+      "cena": "pouca-luz",
+      "lugar": "sala",
+      "enfase": ["leaves"]
+    },
+    {
+      "texto": "Same sun, different thirsts. There's an app that tells you when.",
+      "cena": "app",
+      "lugar": "varanda",
+      "enfase": ["app"]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ]
+}
