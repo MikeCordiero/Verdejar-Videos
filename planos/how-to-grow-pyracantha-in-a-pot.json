@@ -1,0 +1,33 @@
+{
+  "artigo": {
+    "endereco": "how-to-grow-pyracantha-in-a-pot",
+    "titulo": "Pyracantha in a pot: how to get winter berries",
+    "planta": "Pyracantha"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Shearing off your berries?",
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "laranja"
+  },
+  "pronuncia": {
+    "pyracantha": "pie-ruh-KAN-thuh"
+  },
+  "legenda": "A pyracantha with no winter berries has usually been sheared, kept in shade or fed too much. Give it sun, prune lightly and always keep some of last year's shoots.",
+  "beats": [
+    {"texto": "Shearing your pyracantha?! You're cutting off the berries!", "cena": "triste", "lugar": "classico", "enfase": ["Shearing", "berries!"], "choque": true},
+    {"texto": "Don't panic! One change brings them back.", "cena": "calma", "lugar": "varanda", "enfase": ["One"]},
+    {"texto": "The flowers grow on last year's shoots.", "cena": "feliz", "enfase": ["last"]},
+    {"texto": "Trim it like a hedge, and they never appear.", "cena": "triste", "enfase": ["never"], "choque": true},
+    {"texto": "Prune lightly in late winter. Keep some old growth.", "cena": "feliz", "enfase": ["lightly"]},
+    {"texto": "And give it sun. In shade, it barely fruits.", "cena": "pouca-luz", "enfase": ["sun."]},
+    {"texto": "Go easy on feeding. Too much gives shoots, not berries.", "cena": "triste", "enfase": ["shoots,"]},
+    {"texto": "Check the soil first, and skip the saucer in winter.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Every balcony is different. An app tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]
+}

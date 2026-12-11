@@ -58,3 +58,4 @@
 | 2026-12-10 | orchid-gift-christmas-winter-care | erros (sala) | erro | 3 mistakes that drop your Christmas orchid's buds! |
 | 2026-12-10 | top-3-plants-for-a-bathroom-with-a-window | lista (casa-de-banho) | lista | 3 plants that will love your steamy bathroom! |
 | 2026-12-11 | how-to-care-for-a-chinese-money-plant | sintoma (janela) | planta-fala | I'm stretching for one thing you forgot! |
+| 2026-12-11 | how-to-grow-pyracantha-in-a-pot | erros (varanda) | erro | Shearing your pyracantha?! You're cutting off the berries! |
