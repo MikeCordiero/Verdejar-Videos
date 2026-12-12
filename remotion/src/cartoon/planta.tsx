@@ -97,11 +97,13 @@ const Folhas: React.FC<{ cfg: PlantaCfg; t: number; murcha: number }> = ({ cfg, 
   }
 };
 
-const Cara: React.FC<{ t: number; humor: Humor }> = ({ t, humor }) => {
+const Cara: React.FC<{ t: number; humor: Humor; fala: boolean }> = ({ t, humor, fala }) => {
   const pisca = (t % 3.4) > 3.25 ? 0.1 : 1;
   const ry = humor === 'choque' ? 30 : 24;
   const olhar = humor === 'triste' ? 8 : 0;
-  const boca =
+  // a falar: a boca abre e fecha (determinístico, sem ruído)
+  const abre = fala ? 0.35 + 0.65 * Math.abs(Math.sin(t * 11) * Math.cos(t * 4.3)) : 0;
+  const boca = fala ? <ellipse cx={0} cy={52} rx={30} ry={6 + 26 * abre} fill="#5A1E14" /> :
     humor === 'feliz' ? <path d="M-46 40 Q0 90 46 40 Z" fill="#5A1E14" /> :
     humor === 'triste' ? <path d="M-30 64 Q0 36 30 64" stroke="#2B1A12" strokeWidth={8} fill="none" strokeLinecap="round" /> :
     humor === 'choque' ? <ellipse cx={0} cy={56} rx={20} ry={26} fill="#5A1E14" /> :
@@ -121,7 +123,7 @@ const Cara: React.FC<{ t: number; humor: Humor }> = ({ t, humor }) => {
   );
 };
 
-export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha: number; nome?: string }> = ({ cfg, t, humor, murcha, nome }) => {
+export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha: number; nome?: string; fala?: boolean }> = ({ cfg, t, humor, murcha, nome, fala = false }) => {
   const cor = VASOS[cfg.vaso ?? 'terracota'] ?? VASOS.terracota;
   const respira = 1 + Math.sin(t * 2.2) * 0.012;
   return (
@@ -133,7 +135,7 @@ export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha:
       <path d="M-190 -10 L190 -10 L150 300 Q0 316 -150 300 Z" fill={cor} />
       <rect x={-210} y={-40} width={420} height={64} rx={14} fill={mix(cor, '#000', 0.15)} />
       <path d="M-190 24 L190 24 L186 54 L-186 54 Z" fill="#000" opacity={0.12} />
-      <g transform="translate(0 130)"><Cara t={t} humor={humor} /></g>
+      <g transform="translate(0 130)"><Cara t={t} humor={humor} fala={fala} /></g>
       {nome && (
         <g transform="translate(0 262)">
           <path d="M-170 -30 L170 -30 L150 0 L170 30 L-170 30 L-150 0 Z" fill="#C8423B" />

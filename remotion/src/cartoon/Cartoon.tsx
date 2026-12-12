@@ -218,7 +218,7 @@ export const Cartoon: React.FC<Props> = ({ plano, audio }) => {
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Fundo lugar={e.lugar} t={t} />
           <Adereco b={b} t={t} idx={i} />
-          <g transform="translate(540 1010) scale(1.05)"><Planta cfg={cfg} t={t} humor={fim ? 'feliz' : e.humor} murcha={fim ? 0 : murcha} nome={nome} /></g>
+          <g transform="translate(540 1010) scale(1.05)"><Planta cfg={cfg} t={t} humor={fim ? 'feliz' : e.humor} murcha={fim ? 0 : murcha} nome={nome} fala={t >= b.t0 && t <= b.t1} /></g>
         </svg>
       </AbsoluteFill>
       {!fim && <Topo e={e} t={t} t0Secao={s0 === 0 ? 0 : plano.beats[s0].t0} />}

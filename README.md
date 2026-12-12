@@ -21,6 +21,9 @@ tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →
   O fundo muda com o `lugar` do plano (sala, cozinha, quarto, casa de banho, escritório,
   janela, varanda ou o mostarda clássico), também fala a fala.
   Tudo é função do tempo da timeline (o mesmo fotograma sai sempre igual).
+- **O segundo Reel (estilo cartoon)** é `remotion/src/cartoon/` (Remotion): o mesmo artigo, mas
+  a planta fala na primeira pessoa, com o guião próprio em `"cartoon"` no plano. Sai logo a
+  seguir ao de sempre, com a mesma legenda. Ver `docs/ferramentas-de-video.md`.
 - **A publicação** usa os mesmos Secrets da página que o Rega-WEB (`FB_PAGE_ID`,
   `FB_PAGE_TOKEN`) e sobe o vídeo direto para a Meta.
 
