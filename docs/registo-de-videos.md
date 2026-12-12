@@ -60,3 +60,4 @@
 | 2026-12-11 | how-to-care-for-a-chinese-money-plant | sintoma (janela) | planta-fala | I'm stretching for one thing you forgot! |
 | 2026-12-11 | how-to-grow-pyracantha-in-a-pot | erros (varanda) | erro | Shearing your pyracantha?! You're cutting off the berries! |
 | 2026-12-11 | top-3-plants-for-a-sunny-balcony | lista (varanda) | lista | 3 plants that will love your sunny balcony! |
+| 2026-12-12 | how-to-grow-a-strawberry-tree-in-a-pot | sintoma (varanda) | pergunta | No fruit on your strawberry tree this Christmas?! |

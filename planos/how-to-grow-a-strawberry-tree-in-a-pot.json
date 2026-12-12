@@ -1,0 +1,42 @@
+{
+  "artigo": {
+    "endereco": "how-to-grow-a-strawberry-tree-in-a-pot",
+    "titulo": "Strawberry tree in a pot: flowers and fruit at Christmas",
+    "planta": "Strawberry tree"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "No fruit on your strawberry tree?",
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "terracota",
+    "corFlor": "vermelho"
+  },
+  "legenda": "A strawberry tree carries flowers and red fruit together in December, because its fruit takes about a year to ripen. Keep it outdoors in sun, in compost that drains, and prune it only lightly.",
+  "beats": [
+    {"texto": "No fruit on your strawberry tree this Christmas?!", "cena": "triste", "lugar": "classico", "enfase": ["fruit"], "choque": true},
+    {"texto": "Relax! It's telling you something.", "cena": "calma", "lugar": "varanda", "enfase": ["telling"]},
+    {"texto": "Its fruit takes about a year to ripen.", "cena": "feliz", "enfase": ["year"]},
+    {"texto": "So flowers and red fruit share the branch in December.", "cena": "feliz", "enfase": ["December."]},
+    {"texto": "But hard pruning cuts off next year's fruit.", "cena": "triste", "enfase": ["pruning"], "choque": true},
+    {"texto": "Indoors, with no sun and the heating on, it struggles.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["Indoors,"]},
+    {"texto": "Keep it outside, in sun, in compost that drains.", "cena": "feliz", "lugar": "varanda", "enfase": ["outside,"]},
+    {"texto": "Check the soil first, and remove the saucer in winter.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"beats": [
+    {"texto": "Why is there no fruit on me?!", "cena": "triste", "lugar": "classico", "enfase": ["fruit"], "choque": true, "secao": "No fruit?"},
+    {"texto": "Relax! I'm not broken. I'm just slow.", "cena": "calma", "lugar": "varanda", "enfase": ["slow."], "etiqueta": "Not broken"},
+    {"texto": "My fruit takes about a year to ripen!", "cena": "feliz", "enfase": ["year"], "etiqueta": "A year to ripen", "carimbo": "Patience!"},
+    {"texto": "So in December, I wear flowers and fruit together.", "cena": "feliz", "enfase": ["together."], "etiqueta": "Flowers and fruit"},
+    {"texto": "Prune me hard, and you cut off next year's fruit!", "cena": "triste", "enfase": ["hard,"], "etiqueta": "Prune lightly", "carimbo": "Snip less!", "secao": "The fix"},
+    {"texto": "Don't bring me inside. I need sun!", "cena": "pouca-luz", "lugar": "sala", "enfase": ["sun!"], "etiqueta": "Outdoors only"},
+    {"texto": "Give me compost that drains. I hate wet feet!", "cena": "feliz", "lugar": "varanda", "enfase": ["drains."], "etiqueta": "Free-draining"},
+    {"texto": "Check my soil first, and lose my saucer in winter.", "cena": "dedo", "enfase": ["soil"], "etiqueta": "Check the soil", "carimbo": "No wet feet!"},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
