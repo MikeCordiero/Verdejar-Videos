@@ -1,0 +1,19 @@
+{
+  "name": "editly",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "overrides": {
+    "gl": "^8.1.6"
+  },
+  "private": true,
+  "dependencies": {
+    "editly": "^0.14.2"
+  }
+}
