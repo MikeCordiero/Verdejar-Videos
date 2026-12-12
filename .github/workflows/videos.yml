@@ -28,6 +28,11 @@ on:
         required: false
         type: boolean
         default: false
+      so_cartoon:
+        description: 'Só o vídeo cartoon (o de sempre já está publicado: não o refaz nem o volta a publicar)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -106,12 +111,26 @@ jobs:
           ENDERECOS: ${{ steps.quais.outputs.enderecos }}
           GH_TOKEN: ${{ github.token }}
           KOKORO_DIR: kokoro
+          SO_CARTOON: ${{ inputs.so_cartoon && '1' || '' }}
         run: |
           set -euo pipefail
           for e in $ENDERECOS; do
             echo "::group::$e"
             node scripts/validar-plano.mjs "planos/$e.json"
             mkdir -p "saida/$e"
+            if [ -n "$SO_CARTOON" ]; then
+              # Só o cartoon, para um artigo cujo vídeo de sempre já saiu: junta-o à release que existe.
+              node scripts/plano-cartoon.mjs "planos/$e.json" "saida/$e/cartoon/plano.json"
+              python -I scripts/voz.py "saida/$e/cartoon/plano.json" "saida/$e/cartoon"
+              node scripts/montar-cartoon.mjs "saida/$e/cartoon"
+              cp "saida/$e/cartoon/video.mp4" "saida/$e/$e-cartoon.mp4"
+              gh release view "video-$e" >/dev/null 2>&1 || gh release create "video-$e" --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" --notes "Cartoon." --target "${GITHUB_SHA}"
+              gh release upload "video-$e" "saida/$e/$e-cartoon.mp4" --clobber
+              echo "### $e" >> "$GITHUB_STEP_SUMMARY"
+              echo "[Ver o vídeo cartoon](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4)" >> "$GITHUB_STEP_SUMMARY"
+              echo "::endgroup::"
+              continue
+            fi
             python -I scripts/voz.py "planos/$e.json" "saida/$e"
             node scripts/montar.mjs "saida/$e"
             cp "planos/$e.json" "saida/$e/plano.json"
@@ -175,9 +194,15 @@ jobs:
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           SO_INSTAGRAM: ${{ inputs.so_instagram && '1' || '' }}
+          SO_CARTOON: ${{ inputs.so_cartoon && '1' || '' }}
         run: |
           set -euo pipefail
           for e in $ENDERECOS; do
+            if [ -n "$SO_CARTOON" ]; then
+              VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4" \
+                node scripts/publicar.mjs "saida/$e/cartoon/plano.json" "saida/$e/cartoon/video.mp4"
+              continue
+            fi
             export VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4"
             node scripts/publicar.mjs "saida/$e/plano.json" "saida/$e/video.mp4"
             # Logo a seguir, o mesmo artigo no estilo cartoon, com a mesma legenda (decisão do Miguel).

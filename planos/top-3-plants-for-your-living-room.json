@@ -111,5 +111,111 @@
       "texto": "Comment APP and I'll send you the link!",
       "cena": "link"
     }
-  ]
+  ],
+  "cartoon": {
+    "beats": [
+      {
+        "texto": "We're 3 plants who'll love your living room!",
+        "cena": "item",
+        "item": {
+          "nome": "Monstera",
+          "forma": "folhagem",
+          "vaso": "terracota"
+        },
+        "enfase": [
+          "love"
+        ],
+        "choque": true
+      },
+      {
+        "texto": "First up, me! The monstera. I fill empty corners.",
+        "cena": "item",
+        "item": {
+          "nome": "Monstera",
+          "forma": "folhagem",
+          "vaso": "terracota"
+        },
+        "enfase": [
+          "corners."
+        ],
+        "etiqueta": "Fills a corner"
+      },
+      {
+        "texto": "Bright light, please, or my new leaves grow without holes!",
+        "cena": "pouca-luz",
+        "enfase": [
+          "holes!"
+        ],
+        "etiqueta": "Bright light",
+        "carimbo": "No holes?!"
+      },
+      {
+        "texto": "I'm the fiddle-leaf fig. Pick my spot, then leave me.",
+        "cena": "item",
+        "item": {
+          "nome": "Fiddle-leaf fig",
+          "forma": "folhagem",
+          "vaso": "creme"
+        },
+        "enfase": [
+          "leave"
+        ],
+        "etiqueta": "Don't move me"
+      },
+      {
+        "texto": "Know someone with an empty corner?! Send them this!",
+        "cena": "item",
+        "item": {
+          "nome": "Fiddle-leaf fig",
+          "forma": "folhagem",
+          "vaso": "creme"
+        },
+        "enfase": [
+          "Send"
+        ],
+        "etiqueta": "Share it"
+      },
+      {
+        "texto": "And me? Rubber plant. The most forgiving one.",
+        "cena": "item",
+        "item": {
+          "nome": "Rubber plant",
+          "forma": "folhagem",
+          "vaso": "azul"
+        },
+        "enfase": [
+          "forgiving"
+        ],
+        "etiqueta": "Most forgiving",
+        "carimbo": "Easy going"
+      },
+      {
+        "texto": "Keep me away from radiators and draughts!",
+        "cena": "ar-seco",
+        "enfase": [
+          "radiators"
+        ],
+        "etiqueta": "No radiators"
+      },
+      {
+        "texto": "And check my soil before you water.",
+        "cena": "dedo",
+        "enfase": [
+          "soil"
+        ],
+        "etiqueta": "Check the soil"
+      },
+      {
+        "texto": "Every window is different. There's an app that tells you when.",
+        "cena": "app",
+        "enfase": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Comment APP and I'll send you the link!",
+        "cena": "link"
+      }
+    ]
+  }
 }

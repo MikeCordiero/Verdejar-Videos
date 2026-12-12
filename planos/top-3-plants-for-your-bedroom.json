@@ -18,14 +18,183 @@
   },
   "legenda": "A bedroom is where we look at our plants least, so it calls for calm plants that live in half-light and forgive a little neglect. Snake plant, prayer plant and pothos all fit.",
   "beats": [
-    {"texto": "Bedroom too dark for plants?! Not these 3!", "cena": "pouca-luz", "enfase": ["dark"], "choque": true},
-    {"texto": "Good news! Some plants are happy in half-light.", "cena": "calma", "enfase": ["half-light."]},
-    {"texto": "The snake plant. It asks for very little.", "cena": "item", "item": {"nome": "Snake plant", "forma": "espada", "vaso": "terracota"}, "enfase": ["little."]},
-    {"texto": "The pothos. It trails down from a high shelf.", "cena": "item", "item": {"nome": "Pothos", "forma": "folhagem", "vaso": "creme"}, "enfase": ["trails"]},
-    {"texto": "And the surprise?! The prayer plant folds its leaves at night.", "cena": "item", "item": {"nome": "Prayer plant", "forma": "folhagem", "vaso": "lilas"}, "enfase": ["night."], "choque": true},
-    {"texto": "It goes to sleep when you do.", "cena": "feliz", "enfase": ["sleep"]},
-    {"texto": "Keep them away from the radiator. Check the soil first.", "cena": "dedo", "enfase": ["radiator."]},
-    {"texto": "Every plant is different. There's an app that tells you when to water.", "cena": "app", "enfase": ["app"]},
-    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
-  ]
+    {
+      "texto": "Bedroom too dark for plants?! Not these 3!",
+      "cena": "pouca-luz",
+      "enfase": [
+        "dark"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Good news! Some plants are happy in half-light.",
+      "cena": "calma",
+      "enfase": [
+        "half-light."
+      ]
+    },
+    {
+      "texto": "The snake plant. It asks for very little.",
+      "cena": "item",
+      "item": {
+        "nome": "Snake plant",
+        "forma": "espada",
+        "vaso": "terracota"
+      },
+      "enfase": [
+        "little."
+      ]
+    },
+    {
+      "texto": "The pothos. It trails down from a high shelf.",
+      "cena": "item",
+      "item": {
+        "nome": "Pothos",
+        "forma": "folhagem",
+        "vaso": "creme"
+      },
+      "enfase": [
+        "trails"
+      ]
+    },
+    {
+      "texto": "And the surprise?! The prayer plant folds its leaves at night.",
+      "cena": "item",
+      "item": {
+        "nome": "Prayer plant",
+        "forma": "folhagem",
+        "vaso": "lilas"
+      },
+      "enfase": [
+        "night."
+      ],
+      "choque": true
+    },
+    {
+      "texto": "It goes to sleep when you do.",
+      "cena": "feliz",
+      "enfase": [
+        "sleep"
+      ]
+    },
+    {
+      "texto": "Keep them away from the radiator. Check the soil first.",
+      "cena": "dedo",
+      "enfase": [
+        "radiator."
+      ]
+    },
+    {
+      "texto": "Every plant is different. There's an app that tells you when to water.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ],
+  "cartoon": {
+    "beats": [
+      {
+        "texto": "Is your bedroom too dark for me?! Nope!",
+        "cena": "pouca-luz",
+        "enfase": [
+          "dark"
+        ],
+        "choque": true
+      },
+      {
+        "texto": "Good news! I'm happy in half-light.",
+        "cena": "calma",
+        "enfase": [
+          "half-light."
+        ],
+        "etiqueta": "Happy in half-light"
+      },
+      {
+        "texto": "I'm the snake plant. I ask for very little.",
+        "cena": "item",
+        "item": {
+          "nome": "Snake plant",
+          "forma": "espada",
+          "vaso": "terracota"
+        },
+        "enfase": [
+          "little."
+        ],
+        "etiqueta": "Asks for little",
+        "carimbo": "Easy going"
+      },
+      {
+        "texto": "I'm pothos. Put me up high and I trail down.",
+        "cena": "item",
+        "item": {
+          "nome": "Pothos",
+          "forma": "folhagem",
+          "vaso": "creme"
+        },
+        "enfase": [
+          "trail"
+        ],
+        "etiqueta": "High shelf"
+      },
+      {
+        "texto": "Know someone with a dark bedroom?! Send them this!",
+        "cena": "item",
+        "item": {
+          "nome": "Pothos",
+          "forma": "folhagem",
+          "vaso": "creme"
+        },
+        "enfase": [
+          "Send"
+        ],
+        "etiqueta": "Share it"
+      },
+      {
+        "texto": "And me? The prayer plant. I fold my leaves at night!",
+        "cena": "item",
+        "item": {
+          "nome": "Prayer plant",
+          "forma": "folhagem",
+          "vaso": "lilas"
+        },
+        "enfase": [
+          "night!"
+        ],
+        "etiqueta": "Folds at night",
+        "carimbo": "Surprise!"
+      },
+      {
+        "texto": "I go to sleep when you do.",
+        "cena": "feliz",
+        "enfase": [
+          "sleep"
+        ],
+        "etiqueta": "Bedtime buddy"
+      },
+      {
+        "texto": "Keep me away from the radiator. Check my soil first.",
+        "cena": "dedo",
+        "enfase": [
+          "radiator."
+        ],
+        "etiqueta": "No radiator"
+      },
+      {
+        "texto": "There's an app that tells you when to water me.",
+        "cena": "app",
+        "enfase": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Comment APP and I'll send you the link!",
+        "cena": "link"
+      }
+    ]
+  }
 }

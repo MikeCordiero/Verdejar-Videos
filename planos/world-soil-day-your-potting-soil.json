@@ -88,5 +88,92 @@
       "texto": "Comment APP and I'll send you the link!",
       "cena": "link"
     }
-  ]
+  ],
+  "cartoon": {
+    "beats": [
+      {
+        "texto": "Nobody checks my soil! 4 warning signs!",
+        "cena": "afogar",
+        "enfase": [
+          "Nobody"
+        ],
+        "choque": true
+      },
+      {
+        "texto": "Relax! My soil is just tired.",
+        "cena": "calma",
+        "enfase": [
+          "tired."
+        ],
+        "etiqueta": "Tired soil"
+      },
+      {
+        "texto": "One. Water sits on top and soaks in slowly.",
+        "cena": "afogar",
+        "secao": "Sign 1",
+        "enfase": [
+          "sits"
+        ],
+        "etiqueta": "Slow to soak in"
+      },
+      {
+        "texto": "Two. My soil has sunk away from the rim.",
+        "cena": "secura",
+        "secao": "Sign 2",
+        "enfase": [
+          "sunk"
+        ],
+        "etiqueta": "Sunk from the rim"
+      },
+      {
+        "texto": "Three. My roots poke out of the drainage hole!",
+        "cena": "triste",
+        "secao": "Sign 3",
+        "enfase": [
+          "roots"
+        ],
+        "etiqueta": "Roots poking out",
+        "carimbo": "Help!"
+      },
+      {
+        "texto": "Know someone with tired old pots?! Send them this!",
+        "cena": "triste",
+        "enfase": [
+          "Send"
+        ],
+        "etiqueta": "Share it"
+      },
+      {
+        "texto": "And four! I wilt even though my soil is damp.",
+        "cena": "dedo",
+        "secao": "Sign 4",
+        "enfase": [
+          "damp."
+        ],
+        "etiqueta": "Wilting, damp soil",
+        "carimbo": "Worst one"
+      },
+      {
+        "texto": "Don't repot me now. Water less, when I'm dry.",
+        "cena": "regar",
+        "secao": "The fix",
+        "enfase": [
+          "less,"
+        ],
+        "etiqueta": "Water less",
+        "carimbo": "Saved!"
+      },
+      {
+        "texto": "Every pot is different. There's an app that tells you when.",
+        "cena": "app",
+        "enfase": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Comment APP and I'll send you the link!",
+        "cena": "link"
+      }
+    ]
+  }
 }
