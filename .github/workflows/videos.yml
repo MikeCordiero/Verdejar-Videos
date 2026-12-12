@@ -82,6 +82,8 @@ jobs:
         name: Instalar
         run: |
           npm ci
+          # O Remotion é só para o vídeo cartoon: se falhar, o de sempre segue na mesma.
+          (cd remotion && npm ci && npx remotion browser ensure) || echo "::warning::Remotion não instalou; não há vídeo cartoon."
           pip install -r requirements.txt
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
 
@@ -124,6 +126,18 @@ jobs:
               --target "${GITHUB_SHA}"
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
+            # O segundo vídeo, no estilo cartoon (a planta fala): só se o plano tiver "cartoon".
+            # Se falhar, o vídeo de sempre segue na mesma (fica um aviso).
+            if node scripts/plano-cartoon.mjs "planos/$e.json" "saida/$e/cartoon/plano.json"; then
+              if python -I scripts/voz.py "saida/$e/cartoon/plano.json" "saida/$e/cartoon" && node scripts/montar-cartoon.mjs "saida/$e/cartoon"; then
+                cp "saida/$e/cartoon/video.mp4" "saida/$e/$e-cartoon.mp4"
+                gh release upload "video-$e" "saida/$e/$e-cartoon.mp4" --clobber
+                echo "[Ver o vídeo cartoon](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4)" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::warning::$e: o vídeo cartoon falhou; sai só o de sempre."
+                rm -f "saida/$e/cartoon/video.mp4"
+              fi
+            fi
             echo "::endgroup::"
           done
 
@@ -134,6 +148,8 @@ jobs:
           path: |
             saida/*/video.mp4
             saida/*/plano.json
+            saida/*/cartoon/video.mp4
+            saida/*/cartoon/plano.json
           retention-days: 14
 
   publicar:
@@ -164,5 +180,11 @@ jobs:
           for e in $ENDERECOS; do
             export VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4"
             node scripts/publicar.mjs "saida/$e/plano.json" "saida/$e/video.mp4"
+            # Logo a seguir, o mesmo artigo no estilo cartoon, com a mesma legenda (decisão do Miguel).
+            if [ -f "saida/$e/cartoon/video.mp4" ]; then
+              VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4" \
+                node scripts/publicar.mjs "saida/$e/cartoon/plano.json" "saida/$e/cartoon/video.mp4" \
+                || echo "::warning::$e: o Reel cartoon não foi publicado (ver acima)."
+            fi
             gh release edit "video-$e" --prerelease=false --notes "Publicado no Instagram em $(date -u +%F)."
           done

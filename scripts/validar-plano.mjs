@@ -68,6 +68,20 @@ export function validar(p, ficheiro = '') {
   }
   ok(palavras >= 22 && palavras <= 80, `entre 22 e 80 palavras faladas para caber em 15–45 s, com calma (tem ${palavras})`);
   if (p.pronuncia !== undefined) ok(typeof p.pronuncia === 'object', 'pronuncia é um objeto {"palavra": "como se diz"}');
+  // O segundo vídeo (estilo cartoon): o mesmo artigo, mas é a planta que fala, na primeira pessoa.
+  if (p.cartoon !== undefined) {
+    const c = p.cartoon || {};
+    const cb = Array.isArray(c.beats) ? c.beats : [];
+    const { cartoon, ...resto } = p;
+    validar({ ...resto, ...c, beats: cb }).forEach((m) => e.push(`cartoon: ${m}`));
+    const eu = cb.filter((b) => b.cena !== 'link' && /\b(i|i'm|i'll|i've|me|my|mine)\b/i.test(b.texto || '')).length;
+    ok(eu * 2 >= cb.filter((b) => b.cena !== 'link').length, 'cartoon: a planta fala na primeira pessoa («I», «me», «my») em pelo menos metade das falas');
+    cb.forEach((b, i) => {
+      if (b.etiqueta !== undefined) ok(typeof b.etiqueta === 'string' && b.etiqueta.length <= 26 && b.etiqueta.split(/\s+/).length <= 4, `cartoon, fala ${i + 1}: etiqueta até 4 palavras e 26 caracteres`);
+      if (b.carimbo !== undefined) ok(typeof b.carimbo === 'string' && b.carimbo.length <= 20 && b.carimbo.split(/\s+/).length <= 3, `cartoon, fala ${i + 1}: carimbo até 3 palavras e 20 caracteres`);
+      if (b.secao !== undefined) ok(typeof b.secao === 'string' && b.secao.length <= 30, `cartoon, fala ${i + 1}: secao até 30 caracteres`);
+    });
+  }
   return e;
 }
 

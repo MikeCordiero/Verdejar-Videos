@@ -22,6 +22,8 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
 3. Escolhe no máximo **2** artigos por tratar (os mais antigos primeiro). Se não houver
    nenhum, termina sem fazer nada.
 4. Lê o artigo inteiro (o MDX; ignora os `import` e os componentes como `<TabelaRega />`) e escreve `planos/<endereco>.json` seguindo as regras abaixo.
+   O plano leva **dois guiões**: as falas de sempre (`beats`, com narrador) e o guião do
+   segundo vídeo, em que **a planta fala** (`cartoon`; ver «O segundo vídeo: a planta fala»).
 5. Corre `node scripts/validar-plano.mjs planos/<endereco>.json`. Corrige até dizer `OK`.
 6. Acrescenta uma linha a `docs/registo-de-videos.md` (data, endereço, modelo, padrão, hook; põe o lugar entre parênteses a seguir ao modelo, ex.: `erros (sala)`).
    Antes de escolher o padrão do hook, lê as últimas linhas do registo: **não repitas o padrão
@@ -143,7 +145,7 @@ a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant m
 
 **Antes do commit, confirma**: ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
 tensão + número ou recompensa (nos tops, número + tema) · de preferência fala com quem vê (`you`/`your`) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
-cena mostra o problema · o vídeo cumpre a promessa · se enumera, a fala de partilha está antes do último ponto · padrão diferente do vídeo anterior · sem
+cena mostra o problema · o vídeo cumpre a promessa · o `cartoon` está escrito, com a planta a falar na 1.ª pessoa, etiquetas e 2–3 carimbos · se enumera, a fala de partilha está antes do último ponto · padrão diferente do vídeo anterior · sem
 «Verdejar», sem estatísticas inventadas, sem números de rega.
 
 ## Os três modelos
@@ -209,6 +211,37 @@ cada lugar com as suas cores:
 - O hook pode ficar em `classico` (o problema em grande plano) e a casa entrar a seguir.
 - Cenas em corte do vaso (`afogar`, `secura`, `dedo`) funcionam em qualquer lugar.
 
+## O segundo vídeo: a planta fala (`cartoon`)
+
+Cada artigo dá **dois Reels**, publicados um a seguir ao outro com a mesma legenda: o de
+sempre (narrador, `beats`) e um em estilo cartoon (`remotion/src/cartoon/`): ilustração plana,
+a planta-personagem com cara no vaso, uma divisão por secção, uma faixa amarela de fita no topo
+com o título da secção, fitas coloridas com as ideias-chave a empilharem-se por baixo, carimbos,
+e legendas grandes no fundo. **No cartoon não há narrador: é a planta que fala, na primeira
+pessoa** («I'm Aloe vera. Give me your sunniest window!»). Numa lista, cada planta fala na sua
+vez (a cena `item` dela). A boca mexe-se enquanto fala.
+
+O guião vai em `"cartoon": {"beats": [...]}`. As falas seguem **as mesmas regras** de cima
+(hook, `?!`, 5 a 12 falas, 22 a 80 palavras, fala de partilha antes do último ponto, sem
+números de rega, `app` e `link` no fim, a última fala exatamente «Comment APP and I'll send you
+the link!») e as mesmas cenas e lugares, mas:
+
+- **Primeira pessoa**: «I», «me», «my» em pelo menos metade das falas (o validador confere).
+  Hook: a planta fala do problema dela («Am I in the wrong spot?!», «Why am I turning
+  yellow?!», «Stop drowning me!»). A segunda fala acalma, também na voz da planta («Relax!
+  I'm not dying. I'm just thirsty.»).
+- **Não é uma cópia das falas de sempre na 1.ª pessoa**: escreve como uma personagem, com
+  graça e calor, mas os mesmos factos do artigo (nada inventado).
+- **`etiqueta`** em quase todas as falas: a ideia-chave numa fita (até 4 palavras e 26
+  caracteres, em inglês: «Loves humid air», «No direct sun», «Check the soil»). As fitas
+  empilham-se (máximo 3) até mudar a secção.
+- **`carimbo`** em 2 ou 3 momentos fortes (até 3 palavras e 20 caracteres: «Steam lover»,
+  «Natural repellent», «Drowning!»). Não em todas as falas.
+- **`secao`** (opcional): o título da faixa amarela a partir dessa fala. Por omissão é o nome
+  da planta da cena `item`, ou o `titulo` do plano. Usa-a para dividir um vídeo que não é
+  lista («Mistake 1», «The fix»).
+- `cartoon` pode ter o seu próprio `titulo` e `lugar`; se não tiver, usa os do plano.
+
 ## As plantas
 
 `planta` (a do vídeo) e cada `item` têm: `forma` (`folhagem`, `flor`, `cato`, `espada`,
@@ -239,7 +272,16 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
     {"texto": "Check the soil, water deeply, and move it away from heat.", "cena": "regar", "enfase": ["heat."]},
     {"texto": "Never sure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
     {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
-  ]
+  ],
+  "cartoon": {"beats": [
+    {"texto": "Why are my tips turning brown?!", "cena": "ar-seco", "enfase": ["brown"], "choque": true},
+    {"texto": "Don't panic! I'm just telling you something.", "cena": "calma", "enfase": ["telling"], "etiqueta": "Not dying"},
+    {"texto": "That heater is pulling the water from my leaves!", "cena": "ar-seco", "enfase": ["heater"], "etiqueta": "Dry air", "carimbo": "Too hot!"},
+    {"texto": "And my soil dried out completely.", "cena": "secura", "enfase": ["completely."], "etiqueta": "Thirsty soil"},
+    {"texto": "Check my soil, water me deeply, and move me away from heat.", "cena": "regar", "enfase": ["heat."], "etiqueta": "Check the soil", "carimbo": "Saved!"},
+    {"texto": "Never sure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
 }
 ```
 

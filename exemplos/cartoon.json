@@ -1,0 +1,224 @@
+{
+ "artigo": {
+  "endereco": "cartoon",
+  "titulo": "5 plants for 5 spots in your home, and why",
+  "planta": "Aloe vera"
+ },
+ "modelo": "lista",
+ "padrao": "pergunta",
+ "titulo": "4 spots, 4 plants",
+ "natal": false,
+ "lugar": "sala",
+ "planta": {
+  "forma": "cato",
+  "vaso": "terracota"
+ },
+ "pronuncia": {
+  "calathea": "kal-uh-THEE-uh"
+ },
+ "legenda": "There are no difficult plants, only plants in the wrong place. Pick the spot first and the plant second: a sunny window, a north-facing window, a bathroom or a sunny balcony each have their match.",
+ "beats": [
+  {
+   "texto": "Plant in the wrong spot?! 4 spots, 4 plants!",
+   "cena": "pouca-luz",
+   "enfase": [
+    "wrong",
+    "spot?!"
+   ],
+   "choque": true
+  },
+  {
+   "texto": "Relax! No plant is difficult. It's just in the wrong place.",
+   "cena": "calma",
+   "enfase": [
+    "wrong",
+    "place."
+   ]
+  },
+  {
+   "texto": "A sunny window?! Aloe vera. Strong light keeps it compact.",
+   "cena": "item",
+   "item": {
+    "nome": "Aloe vera",
+    "forma": "cato",
+    "vaso": "terracota"
+   },
+   "enfase": [
+    "sunny"
+   ],
+   "lugar": "janela"
+  },
+  {
+   "texto": "A north-facing window?! A calathea. Bright, but no direct sun.",
+   "cena": "item",
+   "item": {
+    "nome": "Calathea",
+    "forma": "folhagem",
+    "vaso": "creme"
+   },
+   "enfase": [
+    "no",
+    "sun."
+   ],
+   "lugar": "quarto"
+  },
+  {
+   "texto": "A bathroom with a window?! A Boston fern. Humid air.",
+   "cena": "item",
+   "item": {
+    "nome": "Boston fern",
+    "forma": "folhagem",
+    "vaso": "verde"
+   },
+   "enfase": [
+    "humid"
+   ],
+   "lugar": "casa-de-banho"
+  },
+  {
+   "texto": "A sunny balcony?! Rosemary. Full sun, like the Mediterranean.",
+   "cena": "item",
+   "item": {
+    "nome": "Rosemary",
+    "forma": "arvore",
+    "vaso": "azul"
+   },
+   "enfase": [
+    "Mediterranean"
+   ],
+   "choque": true,
+   "lugar": "varanda"
+  },
+  {
+   "texto": "Pick the spot first. Half the work is done.",
+   "cena": "feliz",
+   "enfase": [
+    "spot"
+   ]
+  },
+  {
+   "texto": "Every spot has its rhythm. There's an app that tells you when.",
+   "cena": "app",
+   "enfase": [
+    "app"
+   ]
+  },
+  {
+   "texto": "Comment APP and I'll send you the link!",
+   "cena": "link"
+  }
+ ],
+ "cartoon": {
+  "beats": [
+   {
+    "texto": "Am I in the wrong spot?!",
+    "cena": "pouca-luz",
+    "enfase": [
+     "wrong"
+    ],
+    "choque": true
+   },
+   {
+    "texto": "Relax! I'm not difficult. Just in the wrong place.",
+    "cena": "calma",
+    "enfase": [
+     "wrong"
+    ],
+    "etiqueta": "Not difficult"
+   },
+   {
+    "texto": "I'm Aloe vera. Give me your sunniest window!",
+    "cena": "item",
+    "lugar": "janela",
+    "item": {
+     "nome": "Aloe vera",
+     "forma": "cato",
+     "vaso": "terracota"
+    },
+    "enfase": [
+     "sunniest"
+    ],
+    "etiqueta": "Sunny window",
+    "carimbo": "Stays compact"
+   },
+   {
+    "texto": "I'm Calathea. I love bright light, but no direct sun.",
+    "cena": "item",
+    "lugar": "quarto",
+    "item": {
+     "nome": "Calathea",
+     "forma": "folhagem",
+     "vaso": "creme"
+    },
+    "enfase": [
+     "no",
+     "sun."
+    ],
+    "etiqueta": "No direct sun"
+   },
+   {
+    "texto": "I'm a Boston fern. Put me by the shower steam!",
+    "cena": "item",
+    "lugar": "casa-de-banho",
+    "item": {
+     "nome": "Boston fern",
+     "forma": "folhagem",
+     "vaso": "verde"
+    },
+    "enfase": [
+     "steam!"
+    ],
+    "etiqueta": "Loves humid air",
+    "carimbo": "Steam lover"
+   },
+   {
+    "texto": "Send this to a friend who needs it!",
+    "cena": "item",
+    "lugar": "casa-de-banho",
+    "item": {
+     "nome": "Boston fern",
+     "forma": "folhagem",
+     "vaso": "verde"
+    },
+    "enfase": [
+     "friend"
+    ],
+    "etiqueta": "Share it"
+   },
+   {
+    "texto": "And me, Rosemary? Full sun on your balcony!",
+    "cena": "item",
+    "lugar": "varanda",
+    "item": {
+     "nome": "Rosemary",
+     "forma": "arvore",
+     "vaso": "azul"
+    },
+    "enfase": [
+     "sun"
+    ],
+    "etiqueta": "Full sun",
+    "carimbo": "Mediterranean"
+   },
+   {
+    "texto": "Pick my spot first. Half the work is done!",
+    "cena": "feliz",
+    "enfase": [
+     "spot"
+    ],
+    "etiqueta": "Spot first"
+   },
+   {
+    "texto": "Every spot has its rhythm. There's an app that tells you when.",
+    "cena": "app",
+    "enfase": [
+     "app"
+    ]
+   },
+   {
+    "texto": "Comment APP and I'll send you the link!",
+    "cena": "link"
+   }
+  ]
+ }
+}
