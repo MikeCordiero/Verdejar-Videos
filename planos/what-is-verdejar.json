@@ -1,0 +1,37 @@
+{
+  "artigo": {
+    "endereco": "what-is-verdejar",
+    "titulo": "What is Verdejar?",
+    "planta": "Pothos"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "One watering day for all?",
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "creme"
+  },
+  "legenda": "Plants don't all drink the same: light, pot and season change how fast the soil dries. Check the soil first, and let each plant tell you when.",
+  "beats": [
+    {"texto": "Watering all your plants on the same day?!", "cena": "calendario", "lugar": "classico", "enfase": ["same"], "choque": true},
+    {"texto": "Relax! Lots of us do it. But plants don't all drink the same.", "cena": "calma", "lugar": "sala", "enfase": ["same."]},
+    {"texto": "A plant in a sunny window in July drinks fast.", "cena": "sol-forte", "lugar": "janela", "enfase": ["July"]},
+    {"texto": "The same plant in a hallway in January? Much slower.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["slower."]},
+    {"texto": "The pot changes it too: its size and its material.", "cena": "afogar", "enfase": ["pot"]},
+    {"texto": "So check the soil first. Your finger has the final say.", "cena": "dedo", "enfase": ["finger"]},
+    {"texto": "Every plant is different. There's an app that works it out for each one.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"beats": [
+    {"texto": "Stop watering me the same day as everyone!", "cena": "calendario", "lugar": "classico", "enfase": ["Stop"], "choque": true},
+    {"texto": "Relax! I'm not angry. I just drink differently.", "cena": "calma", "lugar": "sala", "enfase": ["differently."], "etiqueta": "Not all the same"},
+    {"texto": "In a sunny window in July, I drink fast!", "cena": "sol-forte", "lugar": "janela", "enfase": ["fast!"], "etiqueta": "Sun dries me", "carimbo": "Thirsty!"},
+    {"texto": "Move me to a hallway in January, and I sip slowly.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["slowly."], "etiqueta": "Less light, less water"},
+    {"texto": "My pot matters too: its size and its material.", "cena": "afogar", "enfase": ["pot"], "etiqueta": "Pot size and material", "carimbo": "Too wet!"},
+    {"texto": "So check my soil first. Your finger has the final say.", "cena": "dedo", "enfase": ["finger"], "etiqueta": "Check the soil", "carimbo": "Finger test!", "secao": "The fix"},
+    {"texto": "Every plant is different. There's an app that works it out for each one.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
