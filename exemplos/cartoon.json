@@ -111,10 +111,10 @@
  "cartoon": {
   "beats": [
    {
-    "texto": "Am I in the wrong spot?!",
+    "texto": "I won't survive another week here!",
     "cena": "pouca-luz",
     "enfase": [
-     "wrong"
+     "survive"
     ],
     "choque": true
    },

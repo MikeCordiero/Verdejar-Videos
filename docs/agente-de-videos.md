@@ -227,9 +227,21 @@ números de rega, `app` e `link` no fim, a última fala exatamente «Comment APP
 the link!») e as mesmas cenas e lugares, mas:
 
 - **Primeira pessoa**: «I», «me», «my» em pelo menos metade das falas (o validador confere).
-  Hook: a planta fala do problema dela («Am I in the wrong spot?!», «Why am I turning
-  yellow?!», «Stop drowning me!»). A segunda fala acalma, também na voz da planta («Relax!
-  I'm not dying. I'm just thirsty.»).
+- **O hook do cartoon é o momento mais importante dos dois vídeos.** Tem de prender: a planta
+  em apuros, a falar diretamente com quem vê, com algo em jogo e uma pergunta por responder
+  que só se resolve se a pessoa ficar. Ameaça, drama, confissão, segredo — com graça:
+  «I'm going to die if you do this one more time!», «You're killing me and you don't even
+  know it!», «Three more days like this and I'm gone!», «I'll never bloom again unless…!»,
+  «Don't you dare water me today!», «I have a secret my owner doesn't know!». Nada de hooks
+  mornos («Let me tell you about me»). Marca-o com `"choque": true`. Continua a valer o
+  resto de «O hook» (até 9 palavras, `?` ou `!`, promete o que o vídeo cumpre, nada
+  inventado: se a planta «morre», é por um erro que o artigo descreve).
+- **O tema aparece logo no início**: a faixa amarela da primeira fala mostra sempre o
+  `titulo` (o tema do vídeo, em grande), para quem chega perceber do que se trata. Por isso o
+  `titulo` diz o tema em palavras claras («Strawberry tree: no fruit?», «Plants for a dark
+  bedroom»), e a `secao` da primeira fala é ignorada.
+- A segunda fala acalma, também na voz da planta («Relax! I'm not dying. I'm just
+  thirsty.»).
 - **Não é uma cópia das falas de sempre na 1.ª pessoa**: escreve como uma personagem, com
   graça e calor, mas os mesmos factos do artigo (nada inventado).
 - **`etiqueta`** em quase todas as falas: a ideia-chave numa fita (até 4 palavras e 26
@@ -274,9 +286,9 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
     {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
   ],
   "cartoon": {"beats": [
-    {"texto": "Why are my tips turning brown?!", "cena": "ar-seco", "enfase": ["brown"], "choque": true},
+    {"texto": "That heater is slowly killing me!", "cena": "ar-seco", "enfase": ["killing"], "choque": true},
     {"texto": "Don't panic! I'm just telling you something.", "cena": "calma", "enfase": ["telling"], "etiqueta": "Not dying"},
-    {"texto": "That heater is pulling the water from my leaves!", "cena": "ar-seco", "enfase": ["heater"], "etiqueta": "Dry air", "carimbo": "Too hot!"},
+    {"texto": "It pulls the water from my leaves. Brown tips!", "cena": "ar-seco", "enfase": ["brown"], "etiqueta": "Dry air", "carimbo": "Too hot!"},
     {"texto": "And my soil dried out completely.", "cena": "secura", "enfase": ["completely."], "etiqueta": "Thirsty soil"},
     {"texto": "Check my soil, water me deeply, and move me away from heat.", "cena": "regar", "enfase": ["heat."], "etiqueta": "Check the soil", "carimbo": "Saved!"},
     {"texto": "Never sure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},

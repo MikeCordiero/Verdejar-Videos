@@ -26,7 +26,7 @@ function preparar(plano: Props['plano']) {
   let etiq: { txt: string; t: number }[] = [];
   return plano.beats.map((b, i): Estado => {
     const depoisDaLista = b.cena !== 'item' && plano.beats[i - 1]?.cena === 'item';
-    const nova = b.secao ?? (b.cena === 'item' ? b.item?.nome : b.cena === 'link' ? 'Comment APP!' : b.cena === 'app' ? "There's an app!" : depoisDaLista ? plano.titulo || plano.artigo.planta : undefined);
+    const nova = i === 0 ? plano.titulo || plano.artigo.planta : b.secao ?? (b.cena === 'item' ? b.item?.nome : b.cena === 'link' ? 'Comment APP!' : b.cena === 'app' ? "There's an app!" : depoisDaLista ? plano.titulo || plano.artigo.planta : undefined);
     if (nova && nova !== secao) { secao = nova; etiq = []; }
     const auto = i > 0 && !['app', 'link'].includes(b.cena) && b.enfase?.length ? b.enfase.map(limpa).join(' ') : undefined;
     const e = b.etiqueta ?? auto;
@@ -58,6 +58,21 @@ function grupos(beats: Beat[]) {
   return out;
 }
 
+/* boca: abre uma vez por sílaba de cada palavra, ao tempo da voz */
+const silabas = (w: string) => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').replace(/e$/, '').match(/[aeiouy]+/g) ?? []).length);
+function abertura(b: Beat, prox: Beat | undefined, t: number) {
+  const p = b.palavras;
+  let k = -1;
+  p.forEach(([, tw], j) => { if (t >= tw) k = j; });
+  if (k < 0) return 0;
+  const [w, tw] = p[k];
+  const fim = Math.min(p[k + 1]?.[1] ?? b.t1, tw + 0.2 + silabas(w) * 0.2);
+  if (t > fim) return 0;
+  const n = silabas(w), u = (t - tw) / Math.max(0.08, fim - tw);
+  const forte = /[!?]$/.test(w) ? 1 : 0.8;
+  return forte * Math.pow(Math.abs(Math.sin(u * n * Math.PI)), 0.7);
+}
+
 /* ---------- peças ---------- */
 const Fita: React.FC<{ txt: string; cor: string; tinta: string; tam: number; y: number; desde: number; t: number; rot: number }> = ({ txt, cor, tinta, tam, y, desde, t, rot }) => {
   const k = interpolate(t, [desde, desde + 0.28], [0, 1], { ...clamp, easing: Easing.bezier(0.2, 1.6, 0.4, 1) });
@@ -74,14 +89,16 @@ const Fita: React.FC<{ txt: string; cor: string; tinta: string; tam: number; y: 
 
 const CORES_FITA = [['#3E8E4F', '#fff'], ['#F3EAD3', '#2B2620'], ['#C8423B', '#fff']];
 
-const Topo: React.FC<{ e: Estado; t: number; t0Secao: number }> = ({ e, t, t0Secao }) => {
-  const tam = e.secao.length > 26 ? 58 : e.secao.length > 16 ? 70 : 84;
+const Topo: React.FC<{ e: Estado; t: number; t0Secao: number; tema: boolean }> = ({ e, t, t0Secao, tema }) => {
+  // no início, o tema do vídeo em grande, para se perceber logo do que se trata
+  const tam = tema ? (e.secao.length > 22 ? 84 : 100) : e.secao.length > 26 ? 58 : e.secao.length > 16 ? 70 : 84;
+  const y0 = tema ? 140 + (e.secao.length > 14 ? 250 : 150) : e.secao.length > 26 ? 330 : 280;
   return (
     <AbsoluteFill>
-      <Fita txt={e.secao} cor="#F6C343" tinta="#1E1A16" tam={tam} y={150} desde={t0Secao} t={t} rot={-1} />
+      <Fita txt={e.secao} cor="#F6C343" tinta="#1E1A16" tam={tam} y={tema ? 140 : 150} desde={t0Secao} t={t} rot={-1} />
       {e.etiquetas.map((x, i) => {
         const [cor, tinta] = CORES_FITA[i % 3];
-        return <Fita key={x.txt} txt={x.txt} cor={cor} tinta={tinta} tam={46} y={(e.secao.length > 26 ? 330 : 280) + i * 96} desde={x.t} t={t} rot={i % 2 ? 1.2 : -0.8} />;
+        return <Fita key={x.txt} txt={x.txt} cor={cor} tinta={tinta} tam={46} y={y0 + i * 96} desde={x.t} t={t} rot={i % 2 ? 1.2 : -0.8} />;
       })}
     </AbsoluteFill>
   );
@@ -206,7 +223,9 @@ export const Cartoon: React.FC<Props> = ({ plano, audio }) => {
   // corte seco com «pop» quando muda o lugar ou a planta
   let c0 = i; while (c0 > 0 && estados[c0 - 1].lugar === e.lugar && (plano.beats[c0 - 1].item?.nome ?? '') === (b.item?.nome ?? '')) c0--;
   const tCorte = c0 === 0 ? 0 : plano.beats[c0].t0;
-  const pop = interpolate(t, [tCorte, tCorte + 0.25], [1.08, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const pop = i === 0 ? interpolate(t, [0, b.t1], [1.0, 1.12], { ...clamp, easing: Easing.inOut(Easing.quad) })
+    : interpolate(t, [tCorte, tCorte + 0.25], [1.08, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const treme = b.choque && t - b.t0 < 0.5 ? Math.sin(t * 70) * 10 * (1 - (t - b.t0) / 0.5) : 0;
   const cfg = b.cena === 'item' && b.item ? b.item : (plano.beats.slice(0, i + 1).reverse().find((x) => x.cena === 'item')?.item ?? plano.planta);
   const nome = cfg.nome ?? plano.artigo.planta;
   const murcha = b.cena === 'regar' ? interpolate(t, [b.t0, b.t1], [0.6, 0], clamp) : e.murcha;
@@ -214,14 +233,14 @@ export const Cartoon: React.FC<Props> = ({ plano, audio }) => {
   const fim = b.cena === 'link';
   return (
     <AbsoluteFill style={{ background: '#1E1A16' }}>
-      <AbsoluteFill style={{ scale: `${pop}` }}>
+      <AbsoluteFill style={{ scale: `${pop}`, translate: `${treme}px 0px`, transformOrigin: '50% 58%' }}>
         <svg width={1080} height={1920} viewBox="0 0 1080 1920">
           <Fundo lugar={e.lugar} t={t} />
           <Adereco b={b} t={t} idx={i} />
-          <g transform="translate(540 1010) scale(1.05)"><Planta cfg={cfg} t={t} humor={fim ? 'feliz' : e.humor} murcha={fim ? 0 : murcha} nome={nome} fala={t >= b.t0 && t <= b.t1} /></g>
+          <g transform="translate(540 1010) scale(1.05)"><Planta cfg={cfg} t={t} humor={fim ? 'feliz' : e.humor} murcha={fim ? 0 : murcha} nome={nome} fala={t >= b.t0 && t <= b.t1} abre={abertura(b, plano.beats[i + 1], t)} /></g>
         </svg>
       </AbsoluteFill>
-      {!fim && <Topo e={e} t={t} t0Secao={s0 === 0 ? 0 : plano.beats[s0].t0} />}
+      {!fim && <Topo e={e} t={t} t0Secao={s0 === 0 ? 0 : plano.beats[s0].t0} tema={s0 === 0} />}
       {b.carimbo && <Carimbo txt={b.carimbo} desde={b.t0 + 0.4} t={t} />}
       {fim ? <Fim b={b} t={t} /> : g && <Legenda g={g} t={t} />}
       <Grao />

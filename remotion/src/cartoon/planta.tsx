@@ -1,4 +1,4 @@
-// A planta-personagem: vaso com cara (olhos que pestanejam, boca que muda com o humor),
+// A planta-personagem: vaso com cara (olhos com pálpebras e reflexos, boca com sílabas),
 // fita vermelha com o nome, e folhas que baloiçam. Desenhada à volta de (0,0) = boca do vaso.
 import React from 'react';
 import type { PlantaCfg } from './tipos';
@@ -97,33 +97,99 @@ const Folhas: React.FC<{ cfg: PlantaCfg; t: number; murcha: number }> = ({ cfg, 
   }
 };
 
-const Cara: React.FC<{ t: number; humor: Humor; fala: boolean }> = ({ t, humor, fala }) => {
-  const pisca = (t % 3.4) > 3.25 ? 0.1 : 1;
-  const ry = humor === 'choque' ? 30 : 24;
-  const olhar = humor === 'triste' ? 8 : 0;
-  // a falar: a boca abre e fecha (determinístico, sem ruído)
-  const abre = fala ? 0.35 + 0.65 * Math.abs(Math.sin(t * 11) * Math.cos(t * 4.3)) : 0;
-  const boca = fala ? <ellipse cx={0} cy={52} rx={30} ry={6 + 26 * abre} fill="#5A1E14" /> :
-    humor === 'feliz' ? <path d="M-46 40 Q0 90 46 40 Z" fill="#5A1E14" /> :
-    humor === 'triste' ? <path d="M-30 64 Q0 36 30 64" stroke="#2B1A12" strokeWidth={8} fill="none" strokeLinecap="round" /> :
-    humor === 'choque' ? <ellipse cx={0} cy={56} rx={20} ry={26} fill="#5A1E14" /> :
-    <path d="M-30 44 Q0 70 30 44" stroke="#2B1A12" strokeWidth={8} fill="none" strokeLinecap="round" />;
+// pestanejar determinístico, com intervalos irregulares (2,3–4,6 s) e pestanejo duplo de vez em quando
+const piscar = (t: number) => {
+  let c = 0.4, k = 0;
+  while (c < t + 1) {
+    for (const d of k % 4 === 2 ? [0, 0.28] : [0]) {
+      const u = (t - c - d) / 0.16;
+      if (u >= 0 && u <= 1) return Math.sin(u * Math.PI);
+    }
+    k++; c += 2.3 + ((k * 7919) % 23) / 10;
+  }
+  return 0;
+};
+
+// A cara: olhos grandes e brilhantes (íris verde, dois reflexos), pálpebras da cor do vaso
+// que descem de verdade, sobrancelhas que mudam com o humor, bochechas, e uma boca com
+// lábio, dentes e língua que abre ao ritmo das sílabas (vem de `abre`, 0–1).
+const Cara: React.FC<{ t: number; humor: Humor; abre: number; fala: boolean; pele: string }> = ({ t, humor, abre, fala, pele }) => {
+  const pisca = piscar(t);
+  const choque = humor === 'choque', triste = humor === 'triste', feliz = humor === 'feliz';
+  // olhar: de vez em quando espreita para o lado; a falar olha para nós
+  const espreita = fala ? 0 : Math.sin(t * 0.9) > 0.75 ? Math.sign(Math.sin(t * 0.37)) * 7 : 0;
+  const ox = espreita + Math.sin(t * 1.7) * 1.2, oy = triste ? 7 : choque ? -2 : 1;
+  const R = choque ? 37 : 32;                       // raio do olho
+  const pal = Math.max(pisca, triste ? 0.42 : feliz && !fala ? 0.12 : 0.04); // pálpebra de cima (0 aberto, 1 fechado)
+  const baixo = feliz ? 0.1 : 0;                   // pálpebra de baixo (sorriso nos olhos)
+  const lidCor = mix(pele, '#000', 0.12), lab = '#3A1418';
+  const sobe = choque ? -20 : feliz ? -7 : 0;
+  const olho = (x: number, lado: 1 | -1) => {
+    const id = `o${lado}`;
+    const ang = triste ? -lado * 14 : 0;            // pálpebra descaída para fora quando triste
+    return (
+      <g key={x} transform={`translate(${x} 0)`}>
+        <clipPath id={id}><ellipse cx={0} cy={0} rx={R * 0.92} ry={R * 1.08} /></clipPath>
+        <ellipse cx={0} cy={3} rx={R * 0.92 + 5} ry={R * 1.08 + 5} fill="#000" opacity={pal > 0.8 ? 0 : 0.12} />
+        <g clipPath={`url(#${id})`} opacity={pal > 0.8 ? 0 : 1}>
+          <ellipse cx={0} cy={0} rx={R * 0.92} ry={R * 1.08} fill="#FFFDF8" />
+          <circle cx={ox} cy={oy + 4} r={R * 0.62} fill="url(#iris)" />
+          <circle cx={ox} cy={oy + 4} r={R * (choque ? 0.24 : 0.34)} fill="#120C0A" />
+          <circle cx={ox + R * 0.2} cy={oy - R * 0.18} r={R * 0.19} fill="#fff" />
+          <circle cx={ox - R * 0.22} cy={oy + R * 0.3} r={R * 0.08} fill="#fff" opacity={0.85} />
+          {/* pálpebra de cima */}
+          <g transform={`rotate(${ang})`}>
+            <rect x={-R * 1.3} y={-R * 1.3 - 2} width={R * 2.6} height={R * 2.6 * pal + 2} fill={lidCor} />
+            <path d={`M${-R * 1.1} ${-R * 1.3 + R * 2.6 * pal} L${R * 1.1} ${-R * 1.3 + R * 2.6 * pal}`} stroke={lab} strokeWidth={5} />
+          </g>
+          {/* pálpebra de baixo */}
+          {baixo > 0 && <path d={`M${-R * 1.2} ${R * 1.2} L${-R * 1.2} ${R * (1.08 - baixo * 2)} Q0 ${R * (0.6 - baixo * 2)} ${R * 1.2} ${R * (1.08 - baixo * 2)} L${R * 1.2} ${R * 1.2} Z`} fill={lidCor} />}
+        </g>
+        {/* contorno e pestanas */}
+        <ellipse cx={0} cy={0} rx={R * 0.92} ry={R * 1.08} fill="none" stroke={lab} strokeWidth={4.5} opacity={Math.min(1, Math.max(0, (0.92 - pal) / 0.25))} />
+        {pal > 0.8 && <path d={`M${-R * 0.95} ${R * 0.15} Q0 ${R * 0.75} ${R * 0.95} ${R * 0.15}`} stroke={lab} strokeWidth={6} fill="none" strokeLinecap="round" />}
+        {pal < 0.5 && [0, 1].map((k) => <path key={k} d={`M${lado * R * (0.55 + k * 0.25)} ${-R * (0.88 - k * 0.3)} l${lado * 12} ${-10 + k * 4}`} stroke={lab} strokeWidth={5} strokeLinecap="round" />)}
+        {/* sobrancelha */}
+        <path d={`M${-R * 0.75} 0 Q0 ${-14 - (feliz ? 6 : 0)} ${R * 0.75} 0`} stroke={lab} strokeWidth={9} fill="none" strokeLinecap="round"
+          transform={`translate(0 ${-R * 1.45 + sobe}) rotate(${triste ? -lado * 16 : humor === 'normal' && fala ? Math.sin(t * 3) * 3 * lado : 0})`} />
+      </g>
+    );
+  };
+  // boca: largura e abertura seguem as sílabas; o sorriso curva os cantos
+  const sorri = feliz ? 16 : triste ? -12 : choque ? -2 : 6;
+  const k = fala ? abre : choque ? 0.75 : feliz ? 0.35 : 0;
+  const w = 44 - k * 10 + (feliz ? 8 : 0), h = 8 + k * 40;
+  const topo = `M${-w} ${-sorri} Q0 ${-sorri * 0.2 - h * 0.18 + 4} ${w} ${-sorri}`;
+  const fundo = `Q0 ${h + sorri * 0.6} ${-w} ${-sorri}`;
   return (
     <g>
-      {[-52, 52].map((x) => (
-        <g key={x}>
-          <ellipse cx={x} cy={0} rx={24} ry={ry * pisca} fill="#fff" />
-          <ellipse cx={x + 4} cy={4 + olhar} rx={12} ry={14 * pisca} fill="#1E1410" />
-          {humor === 'triste' && <path d={`M${x - 26} ${-30} L${x + 26} ${x < 0 ? -20 : -40}`} stroke="#2B1A12" strokeWidth={7} strokeLinecap="round" transform={x > 0 ? `scale(-1 1) translate(${-2 * x} 0)` : undefined} />}
-        </g>
-      ))}
-      {humor === 'feliz' && [-92, 92].map((x) => <ellipse key={x} cx={x} cy={34} rx={20} ry={11} fill="#F08A8A" opacity={0.7} />)}
-      {boca}
+      <defs>
+        <radialGradient id="iris" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stopColor="#7FC46A" /><stop offset="0.55" stopColor="#3E8E4F" /><stop offset="1" stopColor="#1D4A28" /></radialGradient>
+      </defs>
+      {olho(-60, -1)}
+      {olho(60, 1)}
+      {[-108, 108].map((x) => <ellipse key={x} cx={x} cy={44} rx={24} ry={13} fill="#F28C8C" opacity={feliz || fala ? 0.55 : 0.32} />)}
+      <g transform="translate(0 66)">
+        {k < 0.06 ? (
+          <path d={`M${-w} ${-sorri} Q0 ${sorri * 1.1 + 6} ${w} ${-sorri}`} stroke={lab} strokeWidth={8} fill="none" strokeLinecap="round" />
+        ) : (
+          <g>
+            <clipPath id="boca"><path d={`${topo} ${fundo} Z`} /></clipPath>
+            <path d={`${topo} ${fundo} Z`} fill="#5C1A22" />
+            <g clipPath="url(#boca)">
+              <rect x={-w} y={-sorri - 30} width={w * 2} height={28 + Math.min(12, h * 0.25)} rx={6} fill="#FFF8EE" />
+              <ellipse cx={0} cy={h * 0.75 + sorri * 0.3} rx={w * 0.62} ry={h * 0.42 + 4} fill="#E8737A" />
+            </g>
+            <path d={`${topo} ${fundo} Z`} fill="none" stroke={lab} strokeWidth={6} strokeLinejoin="round" />
+          </g>
+        )}
+      </g>
+      {triste && !fala && <path d={`M70 ${30 + ((t * 40) % 60)} q8 14 0 20 q-8 -6 0 -20 Z`} fill="#7CC6E8" opacity={1 - ((t * 40) % 60) / 60} />}
     </g>
   );
 };
 
-export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha: number; nome?: string; fala?: boolean }> = ({ cfg, t, humor, murcha, nome, fala = false }) => {
+export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha: number; nome?: string; fala?: boolean; abre?: number }> = ({ cfg, t, humor, murcha, nome, fala = false, abre = 0 }) => {
   const cor = VASOS[cfg.vaso ?? 'terracota'] ?? VASOS.terracota;
   const respira = 1 + Math.sin(t * 2.2) * 0.012;
   return (
@@ -135,7 +201,7 @@ export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha:
       <path d="M-190 -10 L190 -10 L150 300 Q0 316 -150 300 Z" fill={cor} />
       <rect x={-210} y={-40} width={420} height={64} rx={14} fill={mix(cor, '#000', 0.15)} />
       <path d="M-190 24 L190 24 L186 54 L-186 54 Z" fill="#000" opacity={0.12} />
-      <g transform="translate(0 130)"><Cara t={t} humor={humor} fala={fala} /></g>
+      <g transform="translate(0 116) scale(1.12)"><Cara t={t} humor={humor} fala={fala} abre={abre} pele={cor} /></g>
       {nome && (
         <g transform="translate(0 262)">
           <path d="M-170 -30 L170 -30 L150 0 L170 30 L-170 30 L-150 0 Z" fill="#C8423B" />
