@@ -82,7 +82,8 @@ jobs:
         name: Instalar
         run: |
           npm ci
-          (cd remotion && npm ci && npx remotion browser ensure)
+          # O Remotion é só para o vídeo cartoon: se falhar, o de sempre segue na mesma.
+          (cd remotion && npm ci && npx remotion browser ensure) || echo "::warning::Remotion não instalou; não há vídeo cartoon."
           pip install -r requirements.txt
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
 
