@@ -1,6 +1,6 @@
 {
  "artigo": {"endereco": "lugares", "titulo": "Exemplo: 5 sítios para a tua planta", "planta": "Pothos"},
- "modelo": "lista", "padrao": "lista", "titulo": "5 spots your plant loves",
+ "modelo": "lista", "padrao": "lista", "titulo": "5 spots your plant loves", "capa": {"texto": "5 spots your plant will LOVE", "destaque": "LOVE"},
  "natal": false,
  "lugar": "sala",
  "planta": {"forma": "folhagem", "vaso": "terracota"},

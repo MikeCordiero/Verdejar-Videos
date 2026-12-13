@@ -189,7 +189,7 @@ const Cara: React.FC<{ t: number; humor: Humor; abre: number; fala: boolean; pel
   );
 };
 
-export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha: number; nome?: string; fala?: boolean; abre?: number }> = ({ cfg, t, humor, murcha, nome, fala = false, abre = 0 }) => {
+export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha: number; nome?: string; fala?: boolean; abre?: number; semCara?: boolean }> = ({ cfg, t, humor, murcha, nome, fala = false, abre = 0, semCara = false }) => {
   const cor = VASOS[cfg.vaso ?? 'terracota'] ?? VASOS.terracota;
   const respira = 1 + Math.sin(t * 2.2) * 0.012;
   return (
@@ -201,7 +201,7 @@ export const Planta: React.FC<{ cfg: PlantaCfg; t: number; humor: Humor; murcha:
       <path d="M-190 -10 L190 -10 L150 300 Q0 316 -150 300 Z" fill={cor} />
       <rect x={-210} y={-40} width={420} height={64} rx={14} fill={mix(cor, '#000', 0.15)} />
       <path d="M-190 24 L190 24 L186 54 L-186 54 Z" fill="#000" opacity={0.12} />
-      <g transform="translate(0 116) scale(1.12)"><Cara t={t} humor={humor} fala={fala} abre={abre} pele={cor} /></g>
+      {!semCara && <g transform="translate(0 116) scale(1.12)"><Cara t={t} humor={humor} fala={fala} abre={abre} pele={cor} /></g>}
       {nome && (
         <g transform="translate(0 262)">
           <path d="M-170 -30 L170 -30 L150 0 L170 30 L-170 30 L-150 0 Z" fill="#C8423B" />

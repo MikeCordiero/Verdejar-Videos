@@ -13,6 +13,6 @@ export type Beat = {
 };
 export type Plano = {
   artigo: { endereco: string; titulo: string; planta: string };
-  titulo?: string; lugar?: string; natal?: boolean; planta: PlantaCfg; beats: Beat[]; duracao: number;
+  titulo?: string; capa?: { texto: string; destaque?: string }; lugar?: string; natal?: boolean; planta: PlantaCfg; beats: Beat[]; duracao: number;
 };
 export type Props = { plano: Plano; audio: string | null };

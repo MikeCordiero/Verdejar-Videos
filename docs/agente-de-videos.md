@@ -117,6 +117,16 @@ Regras de sempre:
   primeira planta da lista (`item`), que entra a crescer.
 - **Funciona sem som**: o texto do hook e o título fixo contam a história sozinhos.
 
+**A capa** (`"capa"`): a imagem do Reel que fica no perfil e aparece antes de o vídeo arrancar.
+**É ela que decide se a pessoa carrega**, por isso cada plano tem a sua (é gerada sozinha e
+enviada ao Instagram como capa). `"capa": {"texto": "...", "destaque": "..."}`: `texto` de 8 a
+34 caracteres, em letra enorme; `destaque` é uma palavra do texto, que sai a vermelho. É uma
+promessa forte, curta, que se lê na grelha do perfil em miniatura: «Your bedroom is NOT too
+dark», «Stop drowning your monstera», «3 plants that love no sun». Pode ser o hook encurtado,
+mas não um rótulo frio («Snake plant care»). O cartoon tem capa própria (a divisão da casa, a
+frase em fitas amarelas e a planta-personagem): põe `"capa"` também dentro de `"cartoon"`,
+com uma frase na voz da planta («I'm NOT dying, I'm thirsty»); sem ela, usa a do plano.
+
 **O título fixo** (`"titulo"`): o hook em versão curta, **até 6 palavras e 34 caracteres**,
 em manuscrito laranja no topo do ecrã, do primeiro frame até à fala da `app`. Diz a quem chega
 a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant mistakes»,
@@ -143,7 +153,7 @@ a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant m
 - Sem gordura: se uma fala não serve a promessa do hook, sai. 25 s vistos até ao fim valem mais
   do que 45 s abandonados a meio.
 
-**Antes do commit, confirma**: ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
+**Antes do commit, confirma**: há `capa` (e `cartoon.capa`), forte e curta · ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
 tensão + número ou recompensa (nos tops, número + tema) · de preferência fala com quem vê (`you`/`your`) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
 cena mostra o problema · o vídeo cumpre a promessa · o `cartoon` está escrito, com a planta a falar na 1.ª pessoa, etiquetas e 2–3 carimbos · se enumera, a fala de partilha está antes do último ponto · padrão diferente do vídeo anterior · sem
 «Verdejar», sem estatísticas inventadas, sem números de rega.
@@ -272,6 +282,7 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
   "modelo": "sintoma",
   "padrao": "pergunta",
   "titulo": "Brown palm tips?",
+  "capa": {"texto": "Brown tips? Your palm is thirsty", "destaque": "thirsty"},
   "natal": false,
   "lugar": "sala",
   "planta": {"forma": "palmeira", "vaso": "terracota"},
@@ -285,7 +296,7 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
     {"texto": "Never sure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
     {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
   ],
-  "cartoon": {"beats": [
+  "cartoon": {"capa": {"texto": "That heater is killing me", "destaque": "killing"}, "beats": [
     {"texto": "That heater is slowly killing me!", "cena": "ar-seco", "enfase": ["killing"], "choque": true},
     {"texto": "Don't panic! I'm just telling you something.", "cena": "calma", "enfase": ["telling"], "etiqueta": "Not dying"},
     {"texto": "It pulls the water from my leaves. Brown tips!", "cena": "ar-seco", "enfase": ["brown"], "etiqueta": "Dry air", "carimbo": "Too hot!"},

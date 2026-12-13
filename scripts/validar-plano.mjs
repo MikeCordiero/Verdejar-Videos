@@ -62,6 +62,15 @@ export function validar(p, ficheiro = '') {
   const t = typeof p.titulo === 'string' ? p.titulo.trim() : '';
   ok(t.length >= 3 && t.length <= 34 && t.split(/\s+/).length <= 6, 'titulo (o título fixo no topo: o hook em versão curta, até 6 palavras e 34 caracteres) em falta');
   ok(!/verdejar|https?:|www\./i.test(t) && !/\b\d+\s*(days?|weeks?|times a)\b/i.test(t), 'o titulo não diz "Verdejar", não tem endereços nem números de rega');
+  // a capa (a imagem do Reel no perfil). Sem ela, a capa usa o título fixo.
+  const vc = (c, q) => {
+    if (c === undefined) return;
+    ok(c && typeof c.texto === 'string' && c.texto.length >= 8 && c.texto.length <= 34, `${q}capa.texto (a frase da capa): 8 a 34 caracteres`);
+    if (c?.destaque) ok(c.texto.split(/\s+/).map((w) => w.toLowerCase().replace(/[^a-z0-9']/g, '')).includes(c.destaque.toLowerCase().replace(/[^a-z0-9']/g, '')), `${q}capa.destaque tem de ser uma palavra de capa.texto`);
+    ok(!/verdejar|https?:|www\./i.test(c?.texto || ''), `${q}a capa não diz "Verdejar" nem tem endereços`);
+  };
+  ok(p.capa !== undefined, 'capa em falta: {"texto": "...", "destaque": "..."} (a imagem do Reel no perfil)');
+  vc(p.capa, ''); vc(p.cartoon?.capa, 'cartoon: ');
   if (p.modelo === 'lista') {
     const nomes = new Set(beats.filter((b) => b.cena === 'item').map((b) => (b.item?.nome || '').toLowerCase()));
     ok(nomes.size >= 2 && nomes.size <= 4, 'uma lista mostra entre 2 e 4 plantas diferentes (cenas "item")');

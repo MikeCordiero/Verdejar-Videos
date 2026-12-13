@@ -6,7 +6,7 @@
  },
  "modelo": "lista",
  "padrao": "pergunta",
- "titulo": "4 spots, 4 plants",
+ "titulo": "4 spots, 4 plants", "capa": {"texto": "Your plant is in the WRONG spot", "destaque": "WRONG"},
  "natal": false,
  "lugar": "sala",
  "planta": {

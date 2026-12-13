@@ -4,7 +4,7 @@
   "titulo": "Exemplo: areca",
   "planta": "Areca palm"
  },
- "modelo": "sintoma", "padrao": "pergunta", "titulo": "Brown palm tips?",
+ "modelo": "sintoma", "padrao": "pergunta", "titulo": "Brown palm tips?", "capa": {"texto": "Brown tips? Your palm is thirsty", "destaque": "thirsty"},
  "natal": false,
  "planta": {
   "forma": "palmeira",

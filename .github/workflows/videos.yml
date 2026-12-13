@@ -124,8 +124,10 @@ jobs:
               python -I scripts/voz.py "saida/$e/cartoon/plano.json" "saida/$e/cartoon"
               node scripts/montar-cartoon.mjs "saida/$e/cartoon"
               cp "saida/$e/cartoon/video.mp4" "saida/$e/$e-cartoon.mp4"
+              node scripts/capa.mjs "saida/$e/cartoon/plano.json" CapaCartoon "saida/$e/$e-cartoon-capa.jpg" || echo "::warning::$e: sem capa no cartoon."
               gh release view "video-$e" >/dev/null 2>&1 || gh release create "video-$e" --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" --notes "Cartoon." --target "${GITHUB_SHA}"
               gh release upload "video-$e" "saida/$e/$e-cartoon.mp4" --clobber
+              [ -f "saida/$e/$e-cartoon-capa.jpg" ] && gh release upload "video-$e" "saida/$e/$e-cartoon-capa.jpg" --clobber
               echo "### $e" >> "$GITHUB_STEP_SUMMARY"
               echo "[Ver o vídeo cartoon](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4)" >> "$GITHUB_STEP_SUMMARY"
               echo "::endgroup::"
@@ -139,7 +141,9 @@ jobs:
             # «publicar» dá ao Instagram (VIDEO_URL). Com «video.mp4#$e.mp4» o «#» só mudava o
             # rótulo, o ficheiro ficava «video.mp4» e o endereço dava 404.
             cp "saida/$e/video.mp4" "saida/$e/$e.mp4"
-            gh release create "video-$e" "saida/$e/$e.mp4" --prerelease \
+            # A capa do Reel (a imagem do perfil): se falhar, o Instagram usa o primeiro fotograma.
+            node scripts/capa.mjs "planos/$e.json" CapaClassico "saida/$e/$e-capa.jpg" || echo "::warning::$e: sem capa."
+            gh release create "video-$e" "saida/$e/$e.mp4" $( [ -f "saida/$e/$e-capa.jpg" ] && echo "saida/$e/$e-capa.jpg" ) --prerelease \
               --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" \
               --notes "Feito; a publicar no Instagram." \
               --target "${GITHUB_SHA}"
@@ -151,6 +155,9 @@ jobs:
               if python -I scripts/voz.py "saida/$e/cartoon/plano.json" "saida/$e/cartoon" && node scripts/montar-cartoon.mjs "saida/$e/cartoon"; then
                 cp "saida/$e/cartoon/video.mp4" "saida/$e/$e-cartoon.mp4"
                 gh release upload "video-$e" "saida/$e/$e-cartoon.mp4" --clobber
+                if node scripts/capa.mjs "saida/$e/cartoon/plano.json" CapaCartoon "saida/$e/$e-cartoon-capa.jpg"; then
+                  gh release upload "video-$e" "saida/$e/$e-cartoon-capa.jpg" --clobber
+                else echo "::warning::$e: sem capa no cartoon."; fi
                 echo "[Ver o vídeo cartoon](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4)" >> "$GITHUB_STEP_SUMMARY"
               else
                 echo "::warning::$e: o vídeo cartoon falhou; sai só o de sempre."
@@ -169,6 +176,7 @@ jobs:
             saida/*/plano.json
             saida/*/cartoon/video.mp4
             saida/*/cartoon/plano.json
+            saida/*/*-capa.jpg
           retention-days: 14
 
   publicar:
@@ -198,16 +206,19 @@ jobs:
         run: |
           set -euo pipefail
           for e in $ENDERECOS; do
+            # A capa vai como cover_url só se foi feita (está no artefacto e na release).
+            R="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e"
+            capa() { [ -f "saida/$e/$1" ] && echo "$R/$1" || echo ""; }
             if [ -n "$SO_CARTOON" ]; then
-              VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4" \
+              COVER_URL="$(capa "$e-cartoon-capa.jpg")" VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4" \
                 node scripts/publicar.mjs "saida/$e/cartoon/plano.json" "saida/$e/cartoon/video.mp4"
               continue
             fi
-            export VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4"
-            node scripts/publicar.mjs "saida/$e/plano.json" "saida/$e/video.mp4"
+            VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4" COVER_URL="$(capa "$e-capa.jpg")" \
+              node scripts/publicar.mjs "saida/$e/plano.json" "saida/$e/video.mp4"
             # Logo a seguir, o mesmo artigo no estilo cartoon, com a mesma legenda (decisão do Miguel).
             if [ -f "saida/$e/cartoon/video.mp4" ]; then
-              VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4" \
+              COVER_URL="$(capa "$e-cartoon-capa.jpg")" VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4" \
                 node scripts/publicar.mjs "saida/$e/cartoon/plano.json" "saida/$e/cartoon/video.mp4" \
                 || echo "::warning::$e: o Reel cartoon não foi publicado (ver acima)."
             fi

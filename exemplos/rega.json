@@ -4,7 +4,7 @@
   "titulo": "Exemplo: rega",
   "planta": "Monstera"
  },
- "modelo": "erros", "padrao": "pergunta", "titulo": "Why is it dying?",
+ "modelo": "erros", "padrao": "pergunta", "titulo": "Why is it dying?", "capa": {"texto": "Your plant is NOT dying", "destaque": "NOT"},
  "natal": false,
  "planta": {
   "forma": "folhagem",
