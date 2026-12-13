@@ -233,7 +233,7 @@ const CenaAntesDepois: Cena = ({ b, u, t }) => {
       <Traco d="M540 420 L540 1250" k={k} w={4} op={0.6} />
       <Traco d={linha(90, false)} k={prog(u, 0.3, 0.8)} w={6} cor={C.coral} />
       <Traco d={linha(630, true)} k={prog(u, 1.0, 0.8)} w={6} cor={C.menta} />
-      <Caixa txt={b.antes ?? 'Before'} y={1000} k={prog(u, 0.4, 0.4)} cor={C.coral} tam={60} />
+      <foreignObject x={60} y={1000} width={460} height={300} opacity={prog(u, 0.4, 0.4)}><div style={{ fontFamily: 'Fraunces', fontWeight: 600, fontSize: 60, color: C.coral, textAlign: 'center' }}>{b.antes ?? 'Before'}</div></foreignObject>
       <g transform="translate(0 0)"><foreignObject x={560} y={1000} width={460} height={300} opacity={prog(u, 1.1, 0.4)}><div style={{ fontFamily: 'Fraunces', fontWeight: 600, fontSize: 60, color: C.menta, textAlign: 'center' }}>{b.depois ?? 'After'}</div></foreignObject></g>
     </g>
   );
@@ -277,7 +277,40 @@ const CenaFim: Cena = ({ b, u, t, planta, cara }) => {
   );
 };
 
-const CENAS: Record<string, Cena> = { planta: CenaPlanta, molecula: CenaMolecula, corpo: CenaCorpo, grafico: CenaGrafico, mito: CenaMito, numero: CenaNumero, 'antes-depois': CenaAntesDepois, prato: CenaPrato, fim: CenaFim };
+/* uma frase-chave em grande (bom para vídeos mais longos, a meio, para respirar) */
+const CenaFrase: Cena = ({ b, u }) => {
+  const txt = b.frase ?? b.texto;
+  const enf = new Set((b.enfase ?? []).map(chave));
+  const ws = txt.split(/\s+/);
+  return (
+    <foreignObject x={80} y={520} width={920} height={760}>
+      <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', alignContent: 'center', fontFamily: 'Fraunces', fontWeight: 600, fontSize: 92, lineHeight: 1.12, textAlign: 'center' }}>
+        {ws.map((w, i) => { const k = prog(u, 0.05 + i * 0.07, 0.35); return <span key={i} style={{ margin: '0 14px', opacity: k, translate: `0 ${(1 - k) * 26}px`, color: enf.has(chave(w)) ? C.ambar : C.linha, fontStyle: enf.has(chave(w)) ? 'italic' : 'normal' }}>{w}</span>; })}
+      </div>
+    </foreignObject>
+  );
+};
+
+/* lista numerada: os pontos entram um a um */
+const CenaLista: Cena = ({ b, u }) => {
+  const itens = b.itens ?? [];
+  return (
+    <g>
+      {itens.map((x, i) => {
+        const k = prog(u, 0.2 + i * 0.6, 0.45), y = 560 + i * (720 / Math.max(3, itens.length));
+        return (
+          <g key={i} opacity={k} transform={`translate(${(1 - k) * -40} 0)`}>
+            <circle cx={190} cy={y} r={52} fill="none" stroke={C.menta} strokeWidth={6} />
+            <text x={190} y={y + 22} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={60} fill={C.menta}>{i + 1}</text>
+            <foreignObject x={270} y={y - 60} width={740} height={130}><div style={{ fontFamily: 'Inter', fontWeight: 700, fontSize: 54, color: C.linha, lineHeight: 1.1, height: 120, display: 'flex', alignItems: 'center' }}>{x}</div></foreignObject>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+const CENAS: Record<string, Cena> = { frase: CenaFrase, lista: CenaLista,  planta: CenaPlanta, molecula: CenaMolecula, corpo: CenaCorpo, grafico: CenaGrafico, mito: CenaMito, numero: CenaNumero, 'antes-depois': CenaAntesDepois, prato: CenaPrato, fim: CenaFim };
 
 /* ---------- legendas: até 4 palavras, a palavra dita acende ---------- */
 type Grupo = { ws: [string, number][]; enf: Set<string>; t: number; fim: number };

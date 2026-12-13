@@ -10,6 +10,7 @@ export type BeatEdu = {
   barras?: Barra[]; eixo?: string;  // grafico
   antes?: string; depois?: string;  // antes-depois
   itens?: string[];           // prato / lista
+  frase?: string;             // frase: o texto grande (por omissão, a própria fala)
   mito?: string; facto?: string;    // mito
   numero?: string;          // numero: «20 min», «2x»
   planta?: PlantaEdu;       // troca a planta a partir desta fala

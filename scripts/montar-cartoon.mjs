@@ -1,5 +1,6 @@
 // Renderiza o vídeo do estilo cartoon (Remotion, remotion/src/cartoon) a partir dos tempos da voz.
-// Uso: node scripts/montar-cartoon.mjs <pasta>   (com <pasta>/tempos.json e <pasta>/voz.wav)
+// Uso: node scripts/montar-cartoon.mjs <pasta> [Composicao]   (com <pasta>/tempos.json e <pasta>/voz.wav)
+// A composição por omissão é «Cartoon»; os educativos usam «Explica» (remotion/src/explica).
 // Escreve <pasta>/video.mp4. A música de fundo é escolhida e misturada como no estilo de sempre
 // (a mesma faixa do artigo, baixinha e a baixar quando a voz fala).
 // REMOTION_CHROME (opcional): um Chrome já instalado, onde o do Remotion não se pode descarregar.
@@ -12,10 +13,11 @@ const pasta = resolve(process.argv[2]);
 const raiz = resolve(new URL('..', import.meta.url).pathname);
 const rem = join(raiz, 'remotion');
 const plano = JSON.parse(readFileSync(join(pasta, 'tempos.json'), 'utf8'));
+const composicao = process.argv[3] || 'Cartoon';
 
 const dirMusica = join(raiz, 'assets/musica');
 const faixas = existsSync(dirMusica) ? readdirSync(dirMusica).filter((f) => /\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(f)).sort() : [];
-const chave = plano.artigo?.endereco || basename(pasta);
+const chave = plano.artigo?.endereco || plano.endereco || basename(pasta);
 const faixa = process.env.MUSICA === 'nenhuma' ? null : faixas.length ? faixas[createHash('sha256').update(chave).digest().readUInt32BE(0) % faixas.length] : null;
 const m4a = join(pasta, 'voz.m4a');
 if (faixa) {
@@ -39,7 +41,7 @@ copyFileSync(m4a, join(rem, 'public', nomeAudio));
 const props = join(pasta, 'props.json');
 writeFileSync(props, JSON.stringify({ plano, audio: nomeAudio }));
 const bruto = join(pasta, 'video-bruto.mp4');
-const args = ['remotion', 'render', 'Cartoon', bruto, `--props=${props}`, '--log=error', '--codec=h264', '--crf=16'];
+const args = ['remotion', 'render', composicao, bruto, `--props=${props}`, '--log=error', '--codec=h264', '--crf=16'];
 if (process.env.REMOTION_CHROME) args.push(`--browser-executable=${process.env.REMOTION_CHROME}`);
 try { execFileSync('npx', args, { cwd: rem, stdio: 'inherit' }); } finally { rmSync(join(rem, 'public', nomeAudio), { force: true }); }
 // No formato que a Meta pede para os Reels, como no estilo de sempre (montar.mjs): H.264 High 4.1,
@@ -50,4 +52,4 @@ execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', bruto, '-i', m4a, '-ma
   '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60',
   '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', join(pasta, 'video.mp4')]);
 rmSync(bruto, { force: true });
-console.log(`vídeo cartoon: ${join(pasta, 'video.mp4')} (${plano.duracao} s)`);
+console.log(`vídeo ${composicao}: ${join(pasta, 'video.mp4')} (${plano.duracao} s)`);

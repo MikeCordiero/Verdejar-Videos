@@ -24,6 +24,10 @@ tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →
 - **O segundo Reel (estilo cartoon)** é `remotion/src/cartoon/` (Remotion): o mesmo artigo, mas
   a planta fala na primeira pessoa, com o guião próprio em `"cartoon"` no plano. Sai logo a
   seguir ao de sempre, com a mesma legenda. Ver `docs/ferramentas-de-video.md`.
+- **Vídeos educativos** (`educativos/*.json`): todos os dias às 21:30, um Reel sobre o que as
+  plantas fazem pela saúde, comida, mente, pele e ambiente, no estilo explicativo animado
+  (`remotion/src/explica/`), sem app nem marca. O agente segue `docs/agente-educativo.md`;
+  o fluxo `educativos` faz e publica.
 - **A publicação** usa os mesmos Secrets da página que o Rega-WEB (`FB_PAGE_ID`,
   `FB_PAGE_TOKEN`) e sobe o vídeo direto para a Meta.
 

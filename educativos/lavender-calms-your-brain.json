@@ -1,0 +1,18 @@
+{
+  "tipo": "educativo",
+  "endereco": "lavender-calms-your-brain",
+  "tema": "mente",
+  "titulo": "Lavender and your stress",
+  "padrao": "corpo",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Lavender", "forma": "espiga", "cor": "roxo"},
+  "legenda": "Lavender is more than a nice smell. Its scent is rich in linalool, a compound that reaches the parts of your brain that handle emotion, and in studies people who breathed it felt less anxious.\n\nKeep a pot on a sunny windowsill and crush a leaf between your fingers when the day gets heavy.",
+  "beats": [
+    {"texto": "Smell this flower, and your brain slows down!", "cena": "planta", "enfase": ["brain"], "choque": true},
+    {"texto": "Lavender is rich in linalool, a calming scent compound.", "cena": "molecula", "enfase": ["linalool,"], "rotulo": "Linalool"},
+    {"texto": "Its scent goes straight to your brain's emotion centre.", "cena": "corpo", "orgao": "cerebro", "enfase": ["emotion"]},
+    {"texto": "In studies, people who breathed it felt less anxious.", "cena": "grafico", "enfase": ["less", "anxious."], "barras": [{"rotulo": "Before", "valor": 0.85}, {"rotulo": "After", "valor": 0.5}], "eixo": "Anxiety"},
+    {"texto": "Save this for your next stressful day. And follow for more!", "cena": "fim", "enfase": ["Save", "follow"]}
+  ]
+}

@@ -37,8 +37,11 @@ const form = (o) => new URLSearchParams({ ...o, access_token: FB_PAGE_TOKEN });
 
 // Hashtags no padrão dos posts dos artigos: a planta, três gerais e #Verdejar.
 const tag = (s) => '#' + s.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join('');
-const hashtags = [tag(plano.artigo.planta), '#PlantCare', '#PlantTips', plano.natal ? '#ChristmasPlants' : '#PlantLovers', '#Verdejar'].join(' ');
-const legenda = `${plano.legenda.trim()}\n\nComment APP and I'll send you the link.\nThe full article is in our bio.\n\n${hashtags}`;
+const hashtags = plano.tipo === 'educativo' ? '' : [tag(plano.artigo.planta), '#PlantCare', '#PlantTips', plano.natal ? '#ChristmasPlants' : '#PlantLovers', '#Verdejar'].join(' ');
+// Os educativos (educativos/*.json) não falam da app nem levam hashtags (decisão do Miguel):
+// a legenda é só a do plano.
+const legenda = plano.tipo === 'educativo' ? plano.legenda.trim()
+  : `${plano.legenda.trim()}\n\nComment APP and I'll send you the link.\nThe full article is in our bio.\n\n${hashtags}`;
 
 async function confirmarPagina() {
   const eu = await graph(`/me?fields=id,name&access_token=${encodeURIComponent(FB_PAGE_TOKEN)}`);
@@ -123,7 +126,7 @@ async function reelInstagram() {
 }
 
 await confirmarPagina();
-console.log(`A publicar: ${plano.artigo.titulo}\n---\n${legenda}\n---`);
+console.log(`A publicar: ${plano.artigo?.titulo ?? plano.titulo}\n---\n${legenda}\n---`);
 // Só Instagram (dezembro de 2026). O SO_INSTAGRAM já não muda nada: fica aceite para não partir o fluxo.
 void SO_INSTAGRAM;
 try { await reelInstagram(); }
