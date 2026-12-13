@@ -1,0 +1,37 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-wax-plant",
+    "titulo": "How to care for a wax plant (hoya)",
+    "planta": "Wax plant"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Moving your hoya?",
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "flor", "vaso": "terracota", "corFlor": "rosa"},
+  "pronuncia": {"hoya": "HOY-uh"},
+  "legenda": "A wax plant drops its buds when the light changes or the compost swings between soggy and bone dry. Give it a bright spot, let the compost dry between drinks, and leave it alone once buds appear.",
+  "beats": [
+    {"texto": "Stop moving your wax plant, or lose the flowers!", "cena": "triste", "lugar": "classico", "enfase": ["moving", "flowers!"], "choque": true},
+    {"texto": "Relax! It just wants to be left alone.", "cena": "calma", "lugar": "janela", "enfase": ["alone."]},
+    {"texto": "Once buds appear, a change of light makes them drop.", "cena": "triste", "enfase": ["drop."], "choque": true},
+    {"texto": "So don't move the pot, and don't keep turning it.", "cena": "feliz", "enfase": ["turning"]},
+    {"texto": "But here's the thing. Soggy compost drops buds too.", "cena": "afogar", "enfase": ["Soggy"]},
+    {"texto": "Check the soil first. Let it dry, then water well.", "cena": "dedo", "seco": true, "enfase": ["dry"]},
+    {"texto": "And give it plenty of bright light, or it won't flower.", "cena": "feliz", "enfase": ["bright"]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"beats": [
+    {"texto": "Move me once more and my buds are gone!", "cena": "triste", "lugar": "classico", "enfase": ["buds", "gone!"], "choque": true},
+    {"texto": "Relax! I'm tough. I just hate change.", "cena": "calma", "lugar": "janela", "enfase": ["change."], "etiqueta": "Hates change"},
+    {"texto": "When my buds appear, keep my light the same.", "cena": "feliz", "enfase": ["same."], "etiqueta": "Don't move me", "carimbo": "Hands off!"},
+    {"texto": "Don't keep turning my pot, either!", "cena": "triste", "enfase": ["turning"], "etiqueta": "No turning"},
+    {"texto": "And soggy compost? I drop my buds again.", "cena": "afogar", "enfase": ["soggy"], "etiqueta": "No soggy soil", "carimbo": "Drowning!", "secao": "Watering"},
+    {"texto": "Check my soil first. Let it dry, then water me well.", "cena": "dedo", "seco": true, "enfase": ["dry,"], "etiqueta": "Check the soil"},
+    {"texto": "Give me plenty of bright light, and I'll flower for you.", "cena": "feliz", "enfase": ["flower"], "etiqueta": "Bright light", "carimbo": "Blooming!", "secao": "The fix"},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
