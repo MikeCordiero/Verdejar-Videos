@@ -63,3 +63,4 @@
 | 2026-12-12 | how-to-grow-a-strawberry-tree-in-a-pot | sintoma (varanda) | pergunta | No fruit on your strawberry tree this Christmas?! |
 | 2026-12-12 | what-is-verdejar | erros (sala) | mito | Watering all your plants on the same day?! |
 | 2026-12-13 | how-to-care-for-a-wax-plant | erros (janela) | erro | Stop moving your wax plant, or lose the flowers! |
+| 2026-12-13 | does-a-snake-plant-purify-the-air | erros (quarto) | mito | Bought a snake plant to clean your air?! |

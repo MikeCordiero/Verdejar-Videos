@@ -1,0 +1,39 @@
+{
+  "artigo": {
+    "endereco": "does-a-snake-plant-purify-the-air",
+    "titulo": "Does a snake plant purify the air? What the science says",
+    "planta": "Snake plant"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Snake plant: cleans the air?",
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {
+    "forma": "espada",
+    "vaso": "terracota"
+  },
+  "legenda": "A snake plant won't change the air in your bedroom: an open window does far more. Keep it because it's easy, and let its soil dry out well.",
+  "beats": [
+    {"texto": "Bought a snake plant to clean your air?!", "cena": "triste", "lugar": "classico", "enfase": ["clean"], "choque": true},
+    {"texto": "Relax! It's still a great plant. Here's the truth.", "cena": "calma", "lugar": "quarto", "enfase": ["truth."]},
+    {"texto": "The idea comes from a NASA study in sealed chambers.", "cena": "feliz", "lugar": "classico", "enfase": ["sealed"]},
+    {"texto": "In a real room, an open window does far more.", "cena": "feliz", "lugar": "janela", "enfase": ["window"]},
+    {"texto": "Oxygen all night?! No. At night it stores carbon dioxide.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["night?"], "choque": true},
+    {"texto": "That trick saves water. So too much water is the real danger.", "cena": "afogar", "enfase": ["danger."]},
+    {"texto": "Let the soil dry out well. Check it first.", "cena": "dedo", "enfase": ["Check"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"beats": [
+    {"texto": "You bought me for the wrong reason!", "cena": "triste", "lugar": "classico", "enfase": ["wrong"], "choque": true},
+    {"texto": "Relax! I'm a great plant. Just not an air filter.", "cena": "calma", "lugar": "quarto", "enfase": ["filter."], "etiqueta": "Not an air filter"},
+    {"texto": "It came from sealed NASA chambers. Not bedrooms!", "cena": "feliz", "lugar": "classico", "enfase": ["sealed"], "etiqueta": "Sealed lab chambers", "carimbo": "Myth!", "secao": "The myth"},
+    {"texto": "Open the window for a few minutes. It beats me easily!", "cena": "feliz", "lugar": "janela", "enfase": ["window"], "etiqueta": "Open the window"},
+    {"texto": "Oxygen all night?! Not me. At night I store carbon dioxide.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["night?"], "etiqueta": "Night: I store CO2", "carimbo": "Night shift!"},
+    {"texto": "I'm built for dry spells. Too much water harms me most!", "cena": "afogar", "enfase": ["water"], "etiqueta": "Built for dry spells", "carimbo": "Drowning!", "secao": "The real care"},
+    {"texto": "So let my soil dry out well. Check it first.", "cena": "dedo", "enfase": ["Check"], "etiqueta": "Check the soil"},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
