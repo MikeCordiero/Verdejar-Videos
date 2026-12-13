@@ -1,0 +1,370 @@
+// Terceiro estilo: vídeos educativos («explicativo animado»). Nada de app nem de marca: uma lição
+// curta sobre o que as plantas fazem por nós. Ilustração científica de linhas finas, que se
+// desenham sozinhas sobre um fundo verde-floresta; o tema aparece em grande no início e sobe para
+// o topo; uma cena por fala (planta, molécula, corpo, gráfico, mito, número, antes/depois,
+// prato, fim). Fala o narrador ou a própria planta (plano.fala).
+import React, { useMemo } from 'react';
+import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Audio } from '@remotion/media';
+import { loadFont } from '@remotion/fonts';
+import type { BeatEdu, PlantaEdu, PropsEdu } from './tipos';
+
+loadFont({ family: 'Fraunces', url: staticFile('fontes/fraunces-latin-600-normal.woff2'), weight: '600' });
+loadFont({ family: 'Fraunces', url: staticFile('fontes/fraunces-latin-600-italic.woff2'), weight: '600', style: 'italic' });
+loadFont({ family: 'Fraunces', url: staticFile('fontes/fraunces-latin-800-normal.woff2'), weight: '800' });
+loadFont({ family: 'Inter', url: staticFile('fontes/inter-latin-500-normal.woff2'), weight: '500' });
+loadFont({ family: 'Inter', url: staticFile('fontes/inter-latin-700-normal.woff2'), weight: '700' });
+
+const C = { fundo: '#0F2B22', fundo2: '#18402F', linha: '#F2EADB', menta: '#86E3B0', ambar: '#F5B759', coral: '#F07C6B', folha: '#6FBF8A' };
+const FLOR: Record<string, string> = { roxo: '#B69CF2', rosa: '#F29CC0', branco: '#F6F1E7', amarelo: '#F5D35B', laranja: '#F5A25B', vermelho: '#EF6B6B', azul: '#8FB8F2' };
+const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+const suave = Easing.bezier(0.45, 0, 0.2, 1);
+const prog = (t: number, a: number, d: number) => interpolate(t, [a, a + d], [0, 1], { ...clamp, easing: suave });
+const mola = (t: number, a: number, d = 0.35) => interpolate(t, [a, a + d], [0, 1], { ...clamp, easing: Easing.bezier(0.2, 1.5, 0.4, 1) });
+const chave = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
+
+/* um traço que se desenha (k de 0 a 1) */
+const Traco: React.FC<{ d: string; k: number; w?: number; cor?: string; fill?: string; dash?: boolean; op?: number }> = ({ d, k, w = 6, cor = C.linha, fill = 'none', dash, op = 1 }) =>
+  k <= 0 ? null : (
+    <path d={d} pathLength={1} strokeDasharray={dash ? '0.012 0.02' : '1 1'} strokeDashoffset={dash ? -k : 1 - k} fill={fill}
+      stroke={cor} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={dash ? op * Math.min(1, k * 3) : op} />
+  );
+
+/* boca ao ritmo das sílabas (como no cartoon) */
+const silabas = (w: string) => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, '').replace(/e$/, '').match(/[aeiouy]+/g) ?? []).length);
+function abertura(b: BeatEdu, t: number) {
+  const p = b.palavras; let k = -1;
+  p.forEach(([, tw], j) => { if (t >= tw) k = j; });
+  if (k < 0) return 0;
+  const [w, tw] = p[k]; const fim = Math.min(p[k + 1]?.[1] ?? b.t1, tw + 0.2 + silabas(w) * 0.2);
+  if (t > fim) return 0;
+  return Math.pow(Math.abs(Math.sin(((t - tw) / Math.max(0.08, fim - tw)) * silabas(w) * Math.PI)), 0.7);
+}
+
+/* ---------- a planta, em ilustração de linha ---------- */
+const Planta: React.FC<{ p: PlantaEdu; u: number; t: number; cara?: { abre: number } | null }> = ({ p, u, t, cara }) => {
+  const flor = FLOR[p.cor ?? 'roxo'] ?? FLOR.roxo;
+  const vaso = prog(u, 0, 0.6);
+  const hastes = [-34, -22, -10, 2, 14, 26, 38];
+  const forma = p.forma ?? 'folhas';
+  const caule = (i: number, a: number) => {
+    const L = 360 + ((i * 53) % 5) * 30, ang = a + Math.sin(t * 1.3 + i) * 1.6;
+    const r = (ang * Math.PI) / 180, x = Math.sin(r) * L, y = -Math.cos(r) * L;
+    return { L, x, y, d: `M${a * 1.6} -8 Q${x * 0.25 + a} ${y * 0.55} ${x} ${y}` };
+  };
+  return (
+    <g>
+      {/* vaso */}
+      <Traco d="M-150 0 L150 0 L122 230 Q0 244 -122 230 Z" k={vaso} w={7} />
+      <Traco d="M-170 -34 L170 -34 L170 6 L-170 6 Z" k={vaso} w={7} />
+      {hastes.map((a, i) => {
+        const { x, y, d } = caule(i, a);
+        const k = prog(u, 0.25 + i * 0.06, 0.8);
+        const pts = (n: number, de: number) => Array.from({ length: n }, (_, j) => { const s = de + ((1 - de) * j) / Math.max(1, n - 1); return { s, x: 2 * (1 - s) * s * (x * 0.25 + a) + s * s * x + (1 - s) * (1 - s) * a * 1.6, y: 2 * (1 - s) * s * y * 0.55 + s * s * y + (1 - s) * (1 - s) * -8 }; });
+        return (
+          <g key={i}>
+            <Traco d={d} k={k} w={5} cor={forma === 'suculenta' ? C.folha : '#9CC9A3'} />
+            {forma === 'espiga' && pts(9, 0.62).map((q, j) => {
+              const kk = mola(u, 0.9 + i * 0.06 + j * 0.04, 0.3);
+              return kk > 0 && <ellipse key={j} cx={q.x + (j % 2 ? 9 : -9)} cy={q.y} rx={11 * kk} ry={17 * kk} fill={flor} transform={`rotate(${(j % 2 ? 22 : -22) + a} ${q.x} ${q.y})`} />;
+            })}
+            {(forma === 'folhas' || forma === 'flor') && pts(3, 0.35).map((q, j) => {
+              const kk = mola(u, 0.8 + i * 0.05 + j * 0.06, 0.35), s = j % 2 ? 1 : -1;
+              return kk > 0 && <path key={j} d="M0 0 C18 -26 58 -28 76 0 C58 26 18 26 0 0 Z" fill={C.folha} fillOpacity={0.35} stroke={C.menta} strokeWidth={4}
+                transform={`translate(${q.x} ${q.y}) rotate(${s > 0 ? -30 + a : 210 + a}) scale(${kk})`} />;
+            })}
+            {forma === 'flor' && (() => { const kk = mola(u, 1.1 + i * 0.07, 0.4); return kk > 0 && <g transform={`translate(${x} ${y}) scale(${kk})`}>{[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx={0} cy={-20} rx={13} ry={22} fill={flor} transform={`rotate(${r})`} />)}<circle r={10} fill={C.ambar} /></g>; })()}
+            {forma === 'erva' && pts(10, 0.25).map((q, j) => { const kk = prog(u, 0.8 + i * 0.05 + j * 0.03, 0.25); return <Traco key={j} d={`M${q.x} ${q.y} l${(j % 2 ? 1 : -1) * 34} -14`} k={kk} w={5} cor={C.folha} />; })}
+          </g>
+        );
+      })}
+      {forma === 'suculenta' && [-60, -30, 0, 30, 60].map((a, i) => (
+        <path key={i} d="M-26 0 C-30 -160 -10 -300 0 -360 C10 -300 30 -160 26 0 Z" fill={C.folha} fillOpacity={0.3 * prog(u, 0.5, 0.6)} stroke={C.menta} strokeWidth={5}
+          pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - prog(u, 0.3 + i * 0.08, 0.8)} transform={`rotate(${a + Math.sin(t + i) * 1.5})`} />
+      ))}
+      {cara && <Cara t={t} abre={cara.abre} k={vaso} />}
+    </g>
+  );
+};
+
+/* cara discreta da planta quando é ela a falar: olhos de tinta e uma boca de linha */
+const Cara: React.FC<{ t: number; abre: number; k: number }> = ({ t, abre, k }) => {
+  const pisca = (t % 3.7) > 3.58 ? 0.15 : 1;
+  return (
+    <g transform="translate(0 110)" opacity={k}>
+      {[-46, 46].map((x) => <g key={x}><ellipse cx={x} cy={0} rx={13} ry={17 * pisca} fill={C.linha} /><circle cx={x + 4} cy={-5} r={4} fill={C.fundo} opacity={pisca} /></g>)}
+      {abre > 0.05 ? <ellipse cx={0} cy={46} rx={20 - abre * 4} ry={4 + abre * 18} fill={C.linha} /> : <path d="M-22 40 Q0 58 22 40" stroke={C.linha} strokeWidth={6} fill="none" strokeLinecap="round" />}
+      {[-84, 84].map((x) => <ellipse key={x} cx={x} cy={26} rx={16} ry={8} fill={C.coral} opacity={0.45} />)}
+    </g>
+  );
+};
+
+/* ---------- cenas ---------- */
+type Cena = React.FC<{ b: BeatEdu; u: number; t: number; plano: PropsEdu['plano']; planta: PlantaEdu; cara: { abre: number } | null }>;
+
+const CenaPlanta: Cena = ({ u, t, planta, cara }) => {
+  const nome = prog(u, 1.1, 0.7);
+  return (
+    <g>
+      {Array.from({ length: 14 }, (_, i) => { const c = ((t * 0.12 + i * 0.13) % 1); return <circle key={i} cx={540 + Math.sin(i * 7.3 + t * 0.8) * 260} cy={900 - c * 420} r={4 + (i % 3) * 2} fill={C.menta} opacity={(1 - c) * 0.6 * prog(u, 0.8, 1)} />; })}
+      <g transform="translate(540 1130)"><Planta p={planta} u={u} t={t} cara={cara} /></g>
+      <Traco d="M720 760 Q800 720 850 650" k={nome} w={3} />
+      <text x={850} y={630} fontFamily="Fraunces" fontStyle="italic" fontWeight={600} fontSize={64} fill={C.linha} opacity={nome} textAnchor="middle">{planta.nome}</text>
+    </g>
+  );
+};
+
+const CenaMolecula: Cena = ({ b, u, t, planta }) => {
+  const lente = prog(u, 0, 0.7);
+  // cadeia em zig-zag (fórmula de esqueleto), com ramos, ligações duplas e um OH
+  const P = Array.from({ length: 8 }, (_, i) => [-245 + i * 70, i % 2 ? -40 : 40]);
+  const ramos = [[1, 0, -110], [5, 20, 130], [5, -50, 120]];
+  const giro = Math.sin(t * 0.6) * 4;
+  return (
+    <g>
+      {/* o raminho de onde vem, com a lupa a apontar para ele */}
+      <g transform="translate(230 1250) scale(0.42)"><Planta p={planta} u={9} t={t} /></g>
+      <circle cx={230} cy={1090} r={70} fill="none" stroke={C.linha} strokeWidth={4} opacity={lente} />
+      <Traco d="M282 1043 L760 980" k={lente} w={3} op={0.7} />
+      <Traco d="M184 1040 L330 590" k={lente} w={3} op={0.7} />
+      <circle cx={540} cy={780} r={330} fill={C.fundo2} stroke={C.linha} strokeWidth={7} opacity={lente} />
+      <g transform={`translate(540 760) rotate(${giro})`}>
+        {P.slice(1).map(([x, y], i) => <Traco key={i} d={`M${P[i][0]} ${P[i][1]} L${x} ${y}`} k={prog(u, 0.5 + i * 0.12, 0.25)} w={8} />)}
+        {[1, 6].map((i) => <Traco key={`d${i}`} d={`M${P[i][0]} ${P[i][1] + 18} L${P[i + 1][0]} ${P[i + 1][1] + 18}`} k={prog(u, 1.4, 0.3)} w={6} cor={C.menta} />)}
+        {ramos.map(([i, dx, dy], j) => <Traco key={`r${j}`} d={`M${P[i][0]} ${P[i][1]} L${P[i][0] + dx} ${P[i][1] + dy}`} k={prog(u, 1.3 + j * 0.15, 0.25)} w={8} />)}
+        <text x={P[5][0] - 50} y={P[5][1] + 175} fontFamily="Inter" fontWeight={700} fontSize={52} fill={C.coral} opacity={prog(u, 1.8, 0.3)}>OH</text>
+        {P.map(([x, y], i) => <circle key={`a${i}`} cx={x} cy={y} r={9 * mola(u, 0.55 + i * 0.12)} fill={C.menta} />)}
+      </g>
+      {b.rotulo && <text x={540} y={1200} textAnchor="middle" fontFamily="Fraunces" fontStyle="italic" fontWeight={600} fontSize={78} fill={C.ambar} opacity={prog(u, 1.2, 0.5)}>{b.rotulo}</text>}
+    </g>
+  );
+};
+
+const CABECA = 'M40 -350 C-110 -352 -238 -262 -250 -110 C-254 -52 -268 -18 -300 34 C-310 52 -292 64 -272 66 L-268 104 C-272 124 -260 134 -250 140 C-262 156 -256 176 -242 186 C-240 236 -208 262 -156 258 L-104 252 L-100 380 M190 380 C186 262 246 186 256 66 C272 -150 196 -348 40 -350';
+const CenaCorpo: Cena = ({ b, u, t }) => {
+  const cab = prog(u, 0, 1.0);
+  const cer = prog(u, 0.6, 1.0);
+  const cerebro = Array.from({ length: 73 }, (_, i) => { const a = (i / 72) * Math.PI * 2, r = 175 + 16 * Math.sin(a * 9); return `${i ? 'L' : 'M'}${(Math.cos(a) * r * 1.1).toFixed(1)} ${(Math.sin(a) * r * 0.78).toFixed(1)}`; }).join(' ');
+  const org = b.orgao ?? 'cerebro';
+  const alvo: Record<string, [number, number]> = { cerebro: [20, -110], pulmoes: [40, 300], coracao: [60, 320], pele: [-220, 60], estomago: [40, 360], intestino: [40, 370] };
+  const [ax, ay] = alvo[org] ?? alvo.cerebro;
+  const calma = prog(u, 1.6, 1.4);
+  const cor = interpolate(calma, [0, 1], [0, 1]) > 0.5 ? C.menta : C.coral;
+  // linha de ondas (EEG) por baixo: agitada a ficar serena
+  const onda = Array.from({ length: 120 }, (_, i) => { const x = -360 + i * 6; const amp = interpolate(i / 120, [0, 1], [1, 0.15]) * (1 - calma * 0.75) * 60 + 8; return `${i ? 'L' : 'M'}${x} ${(Math.sin(i * 0.9 + t * 6) * amp * (i % 3 ? 1 : 0.6)).toFixed(1)}`; }).join(' ');
+  return (
+    <g>
+      <g transform="translate(560 860) scale(1.05)">
+        <Traco d={CABECA} k={cab} w={7} />
+        {org === 'cerebro' && <Traco d={cerebro + ' Z'} k={cer} w={5} cor={C.linha} fill={C.fundo2} />}
+        {/* o cheiro: do nariz até ao ponto */}
+        <Traco d={`M-300 40 C-200 20 -120 -40 ${ax} ${ay}`} k={prog(u, 0.9, 0.9)} w={5} cor={C.ambar} dash />
+        {[0, 1, 2].map((i) => { const c = ((u * 0.8 + i / 3) % 1); return <circle key={i} cx={ax} cy={ay} r={30 + c * 110} fill="none" stroke={cor} strokeWidth={5} opacity={(1 - c) * prog(u, 1.4, 0.4)} />; })}
+        <circle cx={ax} cy={ay} r={26 * mola(u, 1.4)} fill={cor} />
+      </g>
+      {Array.from({ length: 9 }, (_, i) => { const c = ((u * 0.5 + i / 9) % 1); return <circle key={i} cx={110 + c * 120} cy={920 + Math.sin(c * 9 + i) * 30} r={6} fill={C.ambar} opacity={Math.sin(c * Math.PI) * prog(u, 0.6, 0.5)} />; })}
+      <g transform="translate(540 1290)"><Traco d={onda} k={prog(u, 0.4, 1)} w={4} cor={cor} /></g>
+    </g>
+  );
+};
+
+const CenaGrafico: Cena = ({ b, u }) => {
+  const barras = b.barras ?? [{ rotulo: 'Before', valor: 0.8 }, { rotulo: 'After', valor: 0.45 }];
+  const eixos = prog(u, 0, 0.6), base = 1180, alto = 620, w = 600 / barras.length;
+  return (
+    <g>
+      <Traco d={`M200 ${base - alto - 40} L200 ${base} L900 ${base}`} k={eixos} w={6} />
+      {b.eixo && <text x={200} y={base - alto - 70} fontFamily="Inter" fontWeight={700} fontSize={44} fill={C.linha} opacity={eixos} letterSpacing={3}>{b.eixo.toUpperCase()}</text>}
+      {barras.map((x, i) => {
+        const k = prog(u, 0.5 + i * 0.7, 0.8), h = x.valor * alto * k, cx = 250 + i * w + w / 2 - 30;
+        const cor = i === barras.length - 1 ? C.menta : C.coral;
+        return (
+          <g key={i}>
+            <rect x={cx - w * 0.3} y={base - h} width={w * 0.6} height={h} rx={14} fill={cor} opacity={0.9} />
+            <text x={cx} y={base + 70} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={46} fill={C.linha} opacity={prog(u, 0.4 + i * 0.7, 0.4)}>{x.rotulo}</text>
+          </g>
+        );
+      })}
+      {barras.length === 2 && (() => {
+        const x1 = 250 + w / 2 - 30, x2 = 250 + w * 1.5 - 30, y1 = base - barras[0].valor * alto - 40, y2 = base - barras[1].valor * alto - 40;
+        const k = prog(u, 1.9, 0.7);
+        return <g><Traco d={`M${x1 + 60} ${y1} C${x1 + 200} ${y1 - 30} ${x2 - 20} ${y2 - 160} ${x2} ${y2 - 10}`} k={k} w={7} cor={C.ambar} />{k > 0.95 && <path d={`M${x2 - 26} ${y2 - 44} L${x2} ${y2 - 8} L${x2 + 30} ${y2 - 40}`} stroke={C.ambar} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" />}</g>;
+      })()}
+    </g>
+  );
+};
+
+const Caixa: React.FC<{ txt: string; y: number; k: number; cor: string; tam?: number }> = ({ txt, y, k, cor, tam = 70 }) => (
+  <foreignObject x={90} y={y} width={900} height={400} opacity={k}>
+    <div style={{ fontFamily: 'Fraunces', fontWeight: 600, fontSize: tam, lineHeight: 1.12, color: cor, textAlign: 'center', translate: `0 ${(1 - k) * 30}px` }}>{txt}</div>
+  </foreignObject>
+);
+const CenaMito: Cena = ({ b, u }) => {
+  const risca = prog(u, 0.9, 0.5);
+  return (
+    <g>
+      <text x={540} y={560} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={48} letterSpacing={8} fill={C.coral} opacity={prog(u, 0, 0.4)}>MYTH</text>
+      <Caixa txt={b.mito ?? ''} y={600} k={prog(u, 0.1, 0.5)} cor={C.linha} />
+      <Traco d="M140 700 Q540 660 940 720" k={risca} w={14} cor={C.coral} />
+      <text x={540} y={960} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={48} letterSpacing={8} fill={C.menta} opacity={prog(u, 1.5, 0.4)}>FACT</text>
+      <Caixa txt={b.facto ?? ''} y={1000} k={prog(u, 1.6, 0.6)} cor={C.menta} />
+    </g>
+  );
+};
+
+const CenaNumero: Cena = ({ b, u }) => {
+  const m = (b.numero ?? '').match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+  const k = prog(u, 0.1, 1.2);
+  const txt = m ? `${m[1]}${(parseFloat(m[2]) * k).toFixed(m[2].includes('.') ? 1 : 0)}${m[3]}` : b.numero ?? '';
+  return (
+    <g>
+      <circle cx={540} cy={820} r={320} fill="none" stroke={C.menta} strokeWidth={8} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} transform="rotate(-90 540 820)" />
+      <text x={540} y={870} textAnchor="middle" fontFamily="Fraunces" fontWeight={800} fontSize={190} fill={C.linha}>{txt}</text>
+      {b.rotulo && <text x={540} y={1240} textAnchor="middle" fontFamily="Fraunces" fontStyle="italic" fontWeight={600} fontSize={70} fill={C.ambar} opacity={prog(u, 0.8, 0.5)}>{b.rotulo}</text>}
+    </g>
+  );
+};
+
+const CenaAntesDepois: Cena = ({ b, u, t }) => {
+  const k = prog(u, 0, 0.6);
+  const linha = (x0: number, calmo: boolean) => Array.from({ length: 60 }, (_, i) => `${i ? 'L' : 'M'}${x0 + i * 6} ${(820 + Math.sin(i * (calmo ? 0.25 : 1.1) + t * (calmo ? 2 : 7)) * (calmo ? 22 : 70)).toFixed(1)}`).join(' ');
+  return (
+    <g>
+      <Traco d="M540 420 L540 1250" k={k} w={4} op={0.6} />
+      <Traco d={linha(90, false)} k={prog(u, 0.3, 0.8)} w={6} cor={C.coral} />
+      <Traco d={linha(630, true)} k={prog(u, 1.0, 0.8)} w={6} cor={C.menta} />
+      <Caixa txt={b.antes ?? 'Before'} y={1000} k={prog(u, 0.4, 0.4)} cor={C.coral} tam={60} />
+      <g transform="translate(0 0)"><foreignObject x={560} y={1000} width={460} height={300} opacity={prog(u, 1.1, 0.4)}><div style={{ fontFamily: 'Fraunces', fontWeight: 600, fontSize: 60, color: C.menta, textAlign: 'center' }}>{b.depois ?? 'After'}</div></foreignObject></g>
+    </g>
+  );
+};
+
+const CenaPrato: Cena = ({ b, u, t, planta }) => {
+  const k = prog(u, 0, 0.7), itens = b.itens ?? [];
+  return (
+    <g>
+      <Traco d="M540 520 A300 300 0 1 1 539.9 520 Z" k={k} w={7} />
+      <Traco d="M540 600 A220 220 0 1 1 539.9 600 Z" k={prog(u, 0.2, 0.7)} w={4} op={0.5} />
+      <g transform="translate(540 900) scale(0.5)"><Planta p={planta} u={u + 0.2} t={t} /></g>
+      {itens.map((x, i) => {
+        const a = (i / Math.max(1, itens.length)) * Math.PI * 2 - Math.PI / 2, kk = mola(u, 0.8 + i * 0.35, 0.4);
+        return (
+          <foreignObject key={i} x={540 + Math.cos(a) * 360 - 170} y={820 + Math.sin(a) * 360 - 40} width={340} height={90}>
+            <div style={{ scale: `${kk}`, margin: '0 auto', width: 'fit-content', padding: '10px 26px', borderRadius: 50, background: [C.menta, C.ambar, C.coral, C.linha][i % 4], color: C.fundo, fontFamily: 'Inter', fontWeight: 700, fontSize: 40 }}>{x}</div>
+          </foreignObject>
+        );
+      })}
+    </g>
+  );
+};
+
+const CenaFim: Cena = ({ b, u, t, planta, cara }) => {
+  const tSeg = b.palavras.find(([w]) => /^follow/i.test(w))?.[1] ?? b.t1 - 0.6;
+  const toque = prog(t, tSeg, 0.25);
+  return (
+    <g>
+      <g transform="translate(540 980) scale(0.8)"><Planta p={planta} u={u + 0.6} t={t} cara={cara} /></g>
+      {/* guardar */}
+      <g transform="translate(300 1320)" opacity={prog(u, 0.2, 0.4)}>
+        <Traco d="M-40 -60 L40 -60 L40 60 L0 30 L-40 60 Z" k={prog(u, 0.2, 0.6)} w={7} cor={C.ambar} fill={u > 0.9 ? C.ambar : 'none'} />
+      </g>
+      {/* seguir */}
+      <g transform={`translate(680 1320) scale(${1 - 0.08 * Math.sin(toque * Math.PI)})`} opacity={prog(u, 0.4, 0.4)}>
+        <rect x={-170} y={-55} width={340} height={110} rx={55} fill={toque > 0.5 ? C.menta : 'none'} stroke={C.menta} strokeWidth={6} />
+        <text x={0} y={18} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={50} fill={toque > 0.5 ? C.fundo : C.menta}>{toque > 0.5 ? 'Following' : 'Follow'}</text>
+      </g>
+    </g>
+  );
+};
+
+const CENAS: Record<string, Cena> = { planta: CenaPlanta, molecula: CenaMolecula, corpo: CenaCorpo, grafico: CenaGrafico, mito: CenaMito, numero: CenaNumero, 'antes-depois': CenaAntesDepois, prato: CenaPrato, fim: CenaFim };
+
+/* ---------- legendas: até 4 palavras, a palavra dita acende ---------- */
+type Grupo = { ws: [string, number][]; enf: Set<string>; t: number; fim: number };
+function grupos(beats: BeatEdu[]) {
+  const out: Grupo[] = [];
+  beats.forEach((b, bi) => {
+    const enf = new Set((b.enfase ?? []).map(chave)); let g: Grupo | null = null; const ini = out.length;
+    b.palavras.forEach(([w, t], k) => {
+      if (!g) { g = { ws: [], enf, t, fim: 0 }; out.push(g); }
+      g.ws.push([w, t]);
+      if (g.ws.length >= 4 || /[.,!?;:]$/.test(w) || k === b.palavras.length - 1) g = null;
+    });
+    for (let j = ini; j < out.length; j++) out[j].fim = out[j + 1]?.t ?? Math.min(b.t1 + 0.5, beats[bi + 1]?.t0 ?? b.t1 + 1.5);
+  });
+  return out;
+}
+const Legenda: React.FC<{ g: Grupo; t: number }> = ({ g, t }) => {
+  const k = mola(t, g.t, 0.25);
+  return (
+    <div style={{ position: 'absolute', top: 1450, left: 70, right: 70, textAlign: 'center', opacity: Math.min(1, k * 2), translate: `0 ${(1 - k) * 24}px` }}>
+      {g.ws.map(([w, tw], i) => {
+        const dita = t >= tw, e = g.enf.has(chave(w));
+        return <span key={i} style={{ fontFamily: 'Inter', fontWeight: 700, fontSize: 70, lineHeight: 1.2, margin: '0 10px', display: 'inline-block', color: e && dita ? C.ambar : C.linha, opacity: dita ? 1 : 0.35 }}>{w}</span>;
+      })}
+    </div>
+  );
+};
+
+/* ---------- composição ---------- */
+export const Explica: React.FC<PropsEdu> = ({ plano, audio }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const gs = useMemo(() => grupos(plano.beats), [plano]);
+  const B = plano.beats;
+  let i = 0;
+  B.forEach((b, k) => { if (t >= b.t0 - 0.25) i = k; });
+  const plantaDe = (j: number) => B.slice(0, j + 1).reverse().find((x) => x.planta)?.planta ?? plano.planta;
+  const fala = plano.fala === 'planta';
+  // o tema: grande no hook, depois sobe e encolhe para o topo
+  const sobe = prog(t, (B[1]?.t0 ?? 3) - 0.3, 0.6);
+  const titK = prog(t, 0.05, 0.6);
+  const g = gs.find((x) => t >= x.t && t < x.fim);
+  const cena = (j: number, saida: number) => {
+    const b = B[j], u = t - b.t0, Comp = CENAS[b.cena] ?? CenaPlanta;
+    const entra = prog(t, b.t0 - 0.25, 0.45);
+    const esc = (0.92 + 0.08 * entra) * (1 + 0.25 * saida) * (j === 0 ? 1 + 0.06 * prog(t, 0, b.t1) : 1);
+    const cara = fala && (b.cena === 'planta' || b.cena === 'fim') ? { abre: t >= b.t0 && t <= b.t1 ? abertura(b, t) : 0 } : null;
+    return (
+      <g key={j} opacity={entra * (1 - saida)} transform={`translate(540 860) scale(${esc}) translate(-540 -860)`}>
+        <Comp b={b} u={u} t={t} plano={plano} planta={plantaDe(j)} cara={cara} />
+      </g>
+    );
+  };
+  const saidaAtual = B[i + 1] ? 0 : 0;
+  const anterior = i > 0 ? prog(t, B[i].t0 - 0.25, 0.35) : 1;
+  // quando é a planta a falar e a cena não a mostra, ela fica num canto, a falar
+  const b = B[i];
+  const canto = fala && !['planta', 'fim', 'prato'].includes(b.cena);
+  const treme = b.choque && t - b.t0 < 0.45 && t >= b.t0 ? Math.sin(t * 60) * 8 * (1 - (t - b.t0) / 0.45) : 0;
+  return (
+    <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 38%, ${C.fundo2} 0%, ${C.fundo} 62%, #0A1F18 100%)` }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <defs><pattern id="pontos" width={54} height={54} patternUnits="userSpaceOnUse" patternTransform={`translate(0 ${-t * 6})`}><circle cx={2} cy={2} r={2} fill={C.linha} opacity={0.08} /></pattern></defs>
+        <rect width={1080} height={1920} fill="url(#pontos)" />
+      </svg>
+      <svg width={1080} height={1920} style={{ position: 'absolute', translate: `${treme}px 0` }}>
+        {i > 0 && anterior < 1 && cena(i - 1, anterior)}
+        {cena(i, saidaAtual)}
+        {canto && (
+          <g transform="translate(150 1330) scale(0.34)" opacity={prog(t, b.t0, 0.4)}>
+            <Planta p={plantaDe(i)} u={9} t={t} cara={{ abre: t <= b.t1 ? abertura(b, t) : 0 }} />
+          </g>
+        )}
+      </svg>
+      {/* o tema do vídeo */}
+      <div style={{
+        position: 'absolute', left: 60, right: 60, top: interpolate(sobe, [0, 1], [200, 110]), textAlign: 'center', opacity: titK,
+        fontFamily: 'Fraunces', fontWeight: 600, fontSize: interpolate(sobe, [0, 1], [104, 58]), lineHeight: 1.05, color: C.linha,
+        translate: `0 ${(1 - titK) * 20}px`,
+      }}>
+        {plano.titulo}
+        <div style={{ height: interpolate(sobe, [0, 1], [8, 5]), width: `${interpolate(prog(t, 0.4, 0.8), [0, 1], [0, 34])}%`, background: C.menta, margin: `${interpolate(sobe, [0, 1], [26, 14])}px auto 0`, borderRadius: 4 }} />
+      </div>
+      {g && <Legenda g={g} t={t} />}
+      <AbsoluteFill style={{ background: 'radial-gradient(140% 100% at 50% 45%, transparent 60%, rgba(0,0,0,.35) 100%)' }} />
+      {audio && <Audio src={staticFile(audio)} />}
+    </AbsoluteFill>
+  );
+};

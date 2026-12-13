@@ -30,6 +30,13 @@ voz = heart * 0.7 + bella * 0.3
 # Mais expressão no hook e na fala seguinte (o Miguel): a mesma voz, com mais af_bella (mais viva),
 # o hook um pouco mais rápido e agudo, a resposta calma um pouco mais lenta e quente.
 EXPRESSAO = {0: (heart * 0.4 + bella * 0.6, 1.04, 1.0), 1: (heart * 0.5 + bella * 0.5, 0.97, 1.0)}
+# Estilo explicativo (educativos): o plano pode pedir outra voz em "voz" — um nome do Kokoro
+# («bm_george») ou uma mistura ({"bm_george": 0.7, "bm_lewis": 0.3}). Sem "voz", fica a de sempre.
+if plano.get("voz"):
+    pv = plano["voz"] if isinstance(plano["voz"], dict) else {plano["voz"]: 1.0}
+    voz = sum(k.get_voice_style(n) * w for n, w in pv.items())
+    EXPRESSAO = {0: (voz, 1.03, 1.0), 1: (voz, 0.98, 1.0)}
+LINGUA = "en-gb" if all(n.startswith("b") for n in (plano.get("voz") if isinstance(plano.get("voz"), dict) else {plano.get("voz") or "a": 1})) else "en-us"
 velocidade = float(os.environ.get("VELOCIDADE", "1.0"))
 
 def pronunciar(txt):
@@ -92,7 +99,7 @@ def entoar(s, fim, expressivo):
     return out.values[0].astype(np.float32)
 
 def narrar(txt, vel, estilo=None, tom=1.0):
-    s, _ = k.create(pronunciar(txt), voice=voz if estilo is None else estilo, speed=vel, lang="en-us")
+    s, _ = k.create(pronunciar(txt), voice=voz if estilo is None else estilo, speed=vel, lang=LINGUA)
     s = s.astype(np.float32)
     if tom != 1.0:
         s = afinar(s, tom)

@@ -3,9 +3,16 @@ import { MyComposition } from "./Composition";
 import { Cartoon } from "./cartoon/Cartoon";
 import type { Props } from "./cartoon/tipos";
 import exemplo from "./cartoon/exemplo.json";
+import { Explica } from "./explica/Explica";
+import type { PropsEdu } from "./explica/tipos";
+import exemploEdu from "./explica/exemplo.json";
 
 // A duração vem da voz (plano.duracao, em segundos).
 const metaCartoon: CalculateMetadataFunction<Props> = ({ props }) => ({
+  durationInFrames: Math.ceil(props.plano.duracao * 30),
+});
+
+const metaExplica: CalculateMetadataFunction<PropsEdu> = ({ props }) => ({
   durationInFrames: Math.ceil(props.plano.duracao * 30),
 });
 
@@ -22,6 +29,16 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={300}
         defaultProps={{ plano: exemplo as unknown as Props["plano"], audio: null }}
         calculateMetadata={metaCartoon}
+      />
+      <Composition
+        id="Explica"
+        component={Explica}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{ plano: exemploEdu as unknown as PropsEdu["plano"], audio: null }}
+        calculateMetadata={metaExplica}
       />
     </>
   );
