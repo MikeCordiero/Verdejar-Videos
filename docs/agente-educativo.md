@@ -94,6 +94,19 @@ Os dez padrões (`"padrao"`); não repitas o de ontem:
 | `proibido` | «Never put these 3 plants by your bed!» |
 | `segredo` | «Monks grew this herb for a reason!» |
 
+## A capa (`"capa"`)
+
+A capa é a imagem do Reel que fica no perfil e aparece antes de o vídeo arrancar: **é ela que
+decide se a pessoa carrega**. É gerada sozinha (fundo claro e quente, a planta inteira e colorida
+num círculo da cor da flor, e a frase em letra enorme), e enviada ao Instagram como capa.
+
+- `"capa": {"texto": "...", "destaque": "..."}`: `texto` de 8 a 34 caracteres, `destaque` uma
+  palavra do texto (sai a vermelho, em itálico).
+- É uma promessa forte, não um rótulo: «This flower calms your brain», «Your plants lie to
+  you», «Eat this, sleep better», «3 herbs for a calmer mind». Curta, para se ler na
+  grelha do perfil em miniatura.
+- Pode repetir a ideia do hook, mas não precisa de ser igual ao título.
+
 ## O resto do guião
 
 - **O título** (`"titulo"`, até 40 caracteres) aparece em grande durante o hook e depois fica no
@@ -146,6 +159,7 @@ prático. Sem hashtags, sem links, sem fontes, sem app.
   "endereco": "lavender-calms-your-brain",
   "tema": "mente",
   "titulo": "Lavender and your stress",
+  "capa": {"texto": "This flower calms your brain", "destaque": "calms"},
   "padrao": "corpo",
   "voz": "bm_george",
   "fala": "narrador",

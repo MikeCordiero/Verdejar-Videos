@@ -105,15 +105,19 @@ jobs:
             mkdir -p "saida/$e"
             python -I scripts/voz.py "educativos/$e.json" "saida/$e"
             node scripts/montar-cartoon.mjs "saida/$e" Explica
+            # A capa do Reel (o que fica no perfil): imagem própria, clara e com a frase em grande.
+            (cd remotion && npx remotion still CapaEdu "../saida/$e/capa.png" --props="../saida/$e/props.json" --log=error)
+            ffmpeg -y -loglevel error -i "saida/$e/capa.png" -q:v 2 "saida/$e/$e-capa.jpg"
             cp "educativos/$e.json" "saida/$e/plano.json"
             cp "saida/$e/video.mp4" "saida/$e/$e.mp4"
             gh release delete "edu-$e" --yes --cleanup-tag 2>/dev/null || true
-            gh release create "edu-$e" "saida/$e/$e.mp4" --prerelease \
+            gh release create "edu-$e" "saida/$e/$e.mp4" "saida/$e/$e-capa.jpg" --prerelease \
               --title "Educativo: $(node -p "require('./educativos/$e.json').titulo")" \
               --notes "Feito; a publicar no Instagram." --target "${GITHUB_SHA}"
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
             if VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4" \
+                COVER_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e-capa.jpg" \
                 node scripts/publicar.mjs "saida/$e/plano.json" "saida/$e/video.mp4"; then
               gh release edit "edu-$e" --prerelease=false --notes "Publicado no Instagram em $(date -u +%F)."
             else

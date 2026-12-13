@@ -42,7 +42,10 @@ function abertura(b: BeatEdu, t: number) {
 }
 
 /* ---------- a planta, em ilustração de linha ---------- */
-const Planta: React.FC<{ p: PlantaEdu; u: number; t: number; cara?: { abre: number } | null }> = ({ p, u, t, cara }) => {
+// claro: a paleta para fundo claro (a capa): linhas escuras e folhas mais cheias
+const CLARO = { linha: '#163F30', caule: '#3E7D55', folha: '#7CC795', borda: '#2B6E47', opac: 0.85 };
+const Planta: React.FC<{ p: PlantaEdu; u: number; t: number; cara?: { abre: number } | null; claro?: boolean }> = ({ p, u, t, cara, claro }) => {
+  const P = claro ? CLARO : { linha: C.linha, caule: '#9CC9A3', folha: C.folha, borda: C.menta, opac: 0.35 };
   const flor = FLOR[p.cor ?? 'roxo'] ?? FLOR.roxo;
   const vaso = prog(u, 0, 0.6);
   const hastes = [-34, -22, -10, 2, 14, 26, 38];
@@ -55,31 +58,31 @@ const Planta: React.FC<{ p: PlantaEdu; u: number; t: number; cara?: { abre: numb
   return (
     <g>
       {/* vaso */}
-      <Traco d="M-150 0 L150 0 L122 230 Q0 244 -122 230 Z" k={vaso} w={7} />
-      <Traco d="M-170 -34 L170 -34 L170 6 L-170 6 Z" k={vaso} w={7} />
+      <Traco d="M-150 0 L150 0 L122 230 Q0 244 -122 230 Z" k={vaso} w={7} cor={P.linha} fill={claro ? '#E9A27A' : 'none'} />
+      <Traco d="M-170 -34 L170 -34 L170 6 L-170 6 Z" k={vaso} w={7} cor={P.linha} fill={claro ? '#D98B63' : 'none'} />
       {hastes.map((a, i) => {
         const { x, y, d } = caule(i, a);
         const k = prog(u, 0.25 + i * 0.06, 0.8);
         const pts = (n: number, de: number) => Array.from({ length: n }, (_, j) => { const s = de + ((1 - de) * j) / Math.max(1, n - 1); return { s, x: 2 * (1 - s) * s * (x * 0.25 + a) + s * s * x + (1 - s) * (1 - s) * a * 1.6, y: 2 * (1 - s) * s * y * 0.55 + s * s * y + (1 - s) * (1 - s) * -8 }; });
         return (
           <g key={i}>
-            <Traco d={d} k={k} w={5} cor={forma === 'suculenta' ? C.folha : '#9CC9A3'} />
+            <Traco d={d} k={k} w={5} cor={forma === 'suculenta' ? P.folha : P.caule} />
             {forma === 'espiga' && pts(9, 0.62).map((q, j) => {
               const kk = mola(u, 0.9 + i * 0.06 + j * 0.04, 0.3);
               return kk > 0 && <ellipse key={j} cx={q.x + (j % 2 ? 9 : -9)} cy={q.y} rx={11 * kk} ry={17 * kk} fill={flor} transform={`rotate(${(j % 2 ? 22 : -22) + a} ${q.x} ${q.y})`} />;
             })}
             {(forma === 'folhas' || forma === 'flor') && pts(3, 0.35).map((q, j) => {
               const kk = mola(u, 0.8 + i * 0.05 + j * 0.06, 0.35), s = j % 2 ? 1 : -1;
-              return kk > 0 && <path key={j} d="M0 0 C18 -26 58 -28 76 0 C58 26 18 26 0 0 Z" fill={C.folha} fillOpacity={0.35} stroke={C.menta} strokeWidth={4}
+              return kk > 0 && <path key={j} d="M0 0 C18 -26 58 -28 76 0 C58 26 18 26 0 0 Z" fill={P.folha} fillOpacity={P.opac} stroke={P.borda} strokeWidth={4}
                 transform={`translate(${q.x} ${q.y}) rotate(${s > 0 ? -30 + a : 210 + a}) scale(${kk})`} />;
             })}
             {forma === 'flor' && (() => { const kk = mola(u, 1.1 + i * 0.07, 0.4); return kk > 0 && <g transform={`translate(${x} ${y}) scale(${kk})`}>{[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx={0} cy={-20} rx={13} ry={22} fill={flor} transform={`rotate(${r})`} />)}<circle r={10} fill={C.ambar} /></g>; })()}
-            {forma === 'erva' && pts(10, 0.25).map((q, j) => { const kk = prog(u, 0.8 + i * 0.05 + j * 0.03, 0.25); return <Traco key={j} d={`M${q.x} ${q.y} l${(j % 2 ? 1 : -1) * 34} -14`} k={kk} w={5} cor={C.folha} />; })}
+            {forma === 'erva' && pts(10, 0.25).map((q, j) => { const kk = prog(u, 0.8 + i * 0.05 + j * 0.03, 0.25); return <Traco key={j} d={`M${q.x} ${q.y} l${(j % 2 ? 1 : -1) * 34} -14`} k={kk} w={5} cor={claro ? P.caule : C.folha} />; })}
           </g>
         );
       })}
       {forma === 'suculenta' && [-60, -30, 0, 30, 60].map((a, i) => (
-        <path key={i} d="M-26 0 C-30 -160 -10 -300 0 -360 C10 -300 30 -160 26 0 Z" fill={C.folha} fillOpacity={0.3 * prog(u, 0.5, 0.6)} stroke={C.menta} strokeWidth={5}
+        <path key={i} d="M-26 0 C-30 -160 -10 -300 0 -360 C10 -300 30 -160 26 0 Z" fill={P.folha} fillOpacity={P.opac * prog(u, 0.5, 0.6)} stroke={P.borda} strokeWidth={5}
           pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - prog(u, 0.3 + i * 0.08, 0.8)} transform={`rotate(${a + Math.sin(t + i) * 1.5})`} />
       ))}
       {cara && <Cara t={t} abre={cara.abre} k={vaso} />}
@@ -352,7 +355,7 @@ export const Explica: React.FC<PropsEdu> = ({ plano, audio }) => {
   const fala = plano.fala === 'planta';
   // o tema: grande no hook, depois sobe e encolhe para o topo
   const sobe = prog(t, (B[1]?.t0 ?? 3) - 0.3, 0.6);
-  const titK = prog(t, 0.05, 0.6);
+  const titK = 1;
   const g = gs.find((x) => t >= x.t && t < x.fim);
   const cena = (j: number, saida: number) => {
     const b = B[j], u = t - b.t0, Comp = CENAS[b.cena] ?? CenaPlanta;
@@ -398,6 +401,33 @@ export const Explica: React.FC<PropsEdu> = ({ plano, audio }) => {
       {g && <Legenda g={g} t={t} />}
       <AbsoluteFill style={{ background: 'radial-gradient(140% 100% at 50% 45%, transparent 60%, rgba(0,0,0,.35) 100%)' }} />
       {audio && <Audio src={staticFile(audio)} />}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- a capa do Reel (imagem fixa): o que aparece no perfil e no feed ----------
+   Fundo claro e quente (não verde: na grelha do perfil tem de saltar à vista), a frase da capa
+   em letra enorme, com uma palavra a destacar, e a planta inteira, colorida, num círculo da cor
+   da flor. A grelha do perfil corta a 3:4 (de y=240 a y=1680): tudo o que importa fica lá dentro. */
+export const CapaEdu: React.FC<PropsEdu> = ({ plano }) => {
+  const capa = plano.capa ?? { texto: plano.titulo };
+  const dest = new Set((capa.destaque ? [capa.destaque] : []).flatMap((x) => x.split(/\s+/)).map(chave));
+  const flor = FLOR[plano.planta.cor ?? 'roxo'] ?? FLOR.roxo;
+  const ws = capa.texto.split(/\s+/);
+  const tam = capa.texto.length > 30 ? 118 : capa.texto.length > 20 ? 138 : 156;
+  return (
+    <AbsoluteFill style={{ background: '#F4ECDC' }}>
+      <svg width={1080} height={1920} style={{ position: 'absolute' }}>
+        <circle cx={540} cy={1150} r={420} fill={flor} opacity={0.45} />
+        <circle cx={540} cy={1150} r={420} fill="none" stroke="#163F30" strokeWidth={5} strokeDasharray="4 18" strokeLinecap="round" />
+        {[[170, 860], [910, 930], [860, 1470], [200, 1420]].map(([x, y], i) => <path key={i} d="M0 -30 Q5 -5 30 0 Q5 5 0 30 Q-5 5 -30 0 Q-5 -5 0 -30 Z" fill={['#F5B759', '#F07C6B', '#3E7D55', '#F5B759'][i]} transform={`translate(${x} ${y}) scale(${1 + (i % 2) * 0.4})`} />)}
+        <g transform="translate(540 1340) scale(1.12)"><Planta p={plano.planta} u={9} t={0.6} claro cara={plano.fala === 'planta' ? { abre: 0 } : null} /></g>
+      </svg>
+      <div style={{ position: 'absolute', top: 280, left: 60, right: 60, textAlign: 'center', fontFamily: 'Fraunces', fontWeight: 800, fontSize: tam, lineHeight: 1.0, color: '#163F30', letterSpacing: -2 }}>
+        {ws.map((w, i) => (
+          <span key={i} style={{ display: 'inline-block', margin: '0 16px', color: dest.has(chave(w)) ? '#D9534A' : '#163F30', fontStyle: dest.has(chave(w)) ? 'italic' : 'normal' }}>{w}</span>
+        ))}
+      </div>
     </AbsoluteFill>
   );
 };

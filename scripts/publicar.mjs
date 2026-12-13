@@ -15,6 +15,8 @@ const FB_PAGE_ID = (process.env.FB_PAGE_ID || '').trim();
 const FB_PAGE_TOKEN = (process.env.FB_PAGE_TOKEN || '').trim();
 const SO_INSTAGRAM = process.env.SO_INSTAGRAM === '1' || process.env.SO_INSTAGRAM === 'true';
 const VIDEO_URL = (process.env.VIDEO_URL || '').trim();
+// COVER_URL (opcional): endereço público de uma imagem JPEG para capa do Reel (a que fica no perfil).
+const COVER_URL = (process.env.COVER_URL || '').trim();
 const V = process.env.GRAPH_VERSION || 'v21.0';
 const GRAPH = `https://graph.facebook.com/${V}`;
 if (!FB_PAGE_ID || !FB_PAGE_TOKEN) throw new Error('Faltam os Secrets FB_PAGE_ID e FB_PAGE_TOKEN (Settings → Secrets and variables → Actions).');
@@ -64,7 +66,7 @@ async function reelFacebook() {
 }
 
 async function contentor(ig, extra) {
-  const base = { media_type: 'REELS', caption: legenda, share_to_feed: 'true', ...extra };
+  const base = { media_type: 'REELS', caption: legenda, share_to_feed: 'true', ...(COVER_URL ? { cover_url: COVER_URL } : {}), ...extra };
   try { return await graph(`/${ig}/media`, { method: 'POST', body: form({ ...base, is_ai_generated: 'true' }) }); }
   catch (err) {
     // Versões da API que ainda não conhecem a etiqueta de IA: tenta-se sem ela, e diz-se.

@@ -20,6 +20,9 @@ export function validar(p, ficheiro) {
   if (ficheiro) ok(basename(ficheiro) === `${p.endereco}.json`, `o ficheiro tem de se chamar ${p.endereco}.json`);
   ok(TEMAS.includes(p.tema), `tema: um de ${TEMAS.join(', ')}`);
   ok(typeof p.titulo === 'string' && p.titulo.length >= 6 && p.titulo.length <= 40, 'titulo (o tema no ecrã): 6 a 40 caracteres');
+  // a capa (a imagem do Reel no perfil): uma frase curta e forte, com uma palavra em destaque
+  ok(p.capa && typeof p.capa.texto === 'string' && p.capa.texto.length >= 8 && p.capa.texto.length <= 34, 'capa.texto (a frase da capa): 8 a 34 caracteres');
+  if (p.capa?.destaque) ok(palavras(p.capa.texto).map(chave).includes(chave(p.capa.destaque)), 'capa.destaque tem de ser uma palavra de capa.texto');
   ok(['narrador', 'planta'].includes(p.fala), 'fala: "narrador" ou "planta"');
   ok(typeof p.voz === 'string' || (p.voz && typeof p.voz === 'object'), 'voz: uma voz do Kokoro (ex.: "bm_george" para o narrador)');
   ok(p.planta && typeof p.planta.nome === 'string', 'planta.nome em falta');

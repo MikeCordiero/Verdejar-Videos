@@ -1,9 +1,9 @@
-import { Composition, type CalculateMetadataFunction } from "remotion";
+import { Composition, Still, type CalculateMetadataFunction } from "remotion";
 import { MyComposition } from "./Composition";
 import { Cartoon } from "./cartoon/Cartoon";
 import type { Props } from "./cartoon/tipos";
 import exemplo from "./cartoon/exemplo.json";
-import { Explica } from "./explica/Explica";
+import { CapaEdu, Explica } from "./explica/Explica";
 import type { PropsEdu } from "./explica/tipos";
 import exemploEdu from "./explica/exemplo.json";
 
@@ -40,6 +40,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ plano: exemploEdu as unknown as PropsEdu["plano"], audio: null }}
         calculateMetadata={metaExplica}
       />
+      <Still id="CapaEdu" component={CapaEdu} width={1080} height={1920} defaultProps={{ plano: exemploEdu as unknown as PropsEdu["plano"], audio: null }} />
     </>
   );
 };

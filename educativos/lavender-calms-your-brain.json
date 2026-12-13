@@ -3,6 +3,7 @@
   "endereco": "lavender-calms-your-brain",
   "tema": "mente",
   "titulo": "Lavender and your stress",
+  "capa": {"texto": "This flower calms your brain", "destaque": "calms"},
   "padrao": "corpo",
   "voz": "bm_george",
   "fala": "narrador",
