@@ -1,0 +1,38 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-potted-boxwood-in-winter",
+    "titulo": "How to care for potted boxwood in winter",
+    "planta": "Boxwood"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Bronze boxwood leaves?",
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "arvore",
+    "vaso": "terracota"
+  },
+  "legenda": "Bronze leaves on a potted boxwood in winter usually mean cold, wind or dry compost, not a dead plant. Water before a hard frost, shelter it from the wind and wait for spring before cutting.",
+  "beats": [
+    {"texto": "Why is your boxwood turning bronze this winter?!", "cena": "frio", "lugar": "classico", "enfase": ["bronze"], "choque": true},
+    {"texto": "Relax! It's rarely dead. It's telling you something.", "cena": "calma", "lugar": "varanda", "enfase": ["rarely"]},
+    {"texto": "In a pot, the roots feel the cold on every side.", "cena": "frio", "enfase": ["every"]},
+    {"texto": "If the soil is dry or frozen, the leaves turn bronze.", "cena": "secura", "enfase": ["dry", "frozen,"]},
+    {"texto": "Wind and harsh sun make it worse.", "cena": "sol-forte", "enfase": ["Wind"]},
+    {"texto": "Check the soil first. Water well before a hard frost.", "cena": "dedo", "enfase": ["before"]},
+    {"texto": "Move it against a wall, out of the wind.", "cena": "feliz", "enfase": ["wall,"]},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"beats": [
+    {"texto": "One more dry frost and I turn bronze!", "cena": "frio", "lugar": "classico", "enfase": ["bronze!"], "choque": true},
+    {"texto": "Relax! I'm not dead. I'm just thirsty and cold.", "cena": "calma", "lugar": "varanda", "enfase": ["thirsty"], "etiqueta": "Not dead"},
+    {"texto": "In my pot, the cold hits my roots from every side.", "cena": "frio", "enfase": ["every"], "etiqueta": "Cold roots", "carimbo": "Freezing!"},
+    {"texto": "I keep losing water all winter. Dry soil?! Bronze leaves!", "cena": "secura", "enfase": ["Bronze"], "etiqueta": "Winter burn"},
+    {"texto": "Check my soil, and water me well before a hard frost.", "cena": "dedo", "enfase": ["before"], "etiqueta": "Water before frost", "carimbo": "Saved!"},
+    {"texto": "Tuck me against a wall, out of the wind.", "cena": "feliz", "enfase": ["wall,"], "etiqueta": "Out of the wind"},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}

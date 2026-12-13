@@ -64,3 +64,4 @@
 | 2026-12-12 | what-is-verdejar | erros (sala) | mito | Watering all your plants on the same day?! |
 | 2026-12-13 | how-to-care-for-a-wax-plant | erros (janela) | erro | Stop moving your wax plant, or lose the flowers! |
 | 2026-12-13 | does-a-snake-plant-purify-the-air | erros (quarto) | mito | Bought a snake plant to clean your air?! |
+| 2026-12-13 | how-to-care-for-potted-boxwood-in-winter | sintoma (varanda) | pergunta | Why is your boxwood turning bronze this winter?! |
