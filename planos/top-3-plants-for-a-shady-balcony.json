@@ -1,0 +1,41 @@
+{
+  "artigo": {
+    "endereco": "top-3-plants-for-a-shady-balcony",
+    "titulo": "Top 3 plants for a shady balcony, and why",
+    "planta": "Hydrangea"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 plants for your shady balcony",
+  "capa": {"texto": "3 plants that love NO sun", "destaque": "NO"},
+  "natal": false,
+  "lugar": "varanda",
+  "planta": {"forma": "flor", "vaso": "azul", "corFlor": "rosa"},
+  "legenda": "A balcony without direct sun isn't a lost cause. Hydrangea, English ivy and laurustinus all prefer soft light and slow-drying soil.",
+  "beats": [
+    {"texto": "3 plants that will love your shady balcony!", "cena": "item", "item": {"nome": "Hydrangea", "forma": "flor", "vaso": "azul", "corFlor": "rosa"}, "enfase": ["shady"], "choque": true},
+    {"texto": "First up! Hydrangea hides from the afternoon sun.", "cena": "item", "item": {"nome": "Hydrangea", "forma": "flor", "vaso": "azul", "corFlor": "rosa"}, "enfase": ["afternoon sun."]},
+    {"texto": "In full sun, its leaves flop.", "cena": "sol-forte", "enfase": ["flop."]},
+    {"texto": "Next, English ivy. It takes the darkest corner.", "cena": "item", "item": {"nome": "English ivy", "forma": "folhagem", "vaso": "verde"}, "enfase": ["darkest"]},
+    {"texto": "Send this to a friend with a shady balcony!", "cena": "item", "item": {"nome": "English ivy", "forma": "folhagem", "vaso": "verde"}, "enfase": ["Send"]},
+    {"texto": "And the last one?! Laurustinus flowers in winter.", "cena": "item", "item": {"nome": "Laurustinus", "forma": "flor", "vaso": "terracota", "corFlor": "branco"}, "enfase": ["winter."], "choque": true},
+    {"texto": "In shade, soil dries slowly. Check it before you water.", "cena": "dedo", "seco": false, "enfase": ["slowly."]},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Plants for a shady balcony",
+    "capa": {"texto": "Keep me OUT of the sun", "destaque": "OUT"},
+    "beats": [
+      {"texto": "Put me in afternoon sun and I'll wilt!", "cena": "sol-forte", "enfase": ["wilt!"], "choque": true, "etiqueta": "No afternoon sun"},
+      {"texto": "Relax! I'm Hydrangea. I love a shady balcony.", "cena": "item", "item": {"nome": "Hydrangea", "forma": "flor", "vaso": "azul", "corFlor": "rosa"}, "enfase": ["shady"], "etiqueta": "Morning sun only", "carimbo": "Shade lover"},
+      {"texto": "I'm English ivy. Give me your darkest corner!", "cena": "item", "item": {"nome": "English ivy", "forma": "folhagem", "vaso": "verde"}, "enfase": ["darkest"], "etiqueta": "Takes deep shade"},
+      {"texto": "Just trim me, or I'll run along the railing.", "cena": "item", "item": {"nome": "English ivy", "forma": "folhagem", "vaso": "verde"}, "enfase": ["trim"], "etiqueta": "Trim me often"},
+      {"texto": "Send this to a friend with a shady balcony!", "cena": "item", "item": {"nome": "English ivy", "forma": "folhagem", "vaso": "verde"}, "enfase": ["Send"]},
+      {"texto": "I'm Laurustinus. I flower when it's winter!", "cena": "item", "item": {"nome": "Laurustinus", "forma": "flor", "vaso": "terracota", "corFlor": "branco"}, "enfase": ["winter!"], "etiqueta": "Winter flowers", "carimbo": "December bloom"},
+      {"texto": "In shade, my soil dries slowly. Check it first!", "cena": "dedo", "seco": false, "enfase": ["slowly."], "secao": "The care", "etiqueta": "Check the soil"},
+      {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

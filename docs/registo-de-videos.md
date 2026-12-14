@@ -67,3 +67,4 @@
 | 2026-12-13 | how-to-care-for-potted-boxwood-in-winter | sintoma (varanda) | pergunta | Why is your boxwood turning bronze this winter?! |
 | 2026-12-14 | how-to-care-for-a-string-of-hearts | sintoma (janela) | lista | 3 signs your string of hearts is unhappy! |
 | 2026-12-14 | how-to-grow-aucuba-in-a-pot | sintoma (varanda) | segredo | No berries on your aucuba? It's missing one thing! |
+| 2026-12-14 | top-3-plants-for-a-shady-balcony | lista (varanda) | lista | 3 plants that will love your shady balcony! |
