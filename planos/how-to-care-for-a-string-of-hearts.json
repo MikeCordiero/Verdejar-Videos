@@ -1,0 +1,39 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-string-of-hearts",
+    "titulo": "How to care for a string of hearts (ceropegia)",
+    "planta": "String of hearts"
+  },
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "3 string of hearts signs",
+  "capa": {"texto": "3 signs your hearts are unhappy", "destaque": "unhappy"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "creme"},
+  "legenda": "A string of hearts tells you what it needs through its leaves. Soft yellow leaves, crispy leaves and long gaps each point to one simple fix.",
+  "beats": [
+    {"texto": "3 signs your string of hearts is unhappy!", "cena": "triste", "lugar": "classico", "enfase": ["unhappy!"], "choque": true},
+    {"texto": "Relax! Each one has a simple fix.", "cena": "calma", "lugar": "janela", "enfase": ["simple"]},
+    {"texto": "One. Yellow, soft leaves? The compost is too wet.", "cena": "afogar", "enfase": ["Yellow,", "wet."]},
+    {"texto": "Check the soil first. Let it dry.", "cena": "dedo", "seco": true, "enfase": ["dry"]},
+    {"texto": "Two. Crispy, scorched leaves? Too much strong sun.", "cena": "sol-forte", "enfase": ["Crispy,"]},
+    {"texto": "Send this to a friend with a string of hearts!", "cena": "sol-forte", "enfase": ["friend"]},
+    {"texto": "Three. Long gaps between the leaves? Not enough light.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["gaps"], "choque": true},
+    {"texto": "Move it near a bright window.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"capa": {"texto": "Wet soil will rot my hearts", "destaque": "rot"}, "beats": [
+    {"texto": "Keep my soil soggy and my hearts will rot!", "cena": "afogar", "lugar": "classico", "enfase": ["soggy", "rot!"], "choque": true},
+    {"texto": "Relax! I forgive a missed drink.", "cena": "calma", "lugar": "janela", "enfase": ["forgive"], "etiqueta": "Forgiving"},
+    {"texto": "My leaves turn yellow and soft? I'm too wet.", "cena": "afogar", "enfase": ["yellow"], "etiqueta": "Too wet", "carimbo": "Drowning!", "secao": "Sign 1"},
+    {"texto": "Check my soil. Let me dry out first.", "cena": "dedo", "seco": true, "enfase": ["dry"], "etiqueta": "Check the soil"},
+    {"texto": "Crispy leaves? I got way too much sun.", "cena": "sol-forte", "enfase": ["Crispy"], "etiqueta": "No strong sun", "carimbo": "Too hot!", "secao": "Sign 2"},
+    {"texto": "Send this to a friend who has one of me!", "cena": "sol-forte", "enfase": ["friend"]},
+    {"texto": "Big gaps between my hearts? I need more light!", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["gaps"], "etiqueta": "More light", "secao": "Sign 3"},
+    {"texto": "Bright window, please! I'll fill right in.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"], "etiqueta": "Bright window", "carimbo": "Full of hearts!", "secao": "The fix"},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
