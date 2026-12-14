@@ -1,0 +1,49 @@
+{
+  "artigo": {
+    "endereco": "how-to-grow-aucuba-in-a-pot",
+    "titulo": "Aucuba in a pot: how to get red berries in winter",
+    "planta": "Aucuba"
+  },
+  "modelo": "sintoma",
+  "padrao": "segredo",
+  "titulo": "No berries on your aucuba?",
+  "capa": {"texto": "No berries? It needs a partner", "destaque": "partner"},
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "azul",
+    "corFlor": "vermelho"
+  },
+  "pronuncia": {
+    "aucuba": "AW-kyoo-buh",
+    "Aucuba": "AW-kyoo-buh"
+  },
+  "legenda": "An aucuba with no winter berries is usually a lone plant: only females carry berries, and only with a male nearby. Keep it in shade, in compost that never stays soggy.",
+  "beats": [
+    {"texto": "No berries on your aucuba? It's missing one thing!", "cena": "triste", "lugar": "classico", "enfase": ["berries", "one"], "choque": true},
+    {"texto": "Relax! It's not your care.", "cena": "calma", "lugar": "varanda", "enfase": ["Relax!"]},
+    {"texto": "Aucuba plants are male or female.", "cena": "feliz", "enfase": ["male", "female."]},
+    {"texto": "Only females carry berries, and only with a male nearby.", "cena": "feliz", "enfase": ["nearby."]},
+    {"texto": "On its own, a female gives you leaves only.", "cena": "triste", "enfase": ["leaves"]},
+    {"texto": "So check the label for an f or an m.", "cena": "feliz", "enfase": ["label"]},
+    {"texto": "And keep it in shade. Strong sun turns the leaves black.", "cena": "sol-forte", "enfase": ["black."]},
+    {"texto": "Check the soil first. It should never stay soggy.", "cena": "dedo", "enfase": ["soggy."]},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "capa": {"texto": "I need a partner for berries", "destaque": "partner"},
+    "beats": [
+      {"texto": "I'll never give you berries unless you do this!", "cena": "triste", "lugar": "classico", "enfase": ["never", "berries"], "choque": true},
+      {"texto": "Relax! I'm not sick. I'm just lonely.", "cena": "calma", "lugar": "varanda", "enfase": ["lonely."], "etiqueta": "Not sick"},
+      {"texto": "I'm a girl aucuba. Only girls like me carry berries.", "cena": "feliz", "enfase": ["girls"], "etiqueta": "Female plant", "carimbo": "Berry girl"},
+      {"texto": "But I need a boy nearby when I flower in spring.", "cena": "feliz", "enfase": ["boy"], "etiqueta": "Male nearby"},
+      {"texto": "Alone, I give you leaves only.", "cena": "triste", "enfase": ["leaves"], "etiqueta": "Alone: no berries"},
+      {"texto": "Keep me in shade. Strong sun turns my leaves black!", "cena": "sol-forte", "enfase": ["black!"], "etiqueta": "Shade lover", "carimbo": "Too hot!"},
+      {"texto": "Check my soil first. Never leave me soggy.", "cena": "dedo", "enfase": ["soggy."], "etiqueta": "Check the soil"},
+      {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
