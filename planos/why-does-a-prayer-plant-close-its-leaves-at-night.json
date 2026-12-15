@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "why-does-a-prayer-plant-close-its-leaves-at-night",
+    "titulo": "Why does a prayer plant close its leaves at night?",
+    "planta": "Prayer plant"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Your prayer plant folds at night?",
+  "capa": {"texto": "Folding at night? It's NOT dying", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "verde"
+  },
+  "pronuncia": {
+    "nyctinasty": "NIK-tih-nas-tee"
+  },
+  "legenda": "A prayer plant that lifts its leaves at night isn't thirsty or sick: it's a daily movement, set by light and an inner clock. The one to worry about is the plant that stops moving.",
+  "beats": [
+    {"texto": "Why does your prayer plant fold up at night?!", "cena": "pouca-luz", "enfase": ["night?!"], "choque": true},
+    {"texto": "Relax! It's not thirsty or sick.", "cena": "calma", "enfase": ["Relax!"]},
+    {"texto": "It's a daily movement, called nyctinasty.", "cena": "feliz", "enfase": ["daily"]},
+    {"texto": "A tiny joint in each leaf fills and empties with water.", "cena": "feliz", "enfase": ["joint"]},
+    {"texto": "It has a clock too. It closes before the room is dark.", "cena": "pouca-luz", "enfase": ["clock"]},
+    {"texto": "What should worry you? A prayer plant that stops moving.", "cena": "triste", "enfase": ["stops"], "choque": true},
+    {"texto": "Give it bright days and dark nights. And check the soil first.", "cena": "dedo", "lugar": "janela", "enfase": ["soil"]},
+    {"texto": "Every plant has its own rhythm. There's an app that tells you when.", "cena": "app", "lugar": "quarto", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Prayer plant: closed at night?",
+    "capa": {"texto": "I fold at night. Don't panic", "destaque": "panic"},
+    "beats": [
+      {"texto": "Every night I fold up, and you panic!", "cena": "pouca-luz", "enfase": ["fold", "panic!"], "choque": true},
+      {"texto": "Relax! I'm not thirsty. And I'm not sick.", "cena": "calma", "enfase": ["Relax!"], "etiqueta": "Not dying"},
+      {"texto": "I just move my leaves. Every single day.", "cena": "feliz", "enfase": ["every"], "etiqueta": "Daily movement", "carimbo": "Nyctinasty"},
+      {"texto": "A tiny joint in each leaf fills with water.", "cena": "feliz", "enfase": ["joint"], "etiqueta": "A tiny joint"},
+      {"texto": "I even have a clock. I close before it's dark!", "cena": "pouca-luz", "enfase": ["clock."], "etiqueta": "Inner clock", "carimbo": "Night mode"},
+      {"texto": "But if I stop moving, something is bothering me.", "cena": "triste", "secao": "When to worry", "enfase": ["stop"], "etiqueta": "Stopped moving?"},
+      {"texto": "Give me bright days and dark nights. And check my soil first.", "cena": "dedo", "lugar": "janela", "enfase": ["soil"], "etiqueta": "Bright days", "carimbo": "Back on track"},
+      {"texto": "Every plant has its own rhythm. There's an app that tells you when.", "cena": "app", "lugar": "quarto", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
