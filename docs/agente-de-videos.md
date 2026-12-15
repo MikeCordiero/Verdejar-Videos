@@ -20,7 +20,7 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
    (`git ls-remote --tags origin 'video-*'`: o vídeo já foi feito, mesmo que o plano tenha
    ido por outro ramo). Ignora artigos com `publicado` antes de **2026-11-25**.
 3. Escolhe no máximo **2** artigos por tratar (os mais antigos primeiro). Se não houver
-   nenhum, termina sem fazer nada.
+   nenhum, salta para o passo 8.
 4. Lê o artigo inteiro (o MDX; ignora os `import` e os componentes como `<TabelaRega />`) e escreve `planos/<endereco>.json` seguindo as regras abaixo.
    O plano leva **dois guiões**: as falas de sempre (`beats`, com narrador) e o guião do
    segundo vídeo, em que **a planta fala** (`cartoon`; ver «O segundo vídeo: a planta fala»).
@@ -30,7 +30,11 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
    do vídeo anterior** (e evita o mesmo padrão três vezes nos últimos cinco).
 7. Faz commit (`Plano de vídeo: <título do artigo>`) e push para o `main`. Se o push para o
    `main` for recusado (a tarefa só pode empurrar para ramos `claude/`), empurra para um ramo
-   `claude/video-<endereco>`: o GitHub faz o vídeo na mesma. Não abras pull request. Termina.
+   `claude/video-<endereco>`: o GitHub faz o vídeo na mesma. Não abras pull request.
+8. **Sempre** (mesmo que não tenha havido artigos novos no passo 3): segue o passo a passo de
+   `docs/agente-educativo.md` (o Reel educativo diário, que não tem nada a ver com os artigos).
+   Escreve no máximo um plano educativo, se faltar algum para hoje ou os dois dias seguintes;
+   commit à parte e push para o `main`. Termina.
 
 Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrevas no Rega-WEB (só o lês).
 

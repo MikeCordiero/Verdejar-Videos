@@ -1,0 +1,125 @@
+{
+  "tipo": "educativo",
+  "endereco": "basil-add-it-last",
+  "data": "2026-12-15",
+  "tema": "comida",
+  "titulo": "Basil: you're cooking it wrong",
+  "capa": {
+    "texto": "You're cooking basil WRONG",
+    "destaque": "WRONG"
+  },
+  "padrao": "erro",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {
+    "nome": "Basil",
+    "forma": "folhas"
+  },
+  "legenda": "Basil's flavour lives in delicate oils in its leaves, and heat breaks them down fast. That's why basil cooked for twenty minutes tastes of almost nothing.\n\nTear it over your pasta after the heat is off, keep a bunch in a glass of water on the counter, and pinch the tips of your plant so it grows bushy.",
+  "beats": [
+    {
+      "texto": "You've been cooking basil wrong your whole life!",
+      "cena": "planta",
+      "enfase": [
+        "wrong"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Its flavour lives in tiny oils inside the leaves, like linalool and eugenol.",
+      "cena": "molecula",
+      "rotulo": "Aroma oils",
+      "enfase": [
+        "oils"
+      ],
+      "secao": "Why it matters"
+    },
+    {
+      "texto": "Heat breaks those oils down fast. Long cooking leaves it flat.",
+      "cena": "antes-depois",
+      "antes": "Cooked 20 min",
+      "depois": "Added at the end",
+      "enfase": [
+        "fast."
+      ]
+    },
+    {
+      "texto": "Fresh leaves also bring vitamin K and antioxidants.",
+      "cena": "prato",
+      "itens": [
+        "Vitamin K",
+        "Antioxidants",
+        "Aroma"
+      ],
+      "enfase": [
+        "Fresh"
+      ]
+    },
+    {
+      "texto": "Making pasta? Turn off the heat, then tear the leaves on top.",
+      "cena": "exemplo",
+      "local": "cozinha",
+      "rotulo": "Pasta night",
+      "enfase": [
+        "tear"
+      ],
+      "secao": "In real life"
+    },
+    {
+      "texto": "Bought a bunch? Stand it in a glass of water, like flowers.",
+      "cena": "exemplo",
+      "local": "janela",
+      "rotulo": "After shopping",
+      "enfase": [
+        "water,"
+      ]
+    },
+    {
+      "texto": "But don't put it in the fridge. The cold turns the leaves black.",
+      "cena": "mito",
+      "mito": "Basil keeps best in the fridge",
+      "facto": "Cold turns it black",
+      "enfase": [
+        "black."
+      ]
+    },
+    {
+      "texto": "Growing your own? Pinch off the tips, and it grows bushier.",
+      "cena": "exemplo",
+      "local": "janela",
+      "rotulo": "On your windowsill",
+      "enfase": [
+        "bushier."
+      ]
+    },
+    {
+      "texto": "Here's the whole trick, in three steps.",
+      "cena": "frase",
+      "frase": "The whole trick, in three steps",
+      "enfase": [
+        "three"
+      ],
+      "secao": "Try this"
+    },
+    {
+      "texto": "Add it last, keep it out of the cold, and pinch the tips.",
+      "cena": "lista",
+      "itens": [
+        "Add it last",
+        "Keep it out of the cold",
+        "Pinch the tips"
+      ],
+      "enfase": [
+        "last,"
+      ]
+    },
+    {
+      "texto": "Save this for your next pasta night. And follow for more!",
+      "cena": "fim",
+      "enfase": [
+        "Save",
+        "follow"
+      ]
+    }
+  ]
+}

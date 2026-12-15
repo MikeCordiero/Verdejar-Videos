@@ -19,6 +19,8 @@ export function validar(p, ficheiro) {
   ok(p.tipo === 'educativo', 'tipo tem de ser "educativo"');
   ok(/^[a-z0-9-]+$/.test(p.endereco || ''), 'endereco: só minúsculas, números e hífenes');
   if (ficheiro) ok(basename(ficheiro) === `${p.endereco}.json`, `o ficheiro tem de se chamar ${p.endereco}.json`);
+  // o dia em que sai (às 21:30 de Portugal): um vídeo por dia, por isso uma data por plano
+  ok(/^\d{4}-\d{2}-\d{2}$/.test(p.data || '') && !isNaN(Date.parse(p.data)), 'data: o dia em que o vídeo sai, AAAA-MM-DD');
   ok(TEMAS.includes(p.tema), `tema: um de ${TEMAS.join(', ')}`);
   ok(typeof p.titulo === 'string' && p.titulo.length >= 6 && p.titulo.length <= 40, 'titulo (o tema no ecrã): 6 a 40 caracteres');
   // a capa (a imagem do Reel no perfil): uma frase curta e forte, com uma palavra em destaque

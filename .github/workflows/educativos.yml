@@ -1,17 +1,24 @@
 # Faz e publica os vídeos educativos (estilo «explicativo animado», remotion/src/explica).
 #
-# Quando um plano novo (educativos/<endereco>.json) entra no main: valida-o, gera a voz (a voz
-# que o plano escolhe), renderiza o MP4, põe-no numa release «edu-<endereco>» e publica o Reel
-# no Instagram com a legenda do plano (sem app nem hashtags). O agente diário (às 21:30 de
-# Portugal) escreve um plano por dia: ver docs/agente-educativo.md.
+# Os planos (educativos/<endereco>.json) são escritos com antecedência pelos agentes (ver
+# docs/agente-educativo.md); cada um tem a "data" em que sai. Um push só valida os planos novos.
+# Todos os dias às 21:30 de Portugal este fluxo pega no plano dessa data (ou, se um dia falhou, no
+# mais antigo por publicar), gera a voz, renderiza o MP4, põe-no numa release «edu-<endereco>» e
+# publica o Reel no Instagram com a legenda do plano (sem app nem hashtags). Nunca mais de um
+# por dia.
 #
-# À mão (Actions → educativos → Run workflow): refaz e publica o vídeo de um endereço.
+# À mão (Actions → educativos → Run workflow): faz e publica já o vídeo de um endereço.
 name: educativos
 
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths: ['educativos/*.json']
+  schedule:
+    # 21:10 em UTC e 20:10 em UTC; só corre o que cair às 21:10 de Portugal (inverno/verão).
+    # Começa 20 minutos antes para o Reel estar no ar por volta das 21:30.
+    - cron: '10 21 * * *'
+    - cron: '10 20 * * *'
   workflow_dispatch:
     inputs:
       endereco:
@@ -27,32 +34,79 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  fazer-e-publicar:
+  validar:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
           persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar os planos novos
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base="${ANTES:-}"
+          if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then base=HEAD~1; fi
+          novos=$(git diff --name-only --diff-filter=AM "$base" HEAD -- 'educativos/*.json')
+          [ -z "$novos" ] && { echo "Nada a validar"; exit 0; }
+          node scripts/validar-educativo.mjs $novos
 
-      - name: Que planos são novos
+  fazer-e-publicar:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Que plano sai hoje
         id: quais
         env:
           MANUAL: ${{ inputs.endereco }}
-          ANTES: ${{ github.event.before }}
+          HORARIO: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ -n "${MANUAL:-}" ]; then
             [[ "$MANUAL" =~ ^[a-z0-9-]+$ ]] || { echo "Endereço inválido"; exit 1; }
-            lista="$MANUAL"
-          else
-            base="${ANTES:-}"
-            if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then base=HEAD~1; fi
-            lista=$(git diff --name-only --diff-filter=A "$base" HEAD -- 'educativos/*.json' | sed -E 's#educativos/(.*)\.json#\1#' | tr '\n' ' ')
+            echo "enderecos=$MANUAL" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          echo "enderecos=$(echo $lista | xargs)" >> "$GITHUB_OUTPUT"
-          echo "Planos: ${lista:-nenhum}"
+          # Só a execução que cai às 21:10 de Portugal (a outra é a da outra estação do ano).
+          off=$(TZ=Europe/Lisbon date +%z)
+          if { [ "$HORARIO" = '10 21 * * *' ] && [ "$off" != '+0000' ]; } || \
+             { [ "$HORARIO" = '10 20 * * *' ] && [ "$off" != '+0100' ]; }; then
+            echo "Não é a hora certa em Portugal ($off)"; echo "enderecos=" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          hoje=$(TZ=Europe/Lisbon date +%F)
+          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" \
+            --jq '.[] | select(.tag_name|startswith("edu-")) | select(.prerelease|not) | [.tag_name, .published_at] | @tsv' > publicados.tsv
+          escolha=$(HOJE="$hoje" node -e '
+            const fs = require("fs");
+            const pub = fs.readFileSync("publicados.tsv", "utf8").trim().split("\n").filter(Boolean)
+              .map((l) => l.split("\t"));
+            const feitos = new Set(pub.map(([t]) => t.slice(4)));
+            const hoje = process.env.HOJE;
+            // Já saiu um hoje (à mão ou noutra execução)? Então nada.
+            const lisboa = (iso) => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Lisbon" });
+            if (pub.some(([, d]) => d && lisboa(d) === hoje)) process.exit(0);
+            const planos = fs.readdirSync("educativos").filter((f) => f.endsWith(".json")).map((f) => {
+              const p = JSON.parse(fs.readFileSync("educativos/" + f, "utf8"));
+              return { e: f.slice(0, -5), data: p.data || "" };
+            }).filter((p) => p.data && p.data <= hoje && !feitos.has(p.e));
+            // O de hoje primeiro; senão o mais antigo que ficou por publicar.
+            planos.sort((a, b) => (b.data === hoje) - (a.data === hoje) || a.data.localeCompare(b.data));
+            if (planos[0]) console.log(planos[0].e);
+          ')
+          echo "enderecos=$escolha" >> "$GITHUB_OUTPUT"
+          echo "Plano de hoje ($hoje): ${escolha:-nenhum}"
+          [ -n "$escolha" ] || echo "::warning::Não há plano educativo para $hoje (nenhum ficheiro em educativos/ com \"data\": \"$hoje\")."
 
       - if: steps.quais.outputs.enderecos != ''
         uses: actions/setup-node@v4

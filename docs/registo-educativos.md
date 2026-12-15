@@ -6,3 +6,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | Data | Endereço | Tema | Padrão | Palavras | Fala | Hook |
 |---|---|---|---|---|---|---|
 | 2026-12-13 | lavender-calms-your-brain | mente | corpo | 45 | narrador | Smell this flower, and your brain slows down! |
+| 2026-12-15 | basil-add-it-last | comida | erro | 119 | narrador | You've been cooking basil wrong your whole life! |
