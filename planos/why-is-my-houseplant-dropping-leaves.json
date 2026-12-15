@@ -1,0 +1,214 @@
+{
+  "artigo": {
+    "endereco": "why-is-my-houseplant-dropping-leaves",
+    "titulo": "Why is my houseplant dropping leaves?",
+    "planta": "Weeping fig"
+  },
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "4 reasons for falling leaves",
+  "capa": {
+    "texto": "4 reasons your plant drops leaves",
+    "destaque": "drops"
+  },
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "terracota"
+  },
+  "legenda": "Leaves on the floor are rarely the end. Most of the time the plant is reacting to something that changed around it, and the clue is in which leaves fall and when.",
+  "beats": [
+    {
+      "texto": "Leaves falling off your plant?! 4 likely reasons!",
+      "cena": "triste",
+      "lugar": "classico",
+      "enfase": [
+        "falling"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Relax! Something around it changed.",
+      "cena": "calma",
+      "lugar": "sala",
+      "enfase": [
+        "changed."
+      ]
+    },
+    {
+      "texto": "One. You moved it. The light changed suddenly.",
+      "cena": "pouca-luz",
+      "lugar": "quarto",
+      "enfase": [
+        "moved",
+        "light"
+      ]
+    },
+    {
+      "texto": "Two. Too much water, or too little.",
+      "cena": "afogar",
+      "lugar": "sala",
+      "enfase": [
+        "much",
+        "little."
+      ]
+    },
+    {
+      "texto": "Check the soil first.",
+      "cena": "dedo",
+      "seco": true,
+      "enfase": [
+        "soil"
+      ]
+    },
+    {
+      "texto": "Three. A cold draught from the door.",
+      "cena": "frio",
+      "lugar": "janela",
+      "enfase": [
+        "cold"
+      ]
+    },
+    {
+      "texto": "Know someone with a bald plant? Send them this!",
+      "cena": "frio",
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "Four. Dry air from the radiator.",
+      "cena": "ar-seco",
+      "lugar": "sala",
+      "enfase": [
+        "radiator."
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Pick a bright, steady spot. Leave it there.",
+      "cena": "feliz",
+      "enfase": [
+        "steady"
+      ]
+    },
+    {
+      "texto": "Every home is different. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ],
+  "cartoon": {
+    "titulo": "Why am I dropping leaves?",
+    "capa": {
+      "texto": "I'm going bald and it's your fault",
+      "destaque": "bald"
+    },
+    "beats": [
+      {
+        "texto": "Keep this up and I'll be totally bald!",
+        "cena": "triste",
+        "lugar": "classico",
+        "enfase": [
+          "bald!"
+        ],
+        "choque": true
+      },
+      {
+        "texto": "Relax! I'm not dying. Something changed.",
+        "cena": "calma",
+        "lugar": "sala",
+        "enfase": [
+          "changed."
+        ],
+        "etiqueta": "Not dying"
+      },
+      {
+        "texto": "You moved me somewhere darker. So I let go.",
+        "cena": "pouca-luz",
+        "lugar": "quarto",
+        "enfase": [
+          "darker"
+        ],
+        "etiqueta": "Light changed",
+        "secao": "Reason 1"
+      },
+      {
+        "texto": "Too much water, or too little? Both hurt me.",
+        "cena": "afogar",
+        "lugar": "sala",
+        "enfase": [
+          "Both"
+        ],
+        "etiqueta": "Water by the soil",
+        "carimbo": "Drowning!",
+        "secao": "Reason 2"
+      },
+      {
+        "texto": "Feel my soil first.",
+        "cena": "dedo",
+        "seco": true,
+        "enfase": [
+          "soil"
+        ],
+        "etiqueta": "Check the soil"
+      },
+      {
+        "texto": "That door keeps opening. I'm freezing!",
+        "cena": "frio",
+        "lugar": "janela",
+        "enfase": [
+          "freezing!"
+        ],
+        "etiqueta": "No cold draughts",
+        "secao": "Reason 3"
+      },
+      {
+        "texto": "Know someone with a bald plant? Send them this!",
+        "cena": "frio",
+        "enfase": [
+          "Send"
+        ]
+      },
+      {
+        "texto": "That radiator dries my air. Move me!",
+        "cena": "ar-seco",
+        "lugar": "sala",
+        "enfase": [
+          "radiator"
+        ],
+        "etiqueta": "Away from heat",
+        "carimbo": "Too dry!",
+        "secao": "Reason 4"
+      },
+      {
+        "texto": "Bright, steady spot, please. I'll grow new leaves.",
+        "cena": "feliz",
+        "enfase": [
+          "new"
+        ],
+        "etiqueta": "Bright, steady spot",
+        "carimbo": "New leaves!",
+        "secao": "The fix"
+      },
+      {
+        "texto": "Every home is different. There's an app that tells you when.",
+        "cena": "app",
+        "enfase": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Comment APP and I'll send you the link!",
+        "cena": "link"
+      }
+    ]
+  }
+}

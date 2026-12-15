@@ -70,3 +70,4 @@
 | 2026-12-14 | top-3-plants-for-a-shady-balcony | lista (varanda) | lista | 3 plants that will love your shady balcony! |
 | 2026-12-15 | why-does-a-prayer-plant-close-its-leaves-at-night | sintoma (quarto) | pergunta | Why does your prayer plant fold up at night?! |
 | 2026-12-15 | how-to-care-for-a-potted-lemon-tree-in-winter | erros (sala) | erro | Stop parking your lemon tree next to the radiator! |
+| 2026-12-15 | why-is-my-houseplant-dropping-leaves | sintoma (sala) | lista | Leaves falling off your plant?! 4 likely reasons! |
