@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-potted-lemon-tree-in-winter",
+    "titulo": "Potted lemon tree in winter: how to care for it",
+    "planta": "Lemon tree"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Lemon tree by the radiator?",
+  "capa": {"texto": "Your lemon tree hates the radiator", "destaque": "hates"},
+  "natal": true,
+  "lugar": "sala",
+  "planta": {
+    "forma": "arvore",
+    "vaso": "terracota"
+  },
+  "legenda": "A potted lemon tree gets through winter in the sun and away from frost. Indoors, give it the brightest window in a cool room, away from the heating, and water only when the compost is dry below the surface.",
+  "beats": [
+    {"texto": "Stop parking your lemon tree next to the radiator!", "cena": "ar-seco", "enfase": ["radiator!"], "choque": true},
+    {"texto": "Relax! It just needs a cooler spot this winter.", "cena": "calma", "enfase": ["cooler"]},
+    {"texto": "Warm, dry air and draughts make it drop its leaves.", "cena": "ar-seco", "enfase": ["drop"]},
+    {"texto": "Too much water does it too. In winter, it drinks far less.", "cena": "afogar", "enfase": ["less."]},
+    {"texto": "Where frost is forecast, bring it indoors.", "cena": "frio", "lugar": "varanda", "enfase": ["frost"]},
+    {"texto": "Give it the brightest window, in a cool room.", "cena": "feliz", "lugar": "janela", "enfase": ["brightest"]},
+    {"texto": "And check the soil first, below the surface.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Every tree is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Lemon tree in winter",
+    "capa": {"texto": "That radiator is killing me", "destaque": "killing"},
+    "beats": [
+      {"texto": "One more winter by that radiator and I'm bald!", "cena": "ar-seco", "enfase": ["bald!"], "choque": true},
+      {"texto": "Relax! I'm not dying. I'm just dropping leaves.", "cena": "calma", "enfase": ["Relax!"], "etiqueta": "Not dying"},
+      {"texto": "The heating dries me out, and draughts make me shiver.", "cena": "ar-seco", "enfase": ["heating"], "etiqueta": "Away from heat", "carimbo": "Too warm!"},
+      {"texto": "And please, less water! My roots rest in winter.", "cena": "afogar", "enfase": ["less"], "etiqueta": "Less water", "carimbo": "Drowning!"},
+      {"texto": "Frost tonight?! Bring me inside!", "cena": "frio", "lugar": "varanda", "enfase": ["Frost"], "etiqueta": "No frost"},
+      {"texto": "Put me at your brightest window, in a cool room.", "cena": "feliz", "lugar": "janela", "secao": "The fix", "enfase": ["brightest"], "etiqueta": "Bright and cool"},
+      {"texto": "Check my soil first, below the surface.", "cena": "dedo", "enfase": ["soil"], "etiqueta": "Check the soil", "carimbo": "Saved!"},
+      {"texto": "Every tree is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
