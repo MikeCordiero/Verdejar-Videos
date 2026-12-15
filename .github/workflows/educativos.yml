@@ -150,6 +150,11 @@ jobs:
         run: |
           set -euo pipefail
           falhou=0
+          # A etiqueta da release não pode apontar para uma commit que mexe em .github/ (o token
+          # do fluxo não tem essa permissão): usa a commit mais recente que não mexe.
+          alvo=$(for c in $(git rev-list -n 50 HEAD); do
+            git diff-tree --no-commit-id --name-only -r "$c" | grep -q '^\.github/' || { echo "$c"; break; }
+          done)
           for e in $ENDERECOS; do
             echo "::group::$e"
             if ! node scripts/validar-educativo.mjs "educativos/$e.json"; then falhou=1; echo "::endgroup::"; continue; fi
@@ -164,7 +169,7 @@ jobs:
             gh release delete "edu-$e" --yes --cleanup-tag 2>/dev/null || true
             gh release create "edu-$e" "saida/$e/$e.mp4" "saida/$e/$e-capa.jpg" --prerelease \
               --title "Educativo: $(node -p "require('./educativos/$e.json').titulo")" \
-              --notes "Feito; a publicar no Instagram." --target "${GITHUB_SHA}"
+              --notes "Feito; a publicar no Instagram." --target "$alvo"
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
             if VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4" \
