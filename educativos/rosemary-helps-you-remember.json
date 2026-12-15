@@ -1,0 +1,31 @@
+{
+  "tipo": "educativo",
+  "endereco": "rosemary-helps-you-remember",
+  "data": "2026-12-17",
+  "tema": "mente",
+  "titulo": "Rosemary and your memory",
+  "capa": {"texto": "Smell me, remember more", "destaque": "remember"},
+  "padrao": "segredo",
+  "voz": "bm_fable",
+  "fala": "planta",
+  "planta": {"nome": "Rosemary", "forma": "erva", "cor": "azul"},
+  "legenda": "Rosemary's scent carries a compound called 1,8-cineole, which you breathe into your blood. Higher levels go with a small boost to memory, especially remembering to do things later.\n\nKeep a pot on a sunny windowsill, crush a sprig at your desk before a task, and let the scent fill the kitchen while you cook. A small helper, not magic.",
+  "beats": [
+    {"texto": "I have a memory secret Shakespeare already knew!", "cena": "planta", "enfase": ["memory", "secret"], "choque": true},
+    {"texto": "I'm rosemary. Smell me, and your memory may work a little better.", "cena": "planta", "enfase": ["memory"]},
+    {"texto": "My scent carries a compound called 1,8-cineole, a fresh, piney aroma.", "cena": "molecula", "rotulo": "1,8-cineole", "enfase": ["scent"], "secao": "Why it works"},
+    {"texto": "You breathe it in, and it passes from your lungs into your blood.", "cena": "corpo", "orgao": "pulmoes", "enfase": ["blood."]},
+    {"texto": "The more of it in your blood, the better your memory tasks tend to go.", "cena": "grafico", "barras": [{"rotulo": "Little", "valor": 0.4}, {"rotulo": "Some", "valor": 0.6}, {"rotulo": "More", "valor": 0.8}], "eixo": "Memory", "enfase": ["more"]},
+    {"texto": "It helps most with remembering to do things later. Like calling someone back.", "cena": "corpo", "orgao": "cerebro", "enfase": ["later."]},
+    {"texto": "That's why Ophelia says it in Hamlet: rosemary, that's for remembrance.", "cena": "frase", "frase": "Rosemary, that's for remembrance", "enfase": ["remembrance."]},
+    {"texto": "Now here's how to use me every day.", "cena": "frase", "frase": "How to use me every day", "enfase": ["every"]},
+    {"texto": "Studying or working? Crush one of my sprigs and smell it before you start.", "cena": "exemplo", "local": "secretaria", "rotulo": "At your desk", "enfase": ["Crush"], "secao": "In real life"},
+    {"texto": "Writing your to-do list? Keep me close while you plan the day.", "cena": "exemplo", "local": "sala", "rotulo": "Morning planning", "enfase": ["to-do"]},
+    {"texto": "Cooking? Rub my needles between your fingers and let my scent fill the kitchen.", "cena": "exemplo", "local": "cozinha", "rotulo": "Dinner time", "enfase": ["Rub"]},
+    {"texto": "Grow me on your sunniest windowsill, and let my soil dry out between waterings.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["sunniest"]},
+    {"texto": "But I'm not a magic pill. I give you a small boost, not a new brain.", "cena": "mito", "mito": "Rosemary fixes a bad memory", "facto": "A small boost, not magic", "enfase": ["small"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Grow me in the sun, crush a sprig, and breathe me in before you focus.", "cena": "lista", "itens": ["Grow me in the sun", "Crush a sprig", "Breathe in before you focus"], "enfase": ["crush"]},
+    {"texto": "Send this to someone with exams coming up. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}

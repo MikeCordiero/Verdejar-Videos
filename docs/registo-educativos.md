@@ -9,3 +9,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-15 | basil-add-it-last | comida | erro | 119 | narrador | You've been cooking basil wrong your whole life! |
 | 2026-12-15 | peppermint-calms-your-belly | corpo | confissao | 139 | planta | Bloated after dinner? I can calm your belly! |
 | 2026-12-16 | parsley-more-than-a-garnish | comida | contraintuitivo | 177 | narrador | Your garnish has more vitamin C than an orange! |
+| 2026-12-17 | rosemary-helps-you-remember | mente | segredo | 195 | planta | I have a memory secret Shakespeare already knew! |
