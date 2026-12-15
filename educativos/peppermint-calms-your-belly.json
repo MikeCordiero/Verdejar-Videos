@@ -1,0 +1,95 @@
+{
+  "tipo": "educativo",
+  "endereco": "peppermint-calms-your-belly",
+  "data": "2026-12-15",
+  "tema": "corpo",
+  "titulo": "Peppermint and your belly",
+  "capa": {
+    "texto": "Mint calms your belly",
+    "destaque": "belly"
+  },
+  "padrao": "confissao",
+  "voz": "bf_isabella",
+  "fala": "planta",
+  "planta": {
+    "nome": "Peppermint",
+    "forma": "folhas"
+  },
+  "legenda": "Peppermint leaves are full of menthol, which relaxes the muscles of the gut. That's why a warm cup after a heavy meal can ease cramps and bloating.\n\nSteep a handful of fresh leaves for five minutes. One warning: mint also relaxes the valve at the top of the stomach, so if you get heartburn, it can make it worse.",
+  "beats": [
+    {
+      "texto": "Bloated after dinner? I can calm your belly!",
+      "cena": "planta",
+      "enfase": ["belly!"],
+      "choque": true
+    },
+    {
+      "texto": "I'm peppermint, and my leaves are full of menthol.",
+      "cena": "molecula",
+      "rotulo": "Menthol",
+      "enfase": ["menthol."],
+      "secao": "Why it works"
+    },
+    {
+      "texto": "My menthol relaxes the muscles in your gut, so the cramps let go.",
+      "cena": "corpo",
+      "orgao": "intestino",
+      "enfase": ["relaxes"]
+    },
+    {
+      "texto": "Tense muscles squeeze and trap the gas. Relaxed ones let it pass.",
+      "cena": "antes-depois",
+      "antes": "Tight and crampy",
+      "depois": "Relaxed and calm",
+      "enfase": ["pass."]
+    },
+    {
+      "texto": "But careful: I also relax the valve on top of your stomach. With heartburn, I make it worse.",
+      "cena": "mito",
+      "mito": "Mint helps heartburn",
+      "facto": "It can make it worse",
+      "enfase": ["heartburn,"]
+    },
+    {
+      "texto": "After a big dinner, steep a handful of my leaves in hot water.",
+      "cena": "exemplo",
+      "local": "cozinha",
+      "rotulo": "After a big dinner",
+      "enfase": ["steep"],
+      "secao": "In real life"
+    },
+    {
+      "texto": "Stressed at your desk, with a knot in your belly? Sip me slowly, warm.",
+      "cena": "exemplo",
+      "local": "secretaria",
+      "rotulo": "Busy afternoon",
+      "enfase": ["slowly,"]
+    },
+    {
+      "texto": "Keep me in a pot by the window. I grow fast, so pick me often.",
+      "cena": "exemplo",
+      "local": "janela",
+      "rotulo": "Grow your own",
+      "enfase": ["often."]
+    },
+    {
+      "texto": "Five minutes in the cup is enough to pull my menthol out.",
+      "cena": "numero",
+      "numero": "5 min",
+      "rotulo": "In hot water",
+      "enfase": ["Five"]
+    },
+    {
+      "texto": "So: drink me after big meals, skip me with heartburn, and grow your own.",
+      "cena": "lista",
+      "itens": ["Tea after big meals", "Skip it with heartburn", "Grow a pot at home"],
+      "enfase": ["drink"],
+      "secao": "Try this"
+    },
+    {
+      "texto": "Save this for your next big dinner. And follow for more!",
+      "cena": "fim",
+      "enfase": ["Save", "follow"]
+    }
+  ]
+}

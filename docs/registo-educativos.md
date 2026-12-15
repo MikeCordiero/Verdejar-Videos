@@ -7,3 +7,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 |---|---|---|---|---|---|---|
 | 2026-12-13 | lavender-calms-your-brain | mente | corpo | 45 | narrador | Smell this flower, and your brain slows down! |
 | 2026-12-15 | basil-add-it-last | comida | erro | 119 | narrador | You've been cooking basil wrong your whole life! |
+| 2026-12-15 | peppermint-calms-your-belly | corpo | confissao | 139 | planta | Bloated after dinner? I can calm your belly! |

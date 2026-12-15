@@ -4,8 +4,7 @@
 # docs/agente-educativo.md); cada um tem a "data" em que sai. Um push só valida os planos novos.
 # Todos os dias às 21:30 de Portugal este fluxo pega no plano dessa data (ou, se um dia falhou, no
 # mais antigo por publicar), gera a voz, renderiza o MP4, põe-no numa release «edu-<endereco>» e
-# publica o Reel no Instagram com a legenda do plano (sem app nem hashtags). Nunca mais de um
-# por dia.
+# publica o Reel no Instagram com a legenda do plano (sem app nem hashtags). Um por execução.
 #
 # À mão (Actions → educativos → Run workflow): faz e publica já o vídeo de um endereço.
 name: educativos
@@ -93,9 +92,7 @@ jobs:
               .map((l) => l.split("\t"));
             const feitos = new Set(pub.map(([t]) => t.slice(4)));
             const hoje = process.env.HOJE;
-            // Já saiu um hoje (à mão ou noutra execução)? Então nada.
-            const lisboa = (iso) => new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Lisbon" });
-            if (pub.some(([, d]) => d && lisboa(d) === hoje)) process.exit(0);
+            // Um vídeo publicado à mão (Run workflow) não conta: a das 21:30 sai na mesma.
             const planos = fs.readdirSync("educativos").filter((f) => f.endsWith(".json")).map((f) => {
               const p = JSON.parse(fs.readFileSync("educativos/" + f, "utf8"));
               return { e: f.slice(0, -5), data: p.data || "" };
