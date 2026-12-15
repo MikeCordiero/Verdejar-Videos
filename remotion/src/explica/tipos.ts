@@ -10,6 +10,8 @@ export type BeatEdu = {
   barras?: Barra[]; eixo?: string;  // grafico
   antes?: string; depois?: string;  // antes-depois
   itens?: string[];           // prato / lista
+  local?: string;             // exemplo: secretaria | cama | cozinha | janela | banho | rua | sala
+  secao?: string;             // a etiqueta da secção, a partir desta fala («Why it works»)
   frase?: string;             // frase: o texto grande (por omissão, a própria fala)
   mito?: string; facto?: string;    // mito
   numero?: string;          // numero: «20 min», «2x»

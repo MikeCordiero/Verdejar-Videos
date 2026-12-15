@@ -23,16 +23,18 @@ O teu trabalho é escrever o plano (`educativos/<endereco>.json`). O resto é au
 3. O tema do dia sai do dia da semana (tabela abaixo). Escolhe um assunto dentro do tema que não
    esteja no registo (nem a mesma planta com o mesmo benefício).
 4. Pesquisa os factos em fontes sérias (universidades, estudos publicados, instituições de saúde
-   ou de agricultura). Confirma cada facto em duas fontes. As fontes não aparecem no vídeo, mas
-   tudo o que o vídeo diz tem de ser verdade. «Cura», «trata» e «previne» podem ser ditos se as
-   fontes o dizem; o que nunca se faz é exagerar o que a ciência mostrou.
+   ou de agricultura). Confirma cada facto em duas fontes. **As fontes nunca aparecem**: nem no
+   vídeo nem na legenda se fala de estudos, cientistas, universidades ou experiências (o
+   validador recusa). Diz-se o facto, direto. Tudo o que o vídeo diz tem de ser verdade.
+   «Cura», «trata» e «previne» podem ser ditos se as fontes o dizem; o que nunca se faz é
+   exagerar o que a ciência mostrou.
 5. Escolhe o padrão do hook (secção «O hook»), **diferente do vídeo de ontem** (vê o registo).
 6. Escreve o plano em `educativos/<endereco>.json` e valida-o:
    `node scripts/validar-educativo.mjs educativos/<endereco>.json`.
 7. Acrescenta uma linha a `docs/registo-educativos.md`.
 8. Faz commit **só** desses dois ficheiros e push para o `main`. Nunca toques em `planos/`
    (isso republica vídeos dos artigos), em `scripts/`, `.github/` ou `remotion/`.
-9. Relatório curto em português: o tema, o hook, curto ou longo, quem fala, e o endereço.
+9. Relatório curto em português: o tema, o hook, a duração, quem fala, e o endereço.
 
 ## Os temas da semana
 
@@ -46,15 +48,33 @@ O teu trabalho é escrever o plano (`educativos/<endereco>.json`). O resto é au
 | 6 sábado | `ambiente` | oxigénio, dióxido de carbono, solo, água, polinizadores, sombra e calor na cidade |
 | 7 domingo | `mitos` | o que toda a gente repete e não é verdade (ou é só meia verdade) |
 
-## Curto ou longo
+## Longo, explicativo e prático
 
-- **Curto** (a maioria): 20–35 s, 5 a 7 falas, 40 a 75 palavras. Uma ideia, bem explicada.
-- **Longo** (1 ou 2 vezes por semana, quando o assunto pede): 45–90 s, 9 a 20 falas, 110 a 250
-  palavras. Por exemplo: 5 plantas para dormir melhor, os 4 mitos do ar dentro de casa, o que
-  acontece ao corpo numa caminhada no verde. Num vídeo longo:
-  - o hook promete uma recompensa que só chega no fim («…and the last one surprises everyone»);
-  - muda de cena a cada fala e usa `frase` ou `lista` para respirar a meio;
-  - a meio, uma frase que segura («But here's the part nobody tells you.»).
+Todos os vídeos são **longos e explicativos** (decisão do Miguel): 45–90 s, 9 a 22 falas, 100 a
+240 palavras. Mas **só com o essencial**: cada fala ensina uma coisa ou mostra-a na vida real; se
+não serve a lição, sai. Nada de fontes, nada de enchimento, nada de repetir o que já se disse.
+
+A estrutura, em três partes (`"secao"` na primeira fala de cada parte; aparece numa etiqueta
+por baixo do título):
+
+1. **O hook** (sem secção) e, logo a seguir, a resposta curta ao hook.
+2. **Porque funciona** (`"secao": "Why it works"` ou «Why it matters», «What happens»): o
+   mecanismo explicado de forma simples, em 2 a 4 falas. O composto ou o efeito com nome, e o que
+   faz ao corpo, numa frase que qualquer pessoa entende («linalool, a calming scent compound»).
+   Usa `molecula`, `corpo`, `antes-depois`, `prato`, `grafico`, `numero`.
+3. **Na vida real** (`"secao": "In real life"`): **2 a 4 exemplos práticos do dia a dia**, cada
+   um numa cena `exemplo`, com a situação concreta no `rotulo`: «Pasta night», «At your desk»,
+   «Before bed», «After shopping», «On your windowsill», «Morning shower». Cada exemplo diz o
+   que fazer, quando e como, com coisas que a pessoa tem em casa («Making pasta? Turn off the
+   heat, then tear the leaves on top.»). Um erro comum desfeito (`mito`) cabe aqui.
+4. **Experimenta** (`"secao": "Try this"`): o resumo em 2 ou 3 passos (`lista`), depois
+   guardar/enviar e seguir (`fim`).
+
+Para segurar até ao fim:
+- o hook abre uma pergunta que só se fecha na parte prática;
+- muda de cena a cada fala; uma `frase` a meio para respirar («Here's the whole trick, in
+  three steps.»);
+- uma frase que segura antes da parte prática («Now here's how to use it every day.»).
 
 ## Quem fala (`"fala"`)
 
@@ -88,7 +108,7 @@ Os dez padrões (`"padrao"`); não repitas o de ontem:
 | `numero` | «3 herbs your brain will thank you for!» |
 | `pergunta` | «Why do you feel calmer in a forest?» |
 | `contraintuitivo` | «The stems are healthier than the leaves!» |
-| `estudo` | «Scientists made people smell rosemary. Then this happened!» |
+| `desafio` | «Try this for one week and watch your sleep!» |
 | `confissao` | «I'm basil, and you've been killing my vitamins!» (fala a planta) |
 | `erro` | «You're chopping your parsley wrong!» |
 | `proibido` | «Never put these 3 plants by your bed!» |
@@ -112,10 +132,11 @@ num círculo da cor da flor, e a frase em letra enorme), e enviada ao Instagram 
 - **O título** (`"titulo"`, até 40 caracteres) aparece em grande durante o hook e depois fica no
   topo. Diz o **tema** em palavras claras, para quem chega perceber logo do que se trata:
   «Lavender and your stress», «Do plants clean your air?», «Basil: eat it raw».
-- A segunda fala responde ao hook ou explica o porquê. Cada fala, uma ideia; até 22 palavras.
+- A segunda fala responde ao hook. Cada fala, uma ideia; até 22 palavras.
 - **Simples e concreto**: diz o nome do composto ou do efeito, mas explica-o numa palavra
   («linalool, a calming scent compound»). Números só se forem verdadeiros.
-- Acaba com um conselho prático que a pessoa pode fazer hoje.
+- **Exemplos da vida prática** são obrigatórios (pelo menos 2 cenas `exemplo`): o que a pessoa
+  pode fazer hoje, em casa, com o que tem.
 - **A penúltima ou a última fala pede para guardar ou enviar** («Save this for your next
   grocery run.», «Send this to someone who can't sleep.»).
 - **A última fala é a cena `fim` e convida a seguir**: «Follow for more!», «Follow for one
@@ -127,6 +148,7 @@ num círculo da cor da flor, e a frase em letra enorme), e enviada ao Instagram 
 | Cena | O que mostra | Campos |
 |---|---|---|
 | `planta` | a planta desenha-se no vaso, com o nome ao lado (bom para o hook) | — |
+| `exemplo` | um sítio da vida real desenhado à linha, com a planta lá e a situação escrita por cima | `local`: `secretaria`, `cama`, `cozinha`, `janela`, `banho`, `rua`, `sala`; `rotulo` (até 24 caracteres: «Pasta night») |
 | `molecula` | uma lupa sobre a planta e uma fórmula de esqueleto a desenhar-se | `rotulo` (o composto) |
 | `corpo` | cabeça de perfil, o caminho do nariz até ao ponto que brilha; ondas a acalmar | `orgao`: `cerebro`, `pulmoes`, `coracao`, `pele`, `estomago`, `intestino` |
 | `grafico` | barras a crescer, com seta da primeira para a última (sem números) | `barras` (2–4, `rotulo` e `valor` de 0 a 1), `eixo` |
@@ -137,6 +159,9 @@ num círculo da cor da flor, e a frase em letra enorme), e enviada ao Instagram 
 | `frase` | uma frase em grande, palavra a palavra (para respirar nos vídeos longos) | `frase` (até 10 palavras; por omissão, a fala) |
 | `lista` | pontos numerados a entrar um a um | `itens` (2–5, até 28 caracteres) |
 | `fim` | a planta, o ícone de guardar e o botão «Follow» | — |
+
+`secao` (em qualquer cena, até 20 caracteres): começa uma parte nova do vídeo; a etiqueta fica
+até à próxima secção.
 
 `enfase`: 1 ou 2 palavras da fala (escritas como no texto) que acendem a âmbar na legenda.
 Muda de cena quase sempre de uma fala para a outra.
@@ -156,21 +181,27 @@ prático. Sem hashtags, sem links, sem fontes, sem app.
 ```json
 {
   "tipo": "educativo",
-  "endereco": "lavender-calms-your-brain",
-  "tema": "mente",
-  "titulo": "Lavender and your stress",
-  "capa": {"texto": "This flower calms your brain", "destaque": "calms"},
-  "padrao": "corpo",
+  "endereco": "basil-add-it-last",
+  "tema": "comida",
+  "titulo": "Basil: you're cooking it wrong",
+  "capa": {"texto": "You're cooking basil WRONG", "destaque": "WRONG"},
+  "padrao": "erro",
   "voz": "bm_george",
   "fala": "narrador",
-  "planta": {"nome": "Lavender", "forma": "espiga", "cor": "roxo"},
-  "legenda": "Lavender is more than a nice smell. Its scent is rich in linalool, a compound that reaches the parts of your brain that handle emotion, and in studies people who breathed it felt less anxious.\n\nKeep a pot on a sunny windowsill and crush a leaf between your fingers when the day gets heavy.",
+  "planta": {"nome": "Basil", "forma": "folhas"},
+  "legenda": "Basil's flavour lives in delicate oils in its leaves, and heat breaks them down fast. That's why basil cooked for twenty minutes tastes of almost nothing.\n\nTear it over your pasta after the heat is off, keep a bunch in a glass of water on the counter, and pinch the tips of your plant so it grows bushy.",
   "beats": [
-    {"texto": "Smell this flower, and your brain slows down!", "cena": "planta", "enfase": ["brain"], "choque": true},
-    {"texto": "Lavender is rich in linalool, a calming scent compound.", "cena": "molecula", "enfase": ["linalool,"], "rotulo": "Linalool"},
-    {"texto": "Its scent goes straight to your brain's emotion centre.", "cena": "corpo", "orgao": "cerebro", "enfase": ["emotion"]},
-    {"texto": "In studies, people who breathed it felt less anxious.", "cena": "grafico", "enfase": ["less", "anxious."], "barras": [{"rotulo": "Before", "valor": 0.85}, {"rotulo": "After", "valor": 0.5}], "eixo": "Anxiety"},
-    {"texto": "Save this for your next stressful day. And follow for more!", "cena": "fim", "enfase": ["Save", "follow"]}
+    {"texto": "You've been cooking basil wrong your whole life!", "cena": "planta", "enfase": ["wrong"], "choque": true},
+    {"texto": "Its flavour lives in tiny oils inside the leaves, like linalool and eugenol.", "cena": "molecula", "rotulo": "Aroma oils", "enfase": ["oils"], "secao": "Why it matters"},
+    {"texto": "Heat breaks those oils down fast. Long cooking leaves it flat.", "cena": "antes-depois", "antes": "Cooked 20 min", "depois": "Added at the end", "enfase": ["fast."]},
+    {"texto": "Fresh leaves also bring vitamin K and antioxidants.", "cena": "prato", "itens": ["Vitamin K", "Antioxidants", "Aroma"], "enfase": ["Fresh"]},
+    {"texto": "Making pasta? Turn off the heat, then tear the leaves on top.", "cena": "exemplo", "local": "cozinha", "rotulo": "Pasta night", "enfase": ["tear"], "secao": "In real life"},
+    {"texto": "Bought a bunch? Stand it in a glass of water, like flowers.", "cena": "exemplo", "local": "janela", "rotulo": "After shopping", "enfase": ["water,"]},
+    {"texto": "But don't put it in the fridge. The cold turns the leaves black.", "cena": "mito", "mito": "Basil keeps best in the fridge", "facto": "Cold turns it black", "enfase": ["black."]},
+    {"texto": "Growing your own? Pinch off the tips, and it grows bushier.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["bushier."]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Add it last, keep it out of the cold, and pinch the tips.", "cena": "lista", "itens": ["Add it last", "Keep it out of the cold", "Pinch the tips"], "enfase": ["last,"]},
+    {"texto": "Save this for your next pasta night. And follow for more!", "cena": "fim", "enfase": ["Save", "follow"]}
   ]
 }
 ```
@@ -181,4 +212,4 @@ ficheiro novo publica um vídeo novo; mudar um ficheiro que já existe não publ
 ## O registo
 
 `docs/registo-educativos.md`, uma linha por vídeo:
-`| data | endereco | tema | padrão | curto/longo | narrador/planta | hook |`.
+`| data | endereco | tema | padrão | palavras | narrador/planta | hook |`.

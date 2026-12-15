@@ -313,7 +313,58 @@ const CenaLista: Cena = ({ b, u }) => {
   );
 };
 
-const CENAS: Record<string, Cena> = { frase: CenaFrase, lista: CenaLista,  planta: CenaPlanta, molecula: CenaMolecula, corpo: CenaCorpo, grafico: CenaGrafico, mito: CenaMito, numero: CenaNumero, 'antes-depois': CenaAntesDepois, prato: CenaPrato, fim: CenaFim };
+/* exemplo da vida prática: um sítio da casa (ou da rua), desenhado à linha, com a planta lá */
+const SITIOS: Record<string, { linhas: string[]; planta: [number, number, number]; extra?: (u: number, t: number) => React.ReactNode }> = {
+  secretaria: {
+    linhas: ['M120 1110 L960 1110', 'M170 1110 L170 1330 M910 1110 L910 1330', 'M400 820 L700 820 L700 1020 L400 1020 Z', 'M360 1020 L740 1020 L770 1060 L330 1060 Z', 'M790 1010 L870 1010 L862 1100 L798 1100 Z M870 1030 Q905 1045 868 1075'],
+    planta: [240, 1105, 0.3],
+    extra: (u, t) => [0, 1].map((i) => <path key={i} d={`M${815 + i * 25} ${990 - ((t * 30 + i * 20) % 50)} q8 -12 0 -24`} stroke={C.linha} strokeWidth={4} fill="none" opacity={0.5 * prog(u, 1, 0.5)} />),
+  },
+  cama: {
+    linhas: ['M130 1250 L130 860 Q130 820 170 820 L720 820 Q760 820 760 860 L760 1250', 'M130 1040 L760 1040 M130 1250 L760 1250', 'M180 1040 Q230 960 330 970 Q380 1000 360 1040', 'M360 1040 Q480 1000 560 1040 Q650 1080 760 1040', 'M820 1080 L980 1080 L980 1250 L820 1250 Z'],
+    planta: [900, 1075, 0.24],
+    extra: (u) => <path d="M880 620 A70 70 0 1 0 950 720 A55 55 0 1 1 880 620 Z" fill={C.ambar} opacity={prog(u, 0.6, 0.5)} />,
+  },
+  cozinha: {
+    linhas: ['M100 1100 L980 1100', 'M120 1100 L120 1340 L960 1340 L960 1100 M400 1100 L400 1340 M680 1100 L680 1340', 'M180 1020 L380 1020 L370 1100 L190 1100 Z', 'M160 1020 L400 1020', 'M470 1060 L640 1060 L630 1100 L480 1100 Z'],
+    planta: [800, 1095, 0.38],
+    extra: (u, t) => [0, 1, 2].map((i) => <path key={i} d={`M${230 + i * 50} ${1000 - ((t * 40 + i * 25) % 70)} q12 -15 0 -30 q-12 -15 0 -30`} stroke={C.linha} strokeWidth={4} fill="none" opacity={0.5 * prog(u, 1, 0.5)} />),
+  },
+  janela: {
+    linhas: ['M270 560 L810 560 L810 1040 L270 1040 Z', 'M540 560 L540 1040 M270 800 L810 800', 'M230 1040 L850 1040 L850 1075 L230 1075 Z'],
+    planta: [540, 1040, 0.4],
+    extra: (u, t) => <g opacity={prog(u, 0.6, 0.5)}><circle cx={700} cy={660} r={46} fill={C.ambar} />{Array.from({ length: 8 }, (_, i) => <path key={i} d="M0 -64 L0 -84" stroke={C.ambar} strokeWidth={6} strokeLinecap="round" transform={`translate(700 660) rotate(${i * 45 + t * 10})`} />)}</g>,
+  },
+  banho: {
+    linhas: ['M140 1000 L940 1000', 'M170 1000 L170 1100 Q170 1230 320 1230 L760 1230 Q910 1230 910 1100 L910 1000', 'M240 1230 L220 1290 M840 1230 L860 1290', 'M820 1000 L820 760 Q820 700 760 700 L720 700'],
+    planta: [270, 995, 0.26],
+    extra: (u, t) => [0, 1, 2].map((i) => <path key={i} d={`M${470 + i * 70} ${960 - ((t * 35 + i * 30) % 120)} q16 -20 0 -40 q-16 -20 0 -40`} stroke={C.linha} strokeWidth={5} fill="none" opacity={0.45 * prog(u, 0.8, 0.5)} />),
+  },
+  rua: {
+    linhas: ['M60 1200 L1020 1200', 'M380 1200 Q500 1000 520 760 M700 1200 Q600 1000 560 760', 'M200 1200 L200 980', 'M880 1200 L880 950', 'M700 1120 L860 1120 M720 1120 L720 1200 M840 1120 L840 1200'],
+    planta: [430, 1195, 0.22],
+    extra: (u) => <g opacity={prog(u, 0.5, 0.6)}><circle cx={200} cy={900} r={110} fill={C.folha} fillOpacity={0.5} stroke={C.menta} strokeWidth={5} /><circle cx={880} cy={860} r={130} fill={C.folha} fillOpacity={0.5} stroke={C.menta} strokeWidth={5} /></g>,
+  },
+  sala: {
+    linhas: ['M150 1240 L150 1020 Q150 980 190 980 L690 980 Q730 980 730 1020 L730 1240 Z', 'M150 1100 L730 1100', 'M200 1240 L200 1290 M680 1240 L680 1290', 'M900 1240 L900 860 M840 860 L960 860 L930 780 L870 780 Z', 'M820 1240 L980 1240'],
+    planta: [430, 975, 0.26],
+    extra: (u) => <ellipse cx={900} cy={880} rx={140} ry={60} fill={C.ambar} opacity={0.15 * prog(u, 0.8, 0.5)} />,
+  },
+};
+const CenaExemplo: Cena = ({ b, u, t, planta }) => {
+  const s = SITIOS[b.local ?? 'sala'] ?? SITIOS.sala;
+  const [px, py, ps] = s.planta;
+  return (
+    <g>
+      {b.rotulo && <text x={540} y={500} textAnchor="middle" fontFamily="Fraunces" fontStyle="italic" fontWeight={600} fontSize={72} fill={C.ambar} opacity={prog(u, 0, 0.4)}>{b.rotulo}</text>}
+      {s.linhas.map((d, i) => <Traco key={i} d={d} k={prog(u, 0.1 + i * 0.12, 0.6)} w={6} />)}
+      {s.extra?.(u, t)}
+      <g transform={`translate(${px} ${py}) scale(${ps})`} opacity={prog(u, 0.5, 0.4)}><Planta p={planta} u={u - 0.3} t={t} /></g>
+    </g>
+  );
+};
+
+const CENAS: Record<string, Cena> = { exemplo: CenaExemplo, frase: CenaFrase, lista: CenaLista,  planta: CenaPlanta, molecula: CenaMolecula, corpo: CenaCorpo, grafico: CenaGrafico, mito: CenaMito, numero: CenaNumero, 'antes-depois': CenaAntesDepois, prato: CenaPrato, fim: CenaFim };
 
 /* ---------- legendas: até 4 palavras, a palavra dita acende ---------- */
 type Grupo = { ws: [string, number][]; enf: Set<string>; t: number; fim: number };
@@ -398,6 +449,17 @@ export const Explica: React.FC<PropsEdu> = ({ plano, audio }) => {
         {plano.titulo}
         <div style={{ height: interpolate(sobe, [0, 1], [8, 5]), width: `${interpolate(prog(t, 0.4, 0.8), [0, 1], [0, 34])}%`, background: C.menta, margin: `${interpolate(sobe, [0, 1], [26, 14])}px auto 0`, borderRadius: 4 }} />
       </div>
+      {(() => {
+        // a secção do vídeo (para os vídeos longos: «Why it works», «In real life», «Try this»)
+        let j = i; while (j > 0 && !B[j].secao) j--;
+        const sec = B[j].secao; if (!sec) return null;
+        const k = mola(t, B[j].t0 - 0.1, 0.35);
+        return (
+          <div style={{ position: 'absolute', top: 205, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: Math.min(1, k * 2) * sobe }}>
+            <div style={{ fontFamily: 'Inter', fontWeight: 700, fontSize: 34, letterSpacing: 5, color: C.fundo, background: C.menta, padding: '8px 24px', borderRadius: 40, scale: `${0.8 + 0.2 * k}` }}>{sec.toUpperCase()}</div>
+          </div>
+        );
+      })()}
       {g && <Legenda g={g} t={t} />}
       <AbsoluteFill style={{ background: 'radial-gradient(140% 100% at 50% 45%, transparent 60%, rgba(0,0,0,.35) 100%)' }} />
       {audio && <Audio src={staticFile(audio)} />}

@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 
 const TEMAS = ['mente', 'corpo', 'comida', 'pele', 'ambiente', 'mitos'];
-const CENAS = ['planta', 'molecula', 'corpo', 'grafico', 'mito', 'numero', 'antes-depois', 'prato', 'frase', 'lista', 'fim'];
+const CENAS = ['exemplo', 'planta', 'molecula', 'corpo', 'grafico', 'mito', 'numero', 'antes-depois', 'prato', 'frase', 'lista', 'fim'];
+const LOCAIS = ['secretaria', 'cama', 'cozinha', 'janela', 'banho', 'rua', 'sala'];
 const ORGAOS = ['cerebro', 'pulmoes', 'coracao', 'pele', 'estomago', 'intestino'];
 const FORMAS = ['espiga', 'folhas', 'erva', 'suculenta', 'flor'];
 const CORES = ['roxo', 'rosa', 'branco', 'amarelo', 'laranja', 'vermelho', 'azul'];
@@ -34,11 +35,15 @@ export function validar(p, ficheiro) {
   ok(typeof p.legenda === 'string' && p.legenda.length >= 40 && p.legenda.length <= 1500, 'legenda: 40 a 1500 caracteres');
   ok(!/#/.test(p.legenda || ''), 'legenda: sem hashtags');
   const B = Array.isArray(p.beats) ? p.beats : [];
-  ok(B.length >= 4 && B.length <= 30, 'beats: 4 a 30 falas');
+  // vídeos longos e explicativos (decisão do Miguel, dezembro de 2026): 45 a 90 s
+  ok(B.length >= 9 && B.length <= 22, 'beats: 9 a 22 falas (vídeo longo e explicativo)');
   const n = B.reduce((s, b) => s + palavras(b.texto).length, 0);
-  ok(n >= 25 && n <= 300, `entre 25 e 300 palavras faladas (tem ${n})`);
+  ok(n >= 100 && n <= 240, `entre 100 e 240 palavras faladas, para 45–90 s (tem ${n})`);
+  ok(B.filter((b) => b.cena === 'exemplo').length >= 2, 'pelo menos 2 exemplos da vida prática (cena "exemplo")');
+  ok(B.some((b) => b.secao), 'divide o vídeo em secções ("secao" na fala onde cada parte começa)');
   const tudo = [p.titulo, p.legenda, ...B.map((b) => b.texto)].join(' ');
   ok(!/\b(verdejar|app)\b/i.test(tudo), 'sem app nem Verdejar: estes vídeos são só a lição');
+  ok(!/\b(stud(y|ies)|scientists?|researchers?|universit(y|ies)|journal|according to|published|experiment)\b/i.test(tudo), 'sem fontes: não se fala de estudos, cientistas, universidades nem experiências; diz-se o facto');
   if (B[0]) {
     ok(palavras(B[0].texto).length <= 9, 'o hook tem no máximo 9 palavras');
     ok(/[?!]$/.test(B[0].texto.trim()), 'o hook acaba em ? ou !');
@@ -64,6 +69,11 @@ export function validar(p, ficheiro) {
     if (b.cena === 'prato') ok(Array.isArray(b.itens) && b.itens.length >= 2 && b.itens.length <= 6, `${q}: prato precisa de 2 a 6 itens`);
     if (b.cena === 'lista') ok(Array.isArray(b.itens) && b.itens.length >= 2 && b.itens.length <= 5 && b.itens.every((x) => x.length <= 28), `${q}: lista precisa de 2 a 5 itens (até 28 caracteres)`);
     if (b.cena === 'corpo' && b.orgao) ok(ORGAOS.includes(b.orgao), `${q}: orgao: um de ${ORGAOS.join(', ')}`);
+    if (b.cena === 'exemplo') {
+      ok(LOCAIS.includes(b.local), `${q}: exemplo precisa de "local": um de ${LOCAIS.join(', ')}`);
+      ok(typeof b.rotulo === 'string' && b.rotulo.length <= 24, `${q}: exemplo precisa de "rotulo" (a situação, até 24 caracteres: «Pasta night»)`);
+    }
+    if (b.secao !== undefined) ok(typeof b.secao === 'string' && b.secao.length <= 20, `${q}: secao até 20 caracteres`);
     if (b.cena === 'frase') ok(palavras(b.frase || b.texto).length <= 10, `${q}: a frase em grande tem até 10 palavras`);
   });
   if (p.fala === 'planta') {
