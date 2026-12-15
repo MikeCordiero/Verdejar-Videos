@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "parsley-more-than-a-garnish",
+  "data": "2026-12-16",
+  "tema": "comida",
+  "titulo": "Parsley: don't leave it on the plate",
+  "capa": {"texto": "Stop leaving parsley on the plate", "destaque": "parsley"},
+  "padrao": "contraintuitivo",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Parsley", "forma": "folhas"},
+  "legenda": "Gram for gram, fresh parsley has more vitamin C than an orange, and a couple of spoonfuls cover a full day of vitamin K. The catch: vitamin C fades with heat and long cooking.\n\nAdd it raw at the end, keep the stems for soups and sauces, and store a bunch upright in a glass of water in the fridge.",
+  "beats": [
+    {"texto": "Your garnish has more vitamin C than an orange!", "cena": "planta", "enfase": ["orange!"], "choque": true},
+    {"texto": "Gram for gram, fresh parsley beats the orange. And almost nobody eats it.", "cena": "grafico", "barras": [{"rotulo": "Orange", "valor": 0.35}, {"rotulo": "Parsley", "valor": 1}], "eixo": "Vitamin C", "enfase": ["beats"]},
+    {"texto": "Vitamin C helps your body heal and fight off germs.", "cena": "prato", "itens": ["Vitamin C", "Vitamin K", "Folate"], "enfase": ["heal"], "secao": "Why it matters"},
+    {"texto": "And parsley is one of the richest sources of vitamin K, which helps your blood clot and keeps bones strong.", "cena": "corpo", "orgao": "coracao", "enfase": ["clot"]},
+    {"texto": "Just two spoonfuls, chopped, give you a full day of vitamin K.", "cena": "numero", "numero": "2", "rotulo": "Spoonfuls a day", "enfase": ["two"]},
+    {"texto": "But vitamin C is fragile. Long cooking in hot water washes it away.", "cena": "antes-depois", "antes": "Boiled in the pot", "depois": "Raw on top", "enfase": ["fragile."]},
+    {"texto": "Now here's how to actually eat it every day.", "cena": "frase", "frase": "How to actually eat it", "enfase": ["eat"]},
+    {"texto": "Making soup or rice? Turn off the heat, then stir in a handful of chopped leaves.", "cena": "exemplo", "local": "cozinha", "rotulo": "Dinner time", "enfase": ["handful"], "secao": "In real life"},
+    {"texto": "Don't throw away the stems. They are full of flavour. Chop them into sauces and stocks.", "cena": "mito", "mito": "Only the leaves are good", "facto": "Stems are full of flavour", "enfase": ["stems."]},
+    {"texto": "Bought a bunch? Trim the ends and stand it in a glass of water in the fridge.", "cena": "exemplo", "local": "cozinha", "rotulo": "After shopping", "enfase": ["glass"]},
+    {"texto": "Growing your own? Pick the outer stems first, and it keeps giving for months.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["outer"]},
+    {"texto": "So: add it raw at the end, use the stems, and keep it in water.", "cena": "lista", "itens": ["Add it raw, at the end", "Use the stems too", "Store it in water"], "enfase": ["raw"], "secao": "Try this"},
+    {"texto": "Send this to someone who always leaves the parsley. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
