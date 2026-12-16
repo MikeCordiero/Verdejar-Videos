@@ -1,0 +1,40 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-potted-bay-tree-in-winter",
+    "titulo": "How to care for a potted bay tree in winter",
+    "planta": "Bay laurel"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Yellow bay tree leaves?",
+  "capa": {"texto": "Your bay tree isn't thirsty", "destaque": "thirsty"},
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "arvore",
+    "vaso": "terracota"
+  },
+  "legenda": "Yellow leaves on a potted bay tree in winter rarely mean thirst. Soggy compost and frozen roots are the real enemies: water sparingly, wrap the pot and keep it out of the wind.",
+  "beats": [
+    {"texto": "Yellow bay tree leaves?! It's not thirst!", "cena": "triste", "lugar": "classico", "enfase": ["not", "thirst!"], "choque": true},
+    {"texto": "Relax! In a pot, winter brings two enemies.", "cena": "calma", "lugar": "varanda", "enfase": ["two"]},
+    {"texto": "Enemy one: soggy compost. Roots rot.", "cena": "afogar", "enfase": ["soggy"]},
+    {"texto": "Check the soil first. Water only when the top is dry.", "cena": "dedo", "enfase": ["first."]},
+    {"texto": "Send this to a friend with a bay tree by the door!", "cena": "dedo", "enfase": ["friend"]},
+    {"texto": "Enemy two: frost reaching the roots through the pot.", "cena": "frio", "enfase": ["frost"]},
+    {"texto": "Wrap the pot and keep it out of the wind.", "cena": "feliz", "enfase": ["Wrap"]},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"capa": {"texto": "My roots are drowning", "destaque": "drowning"}, "beats": [
+    {"texto": "One more soggy week and my roots rot!", "cena": "triste", "lugar": "classico", "enfase": ["rot!"], "choque": true},
+    {"texto": "Relax! I'm not thirsty. Winter brings two enemies.", "cena": "calma", "lugar": "varanda", "enfase": ["two"], "etiqueta": "Not thirsty"},
+    {"texto": "Enemy one: soggy compost. My roots hate wet feet!", "cena": "afogar", "enfase": ["soggy"], "secao": "Enemy 1", "etiqueta": "Soggy compost", "carimbo": "Drowning!"},
+    {"texto": "Check my soil first. Water me only when the top is dry.", "cena": "dedo", "enfase": ["first."], "etiqueta": "Check the soil"},
+    {"texto": "Send this to a friend with a bay tree by the door!", "cena": "dedo", "enfase": ["friend"]},
+    {"texto": "Enemy two: frost reaches my roots through the pot!", "cena": "frio", "enfase": ["frost"], "secao": "Enemy 2", "etiqueta": "Frozen roots", "carimbo": "Freezing!"},
+    {"texto": "Wrap my pot. Keep me out of the wind.", "cena": "feliz", "enfase": ["Wrap"], "etiqueta": "Wrap the pot", "carimbo": "Saved!"},
+    {"texto": "Every balcony is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
