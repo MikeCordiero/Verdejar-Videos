@@ -11,7 +11,11 @@ export const CORES = ['vermelho', 'rosa', 'branco', 'roxo', 'amarelo', 'laranja'
 export const LUGARES = ['classico', 'sala', 'cozinha', 'quarto', 'casa-de-banho', 'escritorio', 'janela', 'varanda'];
 export const PADROES = ['pergunta', 'erro', 'lista', 'ranking', 'antes-depois', 'mito', 'segredo', 'planta-fala'];
 
-export function validar(p, ficheiro = '') {
+// O vídeo clássico (narrador) é o mais longo, ~40 s; o cartoon (a planta fala) é curto e rápido.
+export const LIMITES = { classico: { falas: [8, 14], palavras: [85, 105] }, cartoon: { falas: [5, 12], palavras: [22, 80] } };
+
+// PLANO_ANTIGO=1 (republicar à mão um plano de antes dos 40 s): o clássico com os limites do cartoon.
+export function validar(p, ficheiro = '', lim = process.env.PLANO_ANTIGO ? LIMITES.cartoon : LIMITES.classico) {
   const e = [];
   const ok = (c, msg) => { if (!c) e.push(msg); };
   ok(p && typeof p === 'object', 'o plano não é um objeto JSON');
@@ -35,7 +39,7 @@ export function validar(p, ficheiro = '') {
   ok(!/https?:|www\./i.test(p.legenda || ''), 'a legenda não leva ligações (o Instagram não as abre; a ligação está na bio)');
   if (p.lugar !== undefined) ok(LUGARES.includes(p.lugar), `lugar (o fundo do vídeo) tem de ser um de: ${LUGARES.join(', ')}`);
   const beats = Array.isArray(p.beats) ? p.beats : [];
-  ok(beats.length >= 5 && beats.length <= 12, 'entre 5 e 12 falas (beats)');
+  ok(beats.length >= lim.falas[0] && beats.length <= lim.falas[1], `entre ${lim.falas[0]} e ${lim.falas[1]} falas (beats)`);
   let palavras = 0;
   beats.forEach((b, i) => {
     const onde = `fala ${i + 1}`;
@@ -75,14 +79,15 @@ export function validar(p, ficheiro = '') {
     const nomes = new Set(beats.filter((b) => b.cena === 'item').map((b) => (b.item?.nome || '').toLowerCase()));
     ok(nomes.size >= 2 && nomes.size <= 4, 'uma lista mostra entre 2 e 4 plantas diferentes (cenas "item")');
   }
-  ok(palavras >= 22 && palavras <= 80, `entre 22 e 80 palavras faladas para caber em 15–45 s, com calma (tem ${palavras})`);
+  const seg = lim === LIMITES.classico ? 'cerca de 40 s' : '15–35 s';
+  ok(palavras >= lim.palavras[0] && palavras <= lim.palavras[1], `entre ${lim.palavras[0]} e ${lim.palavras[1]} palavras faladas (${seg}, com calma; tem ${palavras})`);
   if (p.pronuncia !== undefined) ok(typeof p.pronuncia === 'object', 'pronuncia é um objeto {"palavra": "como se diz"}');
   // O segundo vídeo (estilo cartoon): o mesmo artigo, mas é a planta que fala, na primeira pessoa.
   if (p.cartoon !== undefined) {
     const c = p.cartoon || {};
     const cb = Array.isArray(c.beats) ? c.beats : [];
     const { cartoon, ...resto } = p;
-    validar({ ...resto, ...c, beats: cb }).forEach((m) => e.push(`cartoon: ${m}`));
+    validar({ ...resto, ...c, beats: cb }, '', LIMITES.cartoon).forEach((m) => e.push(`cartoon: ${m}`));
     const eu = cb.filter((b) => b.cena !== 'link' && /\b(i|i'm|i'll|i've|me|my|mine)\b/i.test(b.texto || '')).length;
     ok(eu * 2 >= cb.filter((b) => b.cena !== 'link').length, 'cartoon: a planta fala na primeira pessoa («I», «me», «my») em pelo menos metade das falas');
     cb.forEach((b, i) => {

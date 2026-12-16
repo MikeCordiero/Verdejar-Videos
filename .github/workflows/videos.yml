@@ -116,7 +116,8 @@ jobs:
           set -euo pipefail
           for e in $ENDERECOS; do
             echo "::group::$e"
-            node scripts/validar-plano.mjs "planos/$e.json"
+            # À mão pode ser um plano antigo (de antes dos 40 s no clássico): valida com os limites de então.
+            PLANO_ANTIGO=$([ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] && echo 1 || true) node scripts/validar-plano.mjs "planos/$e.json"
             mkdir -p "saida/$e"
             if [ -n "$SO_CARTOON" ]; then
               # Só o cartoon, para um artigo cujo vídeo de sempre já saiu: junta-o à release que existe.
