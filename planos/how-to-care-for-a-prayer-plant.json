@@ -1,0 +1,46 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-prayer-plant",
+    "titulo": "How to care for a prayer plant (Maranta)?",
+    "planta": "Prayer plant"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Your prayer plant in the sun?",
+  "capa": {"texto": "Keep your prayer plant OUT of sun", "destaque": "OUT"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "rosa"
+  },
+  "legenda": "A prayer plant comes down to three things: light, water and dry air. Bright light without direct sun, compost lightly moist, and humid air keep the patterns strong.",
+  "beats": [
+    {"texto": "Stop giving your prayer plant direct sun! Here's why!", "cena": "sol-forte", "enfase": ["Stop", "sun!"], "choque": true},
+    {"texto": "Relax! Its problems come down to three things.", "cena": "calma", "enfase": ["Relax!"]},
+    {"texto": "Direct sun fades and scorches that beautiful pattern.", "cena": "sol-forte", "enfase": ["fades"]},
+    {"texto": "Too little light? It grows leggy.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["leggy."]},
+    {"texto": "Give it bright, filtered light instead.", "cena": "feliz", "lugar": "janela", "enfase": ["filtered"]},
+    {"texto": "Keep the soil moist, never soggy. Check it first.", "cena": "dedo", "enfase": ["never"]},
+    {"texto": "Brown tips? Try rainwater or filtered water.", "cena": "regar", "enfase": ["rainwater"]},
+    {"texto": "And keep it away from the heater. It loves humid air.", "cena": "ar-seco", "lugar": "sala", "enfase": ["humid"]},
+    {"texto": "Every spot is different. There's an app that tells you when.", "cena": "app", "lugar": "janela", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Prayer plant care",
+    "capa": {"texto": "The sun is fading my stripes", "destaque": "fading"},
+    "beats": [
+      {"texto": "Keep me in this sun and my stripes disappear!", "cena": "sol-forte", "enfase": ["stripes", "disappear!"], "choque": true},
+      {"texto": "Don't panic! I need just three things.", "cena": "calma", "enfase": ["three"], "etiqueta": "Light, water, air"},
+      {"texto": "Direct sun fades and scorches my pattern.", "cena": "sol-forte", "enfase": ["scorches"], "etiqueta": "No direct sun", "carimbo": "Too much sun!"},
+      {"texto": "But too little light makes me leggy.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["leggy."], "etiqueta": "Not too dark"},
+      {"texto": "Put me in bright, filtered light instead.", "cena": "feliz", "lugar": "janela", "secao": "The fix", "enfase": ["filtered"], "etiqueta": "Bright and indirect"},
+      {"texto": "Keep my soil moist, never soggy. Check it first!", "cena": "dedo", "enfase": ["never"], "etiqueta": "Check the soil"},
+      {"texto": "Brown tips? Give me rainwater or filtered water.", "cena": "regar", "enfase": ["rainwater"], "etiqueta": "Rain or filtered"},
+      {"texto": "And keep me away from the heater. I love humid air!", "cena": "ar-seco", "lugar": "sala", "enfase": ["humid"], "etiqueta": "Loves humid air", "carimbo": "Humidity lover"},
+      {"texto": "Every spot is different. There's an app that tells you when.", "cena": "app", "lugar": "janela", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

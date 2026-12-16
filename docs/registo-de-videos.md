@@ -71,3 +71,4 @@
 | 2026-12-15 | why-does-a-prayer-plant-close-its-leaves-at-night | sintoma (quarto) | pergunta | Why does your prayer plant fold up at night?! |
 | 2026-12-15 | how-to-care-for-a-potted-lemon-tree-in-winter | erros (sala) | erro | Stop parking your lemon tree next to the radiator! |
 | 2026-12-15 | why-is-my-houseplant-dropping-leaves | sintoma (sala) | lista | Leaves falling off your plant?! 4 likely reasons! |
+| 2026-12-16 | how-to-care-for-a-prayer-plant | erros (janela) | erro | Stop giving your prayer plant direct sun! Here's why! |
