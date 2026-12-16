@@ -1,0 +1,40 @@
+{
+  "artigo": {
+    "endereco": "when-and-how-to-feed-houseplants",
+    "titulo": "When and how to feed houseplants",
+    "planta": "Monstera"
+  },
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Feeding your plants wrong?",
+  "capa": {"texto": "Stop feeding your plants in winter", "destaque": "winter"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "creme"
+  },
+  "legenda": "Plant food is fuel for a growing plant, not medicine. Feed only while it grows, weaker than the label says, and always onto moist compost.",
+  "beats": [
+    {"texto": "The feeding secret your fertiliser label won't tell you!", "cena": "triste", "lugar": "classico", "enfase": ["secret"], "choque": true},
+    {"texto": "Relax! Your plant needs less than you think.", "cena": "calma", "lugar": "sala", "enfase": ["less"]},
+    {"texto": "Labels are written for outdoor plants. Use half strength, or less.", "cena": "copo", "enfase": ["half"]},
+    {"texto": "And only feed while it's growing, in spring and summer.", "cena": "feliz", "lugar": "janela", "enfase": ["growing,"]},
+    {"texto": "In winter it's resting. Hold off until new shoots appear.", "cena": "frio", "enfase": ["resting."]},
+    {"texto": "Always feed onto moist soil. Never dry.", "cena": "dedo", "seco": false, "enfase": ["moist"]},
+    {"texto": "Brown tips and a white crust? Flush it with plain water.", "cena": "regar", "lugar": "sala", "enfase": ["crust?"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {"capa": {"texto": "Too much food is burning me", "destaque": "burning"}, "beats": [
+    {"texto": "One more winter feed and my roots burn!", "cena": "triste", "lugar": "classico", "enfase": ["burn!"], "choque": true},
+    {"texto": "Relax! I just need less food than you think.", "cena": "calma", "lugar": "sala", "enfase": ["less"], "etiqueta": "Less is more"},
+    {"texto": "That label is written for outdoor plants. Give me half strength.", "cena": "copo", "enfase": ["half"], "secao": "How much", "etiqueta": "Half strength", "carimbo": "Weaker!"},
+    {"texto": "Feed me while I'm growing, in spring and summer.", "cena": "feliz", "lugar": "janela", "enfase": ["growing,"], "secao": "When", "etiqueta": "Spring and summer"},
+    {"texto": "In winter I'm resting. Wait for my new shoots.", "cena": "frio", "enfase": ["resting."], "etiqueta": "Rest in winter"},
+    {"texto": "Always feed me onto moist soil. Never dry!", "cena": "dedo", "seco": false, "enfase": ["moist"], "secao": "How", "etiqueta": "Moist soil first"},
+    {"texto": "Brown tips and a white crust? Flush me with plain water.", "cena": "regar", "lugar": "sala", "enfase": ["crust?"], "etiqueta": "Flush the salts", "carimbo": "Saved!"},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ]}
+}
