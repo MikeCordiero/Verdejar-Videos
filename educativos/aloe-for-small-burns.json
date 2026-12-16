@@ -1,0 +1,31 @@
+{
+  "tipo": "educativo",
+  "endereco": "aloe-for-small-burns",
+  "data": "2026-12-18",
+  "tema": "pele",
+  "titulo": "Aloe: burns yes, sunscreen no",
+  "capa": {"texto": "I'm NOT your sunscreen", "destaque": "NOT"},
+  "padrao": "confissao",
+  "voz": "bf_isabella",
+  "fala": "planta",
+  "planta": {"nome": "Aloe vera", "forma": "suculenta", "cor": "laranja"},
+  "legenda": "The clear gel inside an aloe leaf can help small first- and second-degree burns heal faster and hurt less. But it doesn't block the sun, and there isn't enough proof that it heals sunburn.\n\nCool a small kitchen burn under running water first, then use fresh gel from your own plant. Test a little on your arm before the first time, and wear sunscreen outside.",
+  "beats": [
+    {"texto": "I'm aloe, and I'm not your sunscreen!", "cena": "planta", "enfase": ["not", "sunscreen!"], "choque": true},
+    {"texto": "But keep me close. I'm good at something else: small burns.", "cena": "planta", "enfase": ["burns."]},
+    {"texto": "My thick leaves are full of a clear gel. It's almost all water.", "cena": "molecula", "rotulo": "Aloe gel", "enfase": ["clear"], "secao": "Why it works"},
+    {"texto": "It also holds sugars like acemannan, which help skin repair itself.", "cena": "molecula", "rotulo": "Acemannan", "enfase": ["repair"]},
+    {"texto": "On a small burn, my gel can help it heal faster and hurt less.", "cena": "antes-depois", "antes": "Burn left alone", "depois": "Burn with aloe gel", "enfase": ["faster"]},
+    {"texto": "But I don't block the sun. And on sunburn, the proof is thin.", "cena": "mito", "mito": "Aloe protects you from the sun", "facto": "It doesn't block UV", "enfase": ["block"]},
+    {"texto": "Now here's how to use me at home.", "cena": "frase", "frase": "How to use me at home", "enfase": ["home."]},
+    {"texto": "Touched a hot pan? Cool it under running water for twenty minutes first.", "cena": "exemplo", "local": "cozinha", "rotulo": "Hot pan", "enfase": ["water"], "secao": "In real life"},
+    {"texto": "Then cut one of my outer leaves and let the yellow sap drain away.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["yellow"]},
+    {"texto": "Spread the clear gel on the burn. Leftovers keep in the fridge for a few days.", "cena": "exemplo", "local": "cozinha", "rotulo": "After cooking", "enfase": ["clear"]},
+    {"texto": "First time? Try a little on your arm. A few people get a rash.", "cena": "exemplo", "local": "banho", "rotulo": "Patch test", "enfase": ["rash."]},
+    {"texto": "Going outside? Sunscreen does the protecting. I'm just the backup.", "cena": "exemplo", "local": "rua", "rotulo": "Sunny day", "enfase": ["Sunscreen"]},
+    {"texto": "A big or deep burn needs a doctor, not a plant.", "cena": "frase", "frase": "Big burns need a doctor", "enfase": ["doctor,"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Cool the burn, use my clear gel, and wear sunscreen outside.", "cena": "lista", "itens": ["Cool the burn", "Use the clear gel", "Wear sunscreen outside"], "enfase": ["gel,"]},
+    {"texto": "Send this to someone who cooks a lot. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
