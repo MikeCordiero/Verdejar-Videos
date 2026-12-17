@@ -1,0 +1,48 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-an-african-violet",
+    "titulo": "How to care for an African violet?",
+    "planta": "African violet"
+  },
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Your violet won't flower?",
+  "capa": {"texto": "Why your violet WON'T flower", "destaque": "WON'T"},
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {
+    "forma": "flor",
+    "vaso": "lilas",
+    "corFlor": "roxo"
+  },
+  "legenda": "An African violet can flower for months with the right details: bright light without direct sun, room-temperature water and a dry crown.",
+  "beats": [
+    {"texto": "Why won't your African violet flower?!", "cena": "pouca-luz", "enfase": ["flower?!"], "choque": true},
+    {"texto": "Relax! It usually comes down to light, warmth and feeding.", "cena": "calma", "enfase": ["Relax!"]},
+    {"texto": "It wants bright light, but no direct sun.", "cena": "pouca-luz", "enfase": ["bright"]},
+    {"texto": "Strong afternoon sun scorches those soft, velvety leaves.", "cena": "sol-forte", "lugar": "janela", "enfase": ["scorches"]},
+    {"texto": "Next, warmth. Keep it away from icy windowsills and radiators.", "cena": "frio", "enfase": ["icy"]},
+    {"texto": "Now the watering mistake: cold tap water on the leaves.", "cena": "copo", "lugar": "cozinha", "enfase": ["cold"]},
+    {"texto": "It leaves pale spots. Use room-temperature water instead.", "cena": "regar", "enfase": ["spots."]},
+    {"texto": "Keep the centre of the plant dry. A wet crown rots.", "cena": "afogar", "enfase": ["rots."]},
+    {"texto": "Check the soil first. Water when the surface feels dry.", "cena": "dedo", "enfase": ["first."]},
+    {"texto": "Feed it lightly and often, and it can flower for months.", "cena": "feliz", "lugar": "quarto", "enfase": ["months."]},
+    {"texto": "Every violet is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "African violet: no flowers?",
+    "capa": {"texto": "You're stopping my FLOWERS", "destaque": "FLOWERS"},
+    "beats": [
+      {"texto": "You're stopping my flowers and don't even know it!", "cena": "pouca-luz", "enfase": ["stopping", "flowers"], "choque": true},
+      {"texto": "Relax! I just need a few details right.", "cena": "calma", "enfase": ["Relax!"], "etiqueta": "Not dying"},
+      {"texto": "Bright light, but no direct sun. It scorches me!", "cena": "sol-forte", "lugar": "janela", "enfase": ["scorches"], "etiqueta": "No direct sun", "carimbo": "Too much sun!"},
+      {"texto": "Keep me warm, away from icy windows.", "cena": "frio", "enfase": ["warm,"], "etiqueta": "Keep me warm"},
+      {"texto": "Use room-temperature water. Cold water spots my leaves!", "cena": "regar", "secao": "Watering", "enfase": ["spots"], "etiqueta": "Tepid water", "carimbo": "No cold showers!"},
+      {"texto": "And never leave my crown wet. It rots!", "cena": "afogar", "enfase": ["rots!"], "etiqueta": "Dry crown"},
+      {"texto": "Feed me lightly and often, and I'll flower for months!", "cena": "feliz", "lugar": "quarto", "secao": "The fix", "enfase": ["months!"], "etiqueta": "Little and often", "carimbo": "Bloom time!"},
+      {"texto": "Every violet is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

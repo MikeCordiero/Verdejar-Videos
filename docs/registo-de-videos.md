@@ -74,3 +74,4 @@
 | 2026-12-16 | how-to-care-for-a-prayer-plant | erros (janela) | erro | Stop giving your prayer plant direct sun! Here's why! |
 | 2026-12-16 | how-to-care-for-a-potted-bay-tree-in-winter | erros (varanda) | mito | Yellow bay tree leaves?! It's not thirst! |
 | 2026-12-16 | when-and-how-to-feed-houseplants | erros (sala) | segredo | The feeding secret your fertiliser label won't tell you! |
+| 2026-12-17 | how-to-care-for-an-african-violet | erros (quarto) | pergunta | Why won't your African violet flower?! |
