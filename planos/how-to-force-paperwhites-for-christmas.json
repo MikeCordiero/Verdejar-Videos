@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "how-to-force-paperwhites-for-christmas",
+    "titulo": "Paperwhites for Christmas: how do I force them indoors?",
+    "planta": "Paperwhite"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Drowning your paperwhites?",
+  "capa": {"texto": "Stop DROWNING your paperwhites", "destaque": "DROWNING"},
+  "natal": true,
+  "lugar": "janela",
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "branco"
+  },
+  "legenda": "Paperwhites flower indoors without any chilling. Keep the water just below the bulb, then give them bright light and a cool spot so the stems stay upright.",
+  "beats": [
+    {"texto": "Stop drowning your paperwhite bulbs this Christmas!", "cena": "afogar", "lugar": "classico", "enfase": ["drowning"], "choque": true},
+    {"texto": "Relax! They're the easiest bulb to force.", "cena": "calma", "lugar": "janela", "enfase": ["Relax!"]},
+    {"texto": "Sit the bulbs on pebbles, in a bowl with no hole.", "cena": "dedo", "enfase": ["pebbles,"]},
+    {"texto": "Add water until it sits just below the base of the bulb.", "cena": "copo", "lugar": "cozinha", "enfase": ["below"]},
+    {"texto": "Only the roots should touch it. A bulb in water rots.", "cena": "afogar", "enfase": ["rots."]},
+    {"texto": "But here's the real trick: keeping them upright.", "cena": "triste", "enfase": ["upright."]},
+    {"texto": "Stems flop when there's too little light and too much warmth.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["flop"]},
+    {"texto": "Once the shoots rise, move them to your brightest window.", "cena": "feliz", "lugar": "janela", "enfase": ["brightest"]},
+    {"texto": "And keep them cool, far from the radiator.", "cena": "ar-seco", "lugar": "sala", "enfase": ["cool,"]},
+    {"texto": "Tie a ribbon round them early. A bent stem won't straighten.", "cena": "feliz", "lugar": "janela", "enfase": ["ribbon"]},
+    {"texto": "Bulbs can be tricky. There's an app that helps.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Paperwhites for Christmas",
+    "capa": {"texto": "Keep me DRY or I rot", "destaque": "DRY"},
+    "beats": [
+      {"texto": "Keep me dry or I'll rot by Christmas!", "cena": "afogar", "enfase": ["rot"], "choque": true},
+      {"texto": "Relax! I'm the easiest bulb. No cold needed.", "cena": "calma", "enfase": ["Relax!"], "etiqueta": "No chilling"},
+      {"texto": "Water just below my base. Only my roots drink!", "cena": "copo", "lugar": "cozinha", "enfase": ["below"], "etiqueta": "Water below the bulb", "carimbo": "No wet feet!"},
+      {"texto": "Too dark and warm? I stretch and flop over!", "cena": "pouca-luz", "lugar": "quarto", "secao": "Flopping", "enfase": ["flop"], "etiqueta": "Too dark, too warm", "carimbo": "Floppy!"},
+      {"texto": "Give me your brightest window, away from the heater.", "cena": "feliz", "lugar": "janela", "secao": "The fix", "enfase": ["brightest"], "etiqueta": "Brightest window"},
+      {"texto": "Tie a ribbon early, and I'll stand tall!", "cena": "feliz", "enfase": ["tall!"], "etiqueta": "Ribbon early", "carimbo": "Standing tall!"},
+      {"texto": "Bulbs can be tricky. There's an app that helps.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
