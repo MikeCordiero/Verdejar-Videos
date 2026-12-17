@@ -1,0 +1,30 @@
+{
+  "tipo": "educativo",
+  "endereco": "let-your-herbs-flower-for-bees",
+  "data": "2026-12-19",
+  "tema": "ambiente",
+  "titulo": "Your herbs can feed the bees",
+  "capa": {"texto": "Let your herbs FLOWER", "destaque": "FLOWER"},
+  "padrao": "desafio",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Thyme", "forma": "erva", "cor": "rosa"},
+  "legenda": "Most of the world's main food crops do better when bees and other pollinators visit them. And the herbs on your windowsill or balcony can feed those pollinators, if you let them flower.\n\nLeave a few stems of thyme, marjoram or chives to bloom, pick simple single flowers over the frilly double ones, and never spray anything on plants in flower.",
+  "beats": [
+    {"texto": "Let one herb flower, and watch the bees arrive!", "cena": "planta", "enfase": ["flower,", "bees"], "choque": true},
+    {"texto": "Those tiny flowers are a free meal of nectar and pollen.", "cena": "planta", "enfase": ["free"]},
+    {"texto": "And bees matter more than honey. Three in four of the world's main food crops do better with pollinators.", "cena": "numero", "numero": "3 in 4", "rotulo": "Main food crops", "enfase": ["crops"], "secao": "Why it matters"},
+    {"texto": "Fruit, vegetables, nuts, coffee. Fewer visits often mean smaller harvests.", "cena": "prato", "itens": ["Apples", "Tomatoes", "Almonds", "Coffee"], "enfase": ["smaller"]},
+    {"texto": "Bees can't see red, but they see ultraviolet, and they love blues and purples.", "cena": "corpo", "orgao": "cerebro", "enfase": ["ultraviolet,"]},
+    {"texto": "Herb flowers are small and open, so even short-tongued bees and hoverflies can reach the nectar.", "cena": "antes-depois", "antes": "Herbs always cut back", "depois": "A few stems in bloom", "enfase": ["open,"]},
+    {"texto": "Now here's how to do it at home.", "cena": "frase", "frase": "How to do it at home", "enfase": ["home."]},
+    {"texto": "Got thyme or marjoram? Cut most stems for cooking, and leave a few to flower.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["leave"], "secao": "In real life"},
+    {"texto": "Chives in a pot? Let some bloom. Those purple balls are bee magnets, and you can eat them too.", "cena": "exemplo", "local": "cozinha", "rotulo": "Kitchen herbs", "enfase": ["purple"]},
+    {"texto": "Buying flowers? Choose simple single ones. Frilly doubles often hide the pollen.", "cena": "mito", "mito": "More petals feed more bees", "facto": "Doubles often hide the pollen", "enfase": ["single"]},
+    {"texto": "On a balcony? Put out a shallow dish of water with pebbles, so bees can land and drink.", "cena": "exemplo", "local": "rua", "rotulo": "On your balcony", "enfase": ["pebbles,"]},
+    {"texto": "And never spray anything on plants in flower.", "cena": "frase", "frase": "Never spray plants in flower", "enfase": ["never"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Let a few stems flower, pick single blooms, and skip the sprays.", "cena": "lista", "itens": ["Let a few stems flower", "Pick single blooms", "Skip the sprays"], "enfase": ["flower,"]},
+    {"texto": "Save this for spring planting. And follow for more!", "cena": "fim", "enfase": ["Save", "follow"]}
+  ]
+}
