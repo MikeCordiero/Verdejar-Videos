@@ -77,3 +77,4 @@
 | 2026-12-17 | how-to-care-for-an-african-violet | erros (quarto) | pergunta | Why won't your African violet flower?! |
 | 2026-12-17 | are-houseplants-good-for-you | erros (sala) | segredo | Your sad-looking plant might be making you feel worse! |
 | 2026-12-17 | how-to-force-paperwhites-for-christmas | erros (janela) | erro | Stop drowning your paperwhite bulbs this Christmas! |
+| 2026-12-17 | spider-mites-on-houseplants | sintoma (sala) | lista | 3 signs your plant has spider mites! |

@@ -1,0 +1,198 @@
+{
+  "artigo": {
+    "endereco": "spider-mites-on-houseplants",
+    "titulo": "Spider mites on houseplants: how to spot and get rid of them",
+    "planta": "English ivy"
+  },
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "3 signs of spider mites",
+  "capa": {
+    "texto": "Pale dust? It's spider mites",
+    "destaque": "mites"
+  },
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "verde"
+  },
+  "legenda": "Fine pale speckles and wispy webbing on the leaves are almost always spider mites. A sheet of white paper confirms it, and showers aimed at the undersides clear them off.",
+  "beats": [
+    {
+      "texto": "3 signs your plant has spider mites!",
+      "cena": "triste",
+      "lugar": "classico",
+      "enfase": [
+        "spider",
+        "mites!"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Don't panic! You can win this one.",
+      "cena": "calma",
+      "lugar": "sala",
+      "enfase": [
+        "win"
+      ]
+    },
+    {
+      "texto": "One. Fine pale dots on top of the leaves.",
+      "cena": "triste",
+      "enfase": [
+        "pale"
+      ]
+    },
+    {
+      "texto": "They feed underneath, draining the colour spot by spot.",
+      "cena": "triste",
+      "enfase": [
+        "underneath"
+      ]
+    },
+    {
+      "texto": "Two. Tap a stem over white paper. Specks crawl.",
+      "cena": "calma",
+      "enfase": [
+        "paper.",
+        "crawl."
+      ]
+    },
+    {
+      "texto": "Know someone with a dusty-looking plant? Send them this!",
+      "cena": "calma",
+      "enfase": [
+        "Send"
+      ]
+    },
+    {
+      "texto": "Three. Fine webbing between leaves. The colony is big!",
+      "cena": "triste",
+      "enfase": [
+        "webbing"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Why now? They love warm, dry air near radiators.",
+      "cena": "ar-seco",
+      "lugar": "sala",
+      "enfase": [
+        "radiators."
+      ]
+    },
+    {
+      "texto": "Isolate the plant. Shower the undersides with lukewarm water.",
+      "cena": "regar",
+      "lugar": "casa-de-banho",
+      "enfase": [
+        "Isolate",
+        "Shower"
+      ]
+    },
+    {
+      "texto": "Back a week later? Eggs survived. Repeat.",
+      "cena": "regar",
+      "enfase": [
+        "Repeat"
+      ]
+    },
+    {
+      "texto": "Every plant is different. There's an app that tells you when to water.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ],
+  "cartoon": {
+    "titulo": "Spider mites on my leaves?",
+    "capa": {
+      "texto": "Tiny mites are sucking me dry",
+      "destaque": "mites"
+    },
+    "beats": [
+      {
+        "texto": "Tiny spider cousins are sucking me dry!",
+        "cena": "triste",
+        "lugar": "classico",
+        "enfase": [
+          "sucking"
+        ],
+        "choque": true
+      },
+      {
+        "texto": "Relax! I'm not dying. You can still save me.",
+        "cena": "calma",
+        "lugar": "sala",
+        "enfase": [
+          "save"
+        ],
+        "etiqueta": "Not dying"
+      },
+      {
+        "texto": "See the pale dots on my leaves? They feed underneath.",
+        "cena": "triste",
+        "enfase": [
+          "pale"
+        ],
+        "etiqueta": "Pale dots on top",
+        "secao": "Sign 1",
+        "carimbo": "Spider mites!"
+      },
+      {
+        "texto": "Tap my stem over white paper. Do the specks crawl?",
+        "cena": "calma",
+        "enfase": [
+          "crawl?"
+        ],
+        "etiqueta": "White paper test",
+        "secao": "Sign 2"
+      },
+      {
+        "texto": "Know a plant like me? Send them this!",
+        "cena": "calma",
+        "enfase": [
+          "Send"
+        ]
+      },
+      {
+        "texto": "Webbing between my leaves? There are lots of them now!",
+        "cena": "triste",
+        "enfase": [
+          "Webbing"
+        ],
+        "etiqueta": "Fine webbing",
+        "secao": "Sign 3"
+      },
+      {
+        "texto": "Keep me apart, and shower my undersides. Again, if they come back.",
+        "cena": "regar",
+        "lugar": "casa-de-banho",
+        "enfase": [
+          "shower"
+        ],
+        "etiqueta": "Shower the undersides",
+        "secao": "The fix",
+        "carimbo": "Saved!"
+      },
+      {
+        "texto": "Every plant is different. There's an app that tells you when to water.",
+        "cena": "app",
+        "lugar": "sala",
+        "enfase": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Comment APP and I'll send you the link!",
+        "cena": "link"
+      }
+    ]
+  }
+}
