@@ -1,0 +1,42 @@
+{
+  "artigo": {
+    "endereco": "are-houseplants-good-for-you",
+    "titulo": "Are houseplants good for you? What the research says",
+    "planta": "Pothos"
+  },
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Is your plant making you sad?",
+  "capa": {"texto": "Your sad plant makes you SADDER", "destaque": "SADDER"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "verde"},
+  "legenda": "Houseplants can lift your mood, modestly, but only when they look healthy. A neglected plant can feel worse than no plant at all.",
+  "beats": [
+    {"texto": "Your sad-looking plant might be making you feel worse!", "cena": "triste", "lugar": "classico", "enfase": ["worse!"], "choque": true},
+    {"texto": "Don't panic! Plants really can lift your mood, just modestly.", "cena": "calma", "lugar": "sala", "enfase": ["mood,"]},
+    {"texto": "People feel calmer around green, leafy, healthy plants.", "cena": "feliz", "enfase": ["leafy,"]},
+    {"texto": "But people ranked a neglected, brown plant last.", "cena": "triste", "enfase": ["last."]},
+    {"texto": "They found it more stressful than no plant at all.", "cena": "secura", "enfase": ["stressful"], "choque": true},
+    {"texto": "Caring for them helps too. A few minutes feels calming.", "cena": "regar", "enfase": ["calming."]},
+    {"texto": "Cleaning the air?! An open window does far more.", "cena": "feliz", "lugar": "janela", "enfase": ["window"]},
+    {"texto": "So keep the plants you can look after well, where you see them.", "cena": "feliz", "lugar": "sala", "enfase": ["see"]},
+    {"texto": "Check the soil first, and rescue the one that struggles.", "cena": "dedo", "enfase": ["rescue"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Are plants good for you?",
+    "capa": {"texto": "I'm making you feel WORSE", "destaque": "WORSE"},
+    "beats": [
+      {"texto": "Look at me! I'm making you feel worse!", "cena": "triste", "enfase": ["worse!"], "choque": true},
+      {"texto": "Relax! A healthy plant like me can lift your mood.", "cena": "calma", "enfase": ["Relax!"], "etiqueta": "Lifts your mood"},
+      {"texto": "People love me green, leafy and full.", "cena": "feliz", "enfase": ["leafy"], "etiqueta": "Green and leafy", "carimbo": "Mood boost!"},
+      {"texto": "But neglected, with brown leaves? I'm worse than no plant!", "cena": "triste", "enfase": ["worse"], "etiqueta": "Sad plant, sad room", "carimbo": "Worse than none!"},
+      {"texto": "Clean your air?! Sorry, I can't. Open a window.", "cena": "feliz", "lugar": "janela", "enfase": ["window."], "etiqueta": "Air: open a window"},
+      {"texto": "Check my soil and give me light. That pause calms you too!", "cena": "dedo", "lugar": "sala", "secao": "The fix", "enfase": ["calms"], "etiqueta": "Check the soil", "carimbo": "Saved!"},
+      {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
