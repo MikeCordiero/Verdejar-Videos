@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-dragon-tree",
+    "titulo": "How to care for a dragon tree (Dracaena marginata)?",
+    "planta": "Dragon tree"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Tap water burning your tips?",
+  "capa": {"texto": "Your tap water is BURNING its tips", "destaque": "BURNING"},
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {
+    "forma": "palmeira",
+    "vaso": "creme"
+  },
+  "legenda": "A dragon tree forgives a lot, which makes it easy to neglect. Bright indirect light, unhurried watering and gentle water keep its tips green.",
+  "beats": [
+    {"texto": "Stop burning your dragon tree's tips with tap water!", "cena": "triste", "enfase": ["Stop", "burning"], "choque": true},
+    {"texto": "Relax! It forgives a lot. It needs three things.", "cena": "calma", "enfase": ["forgives"]},
+    {"texto": "First, the water. Hard tap water can be full of lime and fluoride.", "cena": "copo", "enfase": ["fluoride."]},
+    {"texto": "Dracaenas react to fluoride. It scorches the leaf tips brown.", "cena": "ar-seco", "enfase": ["scorches"]},
+    {"texto": "So if the tips brown, switch to rainwater or filtered water.", "cena": "regar", "enfase": ["rainwater"]},
+    {"texto": "Second, the soil. Never let it get waterlogged.", "cena": "afogar", "enfase": ["waterlogged."]},
+    {"texto": "Water only when the top layer is dry. Less in winter.", "cena": "dedo", "enfase": ["dry."]},
+    {"texto": "Third, the light. Bright, but not hot sun through glass.", "cena": "feliz", "lugar": "janela", "enfase": ["Bright,"]},
+    {"texto": "In a dim corner it survives, but the leaves fade.", "cena": "pouca-luz", "lugar": "escritorio", "enfase": ["fade."]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "lugar": "janela", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Dragon tree care",
+    "capa": {"texto": "Your tap water is BURNING me", "destaque": "BURNING"},
+    "beats": [
+      {"texto": "Your tap water is burning my tips!", "cena": "triste", "enfase": ["burning"], "choque": true},
+      {"texto": "Don't panic! I forgive a lot. I just need three things.", "cena": "calma", "enfase": ["three"], "etiqueta": "Easy going"},
+      {"texto": "Fluoride scorches my tips brown. Give me rainwater or filtered water.", "cena": "regar", "secao": "Water", "enfase": ["rainwater"], "etiqueta": "Rain or filtered", "carimbo": "No fluoride!"},
+      {"texto": "Never leave my soil soggy. Check it first!", "cena": "dedo", "secao": "Soil", "enfase": ["soggy."], "etiqueta": "Check the soil"},
+      {"texto": "I love bright light, but not hot sun through glass.", "cena": "feliz", "lugar": "janela", "secao": "Light", "enfase": ["bright"], "etiqueta": "Bright and indirect", "carimbo": "Glow up"},
+      {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

@@ -78,3 +78,4 @@
 | 2026-12-17 | are-houseplants-good-for-you | erros (sala) | segredo | Your sad-looking plant might be making you feel worse! |
 | 2026-12-17 | how-to-force-paperwhites-for-christmas | erros (janela) | erro | Stop drowning your paperwhite bulbs this Christmas! |
 | 2026-12-17 | spider-mites-on-houseplants | sintoma (sala) | lista | 3 signs your plant has spider mites! |
+| 2026-12-18 | how-to-care-for-a-dragon-tree | erros (escritorio) | erro | Stop burning your dragon tree's tips with tap water! |
