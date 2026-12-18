@@ -1,0 +1,30 @@
+{
+  "tipo": "educativo",
+  "endereco": "poinsettia-is-not-deadly",
+  "data": "2026-12-20",
+  "tema": "mitos",
+  "titulo": "Are poinsettias deadly?",
+  "capa": {"texto": "Poinsettias are NOT deadly", "destaque": "NOT"},
+  "padrao": "mito",
+  "voz": "bf_isabella",
+  "fala": "planta",
+  "planta": {"nome": "Poinsettia", "forma": "flor", "cor": "vermelho"},
+  "legenda": "Poinsettias have been called deadly for more than a hundred years, but the story behind it was never true. Eaten, they can upset a stomach, and their milky sap can irritate skin, and that's about it.\n\nKeep yours out of reach of small children and pets anyway, wash your hands after pruning, and watch the plants that really deserve the warning, like lilies near cats and holly or mistletoe berries.",
+  "beats": [
+    {"texto": "Everyone says I'm deadly. I'm not!", "cena": "planta", "enfase": ["deadly."], "choque": true},
+    {"texto": "I'm a poinsettia. At worst, I give you a sore tummy, not a trip to the grave.", "cena": "mito", "mito": "Poinsettias are deadly", "facto": "At worst, a sore tummy", "enfase": ["sore"]},
+    {"texto": "My bad name goes back to 1919, when a child's death in Hawaii was blamed on me.", "cena": "numero", "numero": "1919", "rotulo": "Where the myth began", "enfase": ["1919,"], "secao": "What happens"},
+    {"texto": "It was never true. That death had other causes, but the story stuck.", "cena": "frase", "frase": "It was never true", "enfase": ["never"]},
+    {"texto": "A small child would have to eat more than five hundred of my leaves to reach a harmful dose.", "cena": "numero", "numero": "500+", "rotulo": "Leaves to reach harm", "enfase": ["hundred"]},
+    {"texto": "What I do have is a milky sap. It can irritate skin, and my leaves can upset a stomach.", "cena": "corpo", "orgao": "estomago", "enfase": ["sap."]},
+    {"texto": "For cats and dogs it's the same: some drooling or vomiting, and it passes.", "cena": "antes-depois", "antes": "Deadly", "depois": "Mild upset", "enfase": ["passes."]},
+    {"texto": "So here's how to live with me safely.", "cena": "frase", "frase": "How to live with me safely", "enfase": ["safely."]},
+    {"texto": "Pruning me? Wash your hands after, and wear gloves if you're allergic to latex. My sap is related.", "cena": "exemplo", "local": "cozinha", "rotulo": "Pruning day", "enfase": ["gloves"], "secao": "In real life"},
+    {"texto": "Toddler or puppy at home? Put me on a high shelf. Not because I'm deadly, just to skip the tummy ache.", "cena": "exemplo", "local": "sala", "rotulo": "Toddler at home", "enfase": ["shelf."]},
+    {"texto": "Got a cat? Keep lilies out of your Christmas bouquet. They can damage a cat's kidneys, even the pollen.", "cena": "exemplo", "local": "sala", "rotulo": "Christmas bouquet", "enfase": ["lilies"]},
+    {"texto": "And keep holly and mistletoe berries out of reach. They're the ones that deserve the warning.", "cena": "exemplo", "local": "janela", "rotulo": "Decorating", "enfase": ["berries"]},
+    {"texto": "Here's the whole truth, in three steps.", "cena": "frase", "frase": "The whole truth, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Enjoy me, keep me up high, and wash your hands after touching my sap.", "cena": "lista", "itens": ["Enjoy your poinsettia", "Keep it up high", "Wash hands after pruning"], "enfase": ["Enjoy"]},
+    {"texto": "Send this to someone who's scared of me. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}

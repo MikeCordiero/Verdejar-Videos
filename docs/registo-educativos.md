@@ -12,3 +12,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-17 | rosemary-helps-you-remember | mente | segredo | 195 | planta | I have a memory secret Shakespeare already knew! |
 | 2026-12-18 | aloe-for-small-burns | pele | confissao | 185 | planta | I'm aloe, and I'm not your sunscreen! |
 | 2026-12-19 | let-your-herbs-flower-for-bees | ambiente | desafio | 187 | narrador | Let one herb flower, and watch the bees arrive! |
+| 2026-12-20 | poinsettia-is-not-deadly | mitos | mito | 220 | planta | Everyone says I'm deadly. I'm not! |
