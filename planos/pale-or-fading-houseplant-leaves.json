@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "pale-or-fading-houseplant-leaves",
+    "titulo": "Why are my houseplant's leaves pale or fading?",
+    "planta": "Pothos"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Pale leaves? Here's why",
+  "capa": {"texto": "Pale leaves? Read the pattern", "destaque": "Pale"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "creme"},
+  "legenda": "A pale, washed-out leaf is a message, not a death sentence. Where the fading starts, old leaves or new, usually tells you if it's light, food, roots or pests.",
+  "beats": [
+    {"texto": "Why are your plant's leaves turning pale?!", "cena": "triste", "lugar": "classico", "enfase": ["pale?!"], "choque": true},
+    {"texto": "Relax! It's not dying. It's telling you something.", "cena": "calma", "lugar": "janela", "enfase": ["telling"]},
+    {"texto": "The green is chlorophyll. Less of it, and the leaf fades.", "cena": "triste", "enfase": ["chlorophyll."]},
+    {"texto": "Far from the window?! It's simply not getting enough light.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["light."]},
+    {"texto": "Bleached patches facing the glass? That's too much direct sun.", "cena": "sol-forte", "lugar": "janela", "enfase": ["Bleached"], "choque": true},
+    {"texto": "Lower leaves pale first? It's running out of food.", "cena": "triste", "enfase": ["food."]},
+    {"texto": "Compost wet for days? The roots may be rotting.", "cena": "afogar", "enfase": ["rotting."]},
+    {"texto": "Tiny pale specks? Turn the leaf over. Spider mites.", "cena": "triste", "enfase": ["mites."]},
+    {"texto": "So look where the fading starts before you feed it.", "cena": "calma", "enfase": ["starts"]},
+    {"texto": "And check the soil first. Water only when it's dry.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Pale, faded leaves?",
+    "capa": {"texto": "Feeding won't fix me", "destaque": "won't"},
+    "beats": [
+      {"texto": "Stop feeding me! That's not why I'm pale!", "cena": "triste", "lugar": "classico", "enfase": ["Stop"], "choque": true},
+      {"texto": "Relax! I'm not dying. I'm just losing my green.", "cena": "calma", "lugar": "janela", "enfase": ["green."], "etiqueta": "Not dying"},
+      {"texto": "Is my corner too dark?! I need more light.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["light."], "etiqueta": "More light", "secao": "Light", "carimbo": "Too dark!"},
+      {"texto": "But harsh sun bleaches me, too.", "cena": "sol-forte", "lugar": "janela", "enfase": ["bleaches"], "etiqueta": "No harsh sun"},
+      {"texto": "My lower leaves pale first? Then I'm hungry. Feed me in spring.", "cena": "triste", "enfase": ["hungry."], "etiqueta": "Feed in spring", "secao": "Food"},
+      {"texto": "Soggy soil for days rots my roots.", "cena": "afogar", "enfase": ["rots"], "etiqueta": "Wet roots rot", "secao": "Roots", "carimbo": "Drowning!"},
+      {"texto": "Check my soil first. Water me only when it's dry.", "cena": "dedo", "enfase": ["soil"], "etiqueta": "Check the soil", "secao": "The fix", "carimbo": "Saved!"},
+      {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
