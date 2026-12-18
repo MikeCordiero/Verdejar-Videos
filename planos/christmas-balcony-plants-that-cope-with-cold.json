@@ -1,0 +1,225 @@
+{
+  "artigo": {
+    "endereco": "christmas-balcony-plants-that-cope-with-cold",
+    "titulo": "Christmas balcony plants: which ones cope with the cold?",
+    "planta": "Pansy"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "4 plants for a cold balcony",
+  "capa": {
+    "texto": "4 plants that beat the frost",
+    "destaque": "frost"
+  },
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "azul",
+    "corFlor": "roxo"
+  },
+  "pronuncia": {
+    "laurustinus": "lor-us-TY-nus",
+    "Laurustinus": "lor-us-TY-nus"
+  },
+  "legenda": "A Christmas balcony can stay green and in flower through the cold: pansies, primroses, laurustinus and boxwood. The real danger in winter isn't the frost, it's a waterlogged pot.",
+  "beats": [
+    {
+      "texto": "4 plants that keep your balcony alive this Christmas!",
+      "cena": "frio",
+      "enfase": [
+        "alive"
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Good news! The cold isn't the danger. Soggy pots are.",
+      "cena": "calma",
+      "enfase": [
+        "Soggy"
+      ]
+    },
+    {
+      "texto": "Number one. Pansies. They flower whenever winter turns mild.",
+      "cena": "item",
+      "item": {
+        "nome": "Pansy",
+        "forma": "flor",
+        "vaso": "azul",
+        "corFlor": "roxo"
+      },
+      "enfase": [
+        "mild."
+      ]
+    },
+    {
+      "texto": "Number two. Primroses, for a balcony with little sun.",
+      "cena": "item",
+      "item": {
+        "nome": "Primrose",
+        "forma": "flor",
+        "vaso": "creme",
+        "corFlor": "amarelo"
+      },
+      "enfase": [
+        "little"
+      ]
+    },
+    {
+      "texto": "Number three. Laurustinus. A shrub that flowers in winter.",
+      "cena": "item",
+      "item": {
+        "nome": "Laurustinus",
+        "forma": "flor",
+        "vaso": "rosa",
+        "corFlor": "branco"
+      },
+      "enfase": [
+        "winter."
+      ]
+    },
+    {
+      "texto": "Send this to a friend with a bare balcony!",
+      "cena": "item",
+      "item": {
+        "nome": "Laurustinus",
+        "forma": "flor",
+        "vaso": "rosa",
+        "corFlor": "branco"
+      },
+      "enfase": [
+        "friend"
+      ]
+    },
+    {
+      "texto": "And number four?! Boxwood. The classic Christmas green.",
+      "cena": "item",
+      "item": {
+        "nome": "Boxwood",
+        "forma": "arvore",
+        "vaso": "verde"
+      },
+      "enfase": [
+        "Boxwood."
+      ],
+      "choque": true
+    },
+    {
+      "texto": "Raise every pot and remove the saucer.",
+      "cena": "afogar",
+      "enfase": [
+        "saucer."
+      ]
+    },
+    {
+      "texto": "Frost on the way?! Don't water. Touch the compost on a mild day.",
+      "cena": "dedo",
+      "enfase": [
+        "mild"
+      ]
+    },
+    {
+      "texto": "Outdoor plants are different in winter. There's an app that tells you when.",
+      "cena": "app",
+      "enfase": [
+        "app"
+      ]
+    },
+    {
+      "texto": "Comment APP and I'll send you the link!",
+      "cena": "link"
+    }
+  ],
+  "cartoon": {
+    "capa": {
+      "texto": "Don't drown me before a frost",
+      "destaque": "drown"
+    },
+    "beats": [
+      {
+        "texto": "One soggy, frosty night and I'm gone!",
+        "cena": "frio",
+        "enfase": [
+          "gone!"
+        ],
+        "choque": true,
+        "etiqueta": "Soggy pot = danger"
+      },
+      {
+        "texto": "Relax! I'm a pansy. I flower whenever winter turns mild.",
+        "cena": "calma",
+        "enfase": [
+          "mild."
+        ],
+        "etiqueta": "Cold-tolerant"
+      },
+      {
+        "texto": "I'm a primrose. Give me a shady corner and moist compost.",
+        "cena": "item",
+        "item": {
+          "nome": "Primrose",
+          "forma": "flor",
+          "vaso": "creme",
+          "corFlor": "amarelo"
+        },
+        "enfase": [
+          "shady"
+        ],
+        "etiqueta": "Part shade"
+      },
+      {
+        "texto": "I'm laurustinus. I flower in winter. Just keep me out of the wind!",
+        "cena": "item",
+        "item": {
+          "nome": "Laurustinus",
+          "forma": "flor",
+          "vaso": "rosa",
+          "corFlor": "branco"
+        },
+        "enfase": [
+          "wind!"
+        ],
+        "etiqueta": "Wind shelter",
+        "carimbo": "Winter flowers"
+      },
+      {
+        "texto": "Send this to a friend with a bare balcony!",
+        "cena": "item",
+        "item": {
+          "nome": "Laurustinus",
+          "forma": "flor",
+          "vaso": "rosa",
+          "corFlor": "branco"
+        },
+        "enfase": [
+          "friend"
+        ]
+      },
+      {
+        "texto": "I'm boxwood. Don't prune me now, and please don't drown me!",
+        "cena": "item",
+        "item": {
+          "nome": "Boxwood",
+          "forma": "arvore",
+          "vaso": "verde"
+        },
+        "enfase": [
+          "drown"
+        ],
+        "etiqueta": "No pruning now",
+        "carimbo": "Christmas green"
+      },
+      {
+        "texto": "Never sure when to water us? There's an app that tells you.",
+        "cena": "app",
+        "enfase": [
+          "app"
+        ]
+      },
+      {
+        "texto": "Comment APP and I'll send you the link!",
+        "cena": "link"
+      }
+    ]
+  }
+}

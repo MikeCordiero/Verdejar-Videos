@@ -79,3 +79,4 @@
 | 2026-12-17 | how-to-force-paperwhites-for-christmas | erros (janela) | erro | Stop drowning your paperwhite bulbs this Christmas! |
 | 2026-12-17 | spider-mites-on-houseplants | sintoma (sala) | lista | 3 signs your plant has spider mites! |
 | 2026-12-18 | how-to-care-for-a-dragon-tree | erros (escritorio) | erro | Stop burning your dragon tree's tips with tap water! |
+| 2026-12-18 | christmas-balcony-plants-that-cope-with-cold | lista (varanda) | lista | 4 plants that keep your balcony alive this Christmas! |
