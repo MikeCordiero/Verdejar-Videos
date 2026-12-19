@@ -82,3 +82,4 @@
 | 2026-12-18 | christmas-balcony-plants-that-cope-with-cold | lista (varanda) | lista | 4 plants that keep your balcony alive this Christmas! |
 | 2026-12-18 | pale-or-fading-houseplant-leaves | sintoma (janela) | pergunta | Why are your plant's leaves turning pale?! |
 | 2026-12-19 | why-do-houseplants-lean-towards-the-window | sintoma (sala) | mito | Is your plant leaning?! It's not sick. Here's why! |
+| 2026-12-19 | how-to-plant-an-amaryllis-bulb | erros (sala) | erro | Stop burying your amaryllis bulb this Christmas! |

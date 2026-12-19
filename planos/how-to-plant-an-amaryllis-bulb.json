@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "how-to-plant-an-amaryllis-bulb",
+    "titulo": "How to plant an amaryllis bulb",
+    "planta": "Amaryllis"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Burying your amaryllis bulb?",
+  "capa": {"texto": "Stop BURYING your amaryllis", "destaque": "BURYING"},
+  "natal": true,
+  "lugar": "sala",
+  "planta": {
+    "forma": "flor",
+    "vaso": "terracota",
+    "corFlor": "vermelho"
+  },
+  "legenda": "Got an amaryllis bulb for Christmas? Plant it in a snug pot with a hole, keep the neck above the compost, water once and then barely until the stalk appears.",
+  "beats": [
+    {"texto": "Stop burying your amaryllis bulb this Christmas!", "cena": "afogar", "lugar": "classico", "enfase": ["burying"], "choque": true},
+    {"texto": "Relax! The flower is already packed inside.", "cena": "calma", "lugar": "sala", "enfase": ["Relax!"]},
+    {"texto": "Set the bulb about halfway in. The neck stays above the compost.", "cena": "dedo", "enfase": ["neck"]},
+    {"texto": "Buried too deep, the base can rot.", "cena": "afogar", "enfase": ["rot."]},
+    {"texto": "Pick a snug pot with a drainage hole.", "cena": "secura", "lugar": "cozinha", "enfase": ["snug"]},
+    {"texto": "In a big pot, the extra compost stays soggy.", "cena": "afogar", "enfase": ["soggy"]},
+    {"texto": "Water once, thoroughly, around the bulb. Then barely at all.", "cena": "regar", "enfase": ["once,"]},
+    {"texto": "With no leaves yet, it hardly drinks.", "cena": "copo", "enfase": ["hardly"]},
+    {"texto": "When the stalk appears, check the soil with your finger first.", "cena": "dedo", "seco": true, "enfase": ["finger"]},
+    {"texto": "Keep it warm and bright, and turn the pot so it grows straight.", "cena": "feliz", "lugar": "janela", "enfase": ["turn"]},
+    {"texto": "Its needs change fast. There's an app that tells you when to water.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Planting an amaryllis bulb",
+    "capa": {"texto": "Don't BURY my neck", "destaque": "BURY"},
+    "beats": [
+      {"texto": "Bury my neck and I'll rot before I bloom!", "cena": "afogar", "enfase": ["rot"], "choque": true},
+      {"texto": "Relax! My flower is already inside me.", "cena": "calma", "enfase": ["Relax!"], "etiqueta": "Flower inside"},
+      {"texto": "Plant me halfway. My neck stays out!", "cena": "dedo", "secao": "Planting", "enfase": ["neck"], "etiqueta": "Neck above compost", "carimbo": "Shoulders out!"},
+      {"texto": "Give me a snug pot with a hole.", "cena": "secura", "lugar": "cozinha", "enfase": ["snug"], "etiqueta": "Pot with a hole"},
+      {"texto": "Water me once, then barely. I hardly drink yet!", "cena": "regar", "secao": "Watering", "enfase": ["once,"], "etiqueta": "Water once", "carimbo": "Not thirsty!"},
+      {"texto": "Keep me warm and bright, and turn my pot.", "cena": "feliz", "lugar": "janela", "secao": "Until I bloom", "enfase": ["turn"], "etiqueta": "Warm and bright"},
+      {"texto": "My needs change fast. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
