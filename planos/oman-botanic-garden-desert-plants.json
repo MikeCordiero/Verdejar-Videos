@@ -1,0 +1,39 @@
+{
+  "artigo": {"endereco": "oman-botanic-garden-desert-plants", "titulo": "Oman Botanic Garden: what the desert teaches about watering", "planta": "Aloe vera"},
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Your aloe's desert secret",
+  "capa": {"texto": "Water your aloe like a desert", "destaque": "desert"},
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {"forma": "cato", "vaso": "terracota"},
+  "pronuncia": {"Oman": "oh-MAHN", "aloe": "AL-oh"},
+  "legenda": "A garden of Oman's native desert plants has just opened near Muscat. Aloe vera probably comes from that corner of Arabia, and it still asks to be watered like a desert plant.",
+  "beats": [
+    {"texto": "Your aloe vera hides a secret about watering!", "cena": "triste", "lugar": "classico", "enfase": ["secret"], "choque": true},
+    {"texto": "Relax! It just misses the desert.", "cena": "calma", "lugar": "cozinha", "enfase": ["desert."]},
+    {"texto": "A new garden of desert plants just opened in Oman.", "cena": "sol-forte", "lugar": "varanda", "enfase": ["Oman."]},
+    {"texto": "Aloe vera probably came from that same corner of Arabia.", "cena": "sol-forte", "enfase": ["Arabia."]},
+    {"texto": "Its thick leaves store water for months without rain.", "cena": "secura", "lugar": "cozinha", "enfase": ["store"]},
+    {"texto": "So the classic mistake is a little water every week.", "cena": "copo", "enfase": ["little"]},
+    {"texto": "Damp soil all the time rots the roots.", "cena": "afogar", "enfase": ["rots"], "choque": true},
+    {"texto": "Do it like the desert. Check the soil first.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Then water deeply, until it runs out of the hole.", "cena": "regar", "enfase": ["deeply,"]},
+    {"texto": "In winter, even less. And give it your sunniest window.", "cena": "feliz", "lugar": "janela", "enfase": ["sunniest"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "capa": {"texto": "Stop drowning me every week", "destaque": "drowning"},
+    "beats": [
+      {"texto": "One more weekly sip and my roots will rot!", "cena": "afogar", "enfase": ["rot!"], "choque": true, "etiqueta": "Weekly sips", "carimbo": "Drowning!"},
+      {"texto": "Relax! I'm not fussy. I'm from the desert.", "cena": "calma", "enfase": ["desert."], "etiqueta": "Desert plant"},
+      {"texto": "My family comes from Arabia, near Oman.", "cena": "sol-forte", "lugar": "varanda", "enfase": ["Arabia,"], "etiqueta": "Born in Arabia"},
+      {"texto": "My thick leaves store water for months.", "cena": "secura", "lugar": "cozinha", "enfase": ["store"], "etiqueta": "Water in my leaves", "carimbo": "Water tank"},
+      {"texto": "So check my soil first. Bone dry?! Water me deeply!", "cena": "regar", "enfase": ["deeply!"], "etiqueta": "Check the soil", "carimbo": "Saved!"},
+      {"texto": "In winter, even less. And my sunniest window, please!", "cena": "feliz", "lugar": "janela", "enfase": ["sunniest"], "etiqueta": "Less in winter"},
+      {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

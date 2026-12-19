@@ -83,3 +83,4 @@
 | 2026-12-18 | pale-or-fading-houseplant-leaves | sintoma (janela) | pergunta | Why are your plant's leaves turning pale?! |
 | 2026-12-19 | why-do-houseplants-lean-towards-the-window | sintoma (sala) | mito | Is your plant leaning?! It's not sick. Here's why! |
 | 2026-12-19 | how-to-plant-an-amaryllis-bulb | erros (sala) | erro | Stop burying your amaryllis bulb this Christmas! |
+| 2026-12-19 | oman-botanic-garden-desert-plants | erros (cozinha) | segredo | Your aloe vera hides a secret about watering! |
