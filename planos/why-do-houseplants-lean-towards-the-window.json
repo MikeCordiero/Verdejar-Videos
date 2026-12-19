@@ -1,0 +1,43 @@
+{
+  "artigo": {
+    "endereco": "why-do-houseplants-lean-towards-the-window",
+    "titulo": "Why do houseplants lean towards the window?",
+    "planta": "Pothos"
+  },
+  "modelo": "sintoma",
+  "padrao": "mito",
+  "titulo": "Leaning plant? Not sick",
+  "capa": {"texto": "Your leaning plant is NOT sick", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "A plant leaning towards the window isn't sick and isn't moving: one side of its stem is growing faster than the other. A quarter turn of the pot now and then keeps the new growth straight.",
+  "beats": [
+    {"texto": "Is your plant leaning?! It's not sick. Here's why!", "cena": "pouca-luz", "enfase": ["leaning?!"], "choque": true},
+    {"texto": "Relax! It's not moving. It's growing crooked.", "cena": "calma", "enfase": ["crooked."]},
+    {"texto": "Indoors, light comes from one side, the window.", "cena": "pouca-luz", "lugar": "janela", "enfase": ["window."]},
+    {"texto": "A hormone, auxin, moves to the shady side of the stem.", "cena": "pouca-luz", "enfase": ["auxin,"]},
+    {"texto": "There, the cells stretch more. The dark side gets longer.", "cena": "pouca-luz", "enfase": ["longer."]},
+    {"texto": "So the stem bends towards the glass. That's phototropism.", "cena": "feliz", "enfase": ["phototropism."]},
+    {"texto": "But here's the thing: the bend won't undo itself.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["won't"], "choque": true},
+    {"texto": "The fix? Give the pot a quarter turn now and then.", "cena": "feliz", "enfase": ["quarter", "turn"]},
+    {"texto": "Only new shoots respond, so it straightens slowly.", "cena": "feliz", "enfase": ["slowly."]},
+    {"texto": "Long, pale stems and tiny leaves? It needs more light.", "cena": "pouca-luz", "lugar": "escritorio", "enfase": ["light."]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Why does my plant lean?",
+    "capa": {"texto": "I'm NOT sick, I'm leaning", "destaque": "NOT"},
+    "beats": [
+      {"texto": "Stop calling me sick! I'm leaning for a reason!", "cena": "pouca-luz", "enfase": ["Stop"], "choque": true},
+      {"texto": "Relax! I'm not moving. I'm just growing towards the light.", "cena": "calma", "lugar": "janela", "enfase": ["light."], "etiqueta": "Not sick"},
+      {"texto": "My shady side grows faster, so my stem bends to the window.", "cena": "pouca-luz", "enfase": ["shady"], "etiqueta": "Shady side grows more", "secao": "Why I lean", "carimbo": "Phototropism!"},
+      {"texto": "And I won't straighten up on my own.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["won't"], "etiqueta": "Bends stay bent"},
+      {"texto": "Give my pot a quarter turn now and then.", "cena": "feliz", "enfase": ["quarter"], "etiqueta": "Quarter turn", "secao": "The fix", "carimbo": "Turn me!"},
+      {"texto": "Long, pale stems? Then I really need more light.", "cena": "pouca-luz", "lugar": "escritorio", "enfase": ["light."], "etiqueta": "More light"},
+      {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
