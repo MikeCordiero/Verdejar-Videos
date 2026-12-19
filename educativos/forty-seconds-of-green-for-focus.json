@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "forty-seconds-of-green-for-focus",
+  "data": "2026-12-21",
+  "tema": "mente",
+  "titulo": "Green views and your focus",
+  "capa": {"texto": "40 seconds of green resets you", "destaque": "green"},
+  "padrao": "numero",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Pothos", "forma": "folhas"},
+  "legenda": "Hard focus tires your brain like a muscle, and screens never let it rest. Looking at something green, even for less than a minute, lets that focus refill, and you make fewer slips when you get back to work.\n\nKeep a leafy plant or a window with trees where you can see it, and look up at it whenever you feel stuck.",
+  "beats": [
+    {"texto": "Forty seconds of green can reset your tired brain!", "cena": "planta", "enfase": ["Forty", "green"], "choque": true},
+    {"texto": "Just looking at leaves, for less than a minute, helps you focus again.", "cena": "numero", "numero": "40 sec", "rotulo": "of looking at green", "enfase": ["focus"]},
+    {"texto": "Hard focus drains your brain, like a muscle that gets tired.", "cena": "corpo", "orgao": "cerebro", "enfase": ["drains"], "secao": "Why it works"},
+    {"texto": "Screens demand effort. Leaves hold your eyes gently, without asking for any.", "cena": "antes-depois", "antes": "Screen: hard focus", "depois": "Leaves: soft focus", "enfase": ["gently,"]},
+    {"texto": "While your eyes rest on green, your focus quietly refills.", "cena": "frase", "frase": "Rest your eyes, refill your focus", "enfase": ["refills."]},
+    {"texto": "After a short green break, people make fewer slips on boring tasks.", "cena": "grafico", "barras": [{"rotulo": "Grey view", "valor": 0.8}, {"rotulo": "Green view", "valor": 0.5}], "eixo": "Slips", "enfase": ["fewer"]},
+    {"texto": "Now here's how to use it every day.", "cena": "frase", "frase": "How to use it every day", "enfase": ["every"]},
+    {"texto": "Stuck on an email? Look away at a plant for forty seconds.", "cena": "exemplo", "local": "secretaria", "rotulo": "At your desk", "enfase": ["plant"], "secao": "In real life"},
+    {"texto": "Working from home? Turn your desk so you can see trees outside.", "cena": "exemplo", "local": "janela", "rotulo": "Home office", "enfase": ["trees"]},
+    {"texto": "No view? Put a leafy plant beside your screen, where your eyes land.", "cena": "exemplo", "local": "sala", "rotulo": "Small flat", "enfase": ["leafy"]},
+    {"texto": "And scrolling your phone is not a break. It's more hard focus.", "cena": "mito", "mito": "Scrolling is a break", "facto": "Your eyes need green", "enfase": ["scrolling"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Keep green in view, look up when you're stuck, and put the phone down.", "cena": "lista", "itens": ["Keep green in view", "Look up when you're stuck", "Put the phone down"], "enfase": ["green"]},
+    {"texto": "Send this to someone glued to their screen. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
