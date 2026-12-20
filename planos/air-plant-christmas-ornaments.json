@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "air-plant-christmas-ornaments",
+    "titulo": "Air plants as Christmas ornaments: how to keep them alive",
+    "planta": "Air plant"
+  },
+  "modelo": "erros",
+  "padrao": "lista",
+  "titulo": "3 air plant ornament mistakes",
+  "capa": {"texto": "3 mistakes killing your air plant", "destaque": "killing"},
+  "natal": true,
+  "lugar": "sala",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "creme"
+  },
+  "legenda": "An air plant on the Christmas tree is still a living plant. Give it bright filtered light, moving air and an open bauble, and let it dry completely after every soak.",
+  "beats": [
+    {"texto": "3 mistakes that kill your air plant ornament!", "cena": "triste", "lugar": "classico", "enfase": ["kill"], "choque": true},
+    {"texto": "Don't panic! It's a living plant, not a decoration.", "cena": "calma", "lugar": "sala", "enfase": ["living"]},
+    {"texto": "Mistake one: a dark corner next to the heating.", "cena": "pouca-luz", "enfase": ["dark"]},
+    {"texto": "It needs bright, filtered light. Hot, dry air dries it fast.", "cena": "ar-seco", "enfase": ["filtered"]},
+    {"texto": "Mistake two: a sealed glass globe.", "cena": "afogar", "enfase": ["sealed"]},
+    {"texto": "Moisture gets trapped, and it rots from the centre.", "cena": "afogar", "enfase": ["rots"]},
+    {"texto": "Know someone with air plant baubles? Send them this!", "cena": "afogar", "enfase": ["Send"]},
+    {"texto": "And the worst one?! Hanging it back up wet.", "cena": "triste", "enfase": ["wet."], "choque": true},
+    {"texto": "To water it, take it out and soak it.", "cena": "regar", "enfase": ["out"]},
+    {"texto": "Let it drain upside down until it feels dry.", "cena": "calma", "enfase": ["dry."]},
+    {"texto": "Then back into an open bauble, near the window.", "cena": "feliz", "lugar": "janela", "enfase": ["open"]},
+    {"texto": "Unsure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Air plants on the tree",
+    "capa": {"texto": "Don't hang me up WET", "destaque": "WET"},
+    "beats": [
+      {"texto": "Hang me back up wet and I'll rot!", "cena": "triste", "lugar": "classico", "enfase": ["rot!"], "choque": true},
+      {"texto": "Relax! I'm alive, not just a decoration.", "cena": "calma", "lugar": "sala", "enfase": ["alive,"], "etiqueta": "Living ornament"},
+      {"texto": "Don't hang me in a dark corner by the heater!", "cena": "ar-seco", "secao": "Mistake 1", "enfase": ["heater!"], "etiqueta": "Bright filtered light", "carimbo": "Too hot!"},
+      {"texto": "A sealed globe traps moisture. I can't breathe!", "cena": "afogar", "secao": "Mistake 2", "enfase": ["sealed"], "etiqueta": "Open baubles only", "carimbo": "Can't breathe!"},
+      {"texto": "Tell a friend with baubles on the tree!", "cena": "afogar", "enfase": ["friend"], "etiqueta": "Air must move"},
+      {"texto": "Take me out, soak me, then dry me upside down.", "cena": "regar", "lugar": "janela", "secao": "The fix", "enfase": ["dry"], "etiqueta": "Dry me fully", "carimbo": "Saved!"},
+      {"texto": "Unsure when I need a soak? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
