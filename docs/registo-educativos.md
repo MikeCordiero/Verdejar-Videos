@@ -14,3 +14,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-19 | let-your-herbs-flower-for-bees | ambiente | desafio | 187 | narrador | Let one herb flower, and watch the bees arrive! |
 | 2026-12-20 | poinsettia-is-not-deadly | mitos | mito | 220 | planta | Everyone says I'm deadly. I'm not! |
 | 2026-12-21 | forty-seconds-of-green-for-focus | mente | numero | 157 | narrador | Forty seconds of green can reset your tired brain! |
+| 2026-12-22 | ginger-settles-a-queasy-stomach | corpo | pergunta | 189 | planta | Feeling queasy? Do you know why I actually help?! |

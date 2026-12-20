@@ -1,0 +1,113 @@
+{
+  "tipo": "educativo",
+  "endereco": "ginger-settles-a-queasy-stomach",
+  "data": "2026-12-22",
+  "tema": "corpo",
+  "titulo": "Ginger and a queasy stomach",
+  "capa": {
+    "texto": "Queasy? Skip the ginger ale",
+    "destaque": "Skip"
+  },
+  "padrao": "pergunta",
+  "voz": "am_michael",
+  "fala": "planta",
+  "planta": {
+    "nome": "Ginger",
+    "forma": "folhas"
+  },
+  "legenda": "Ginger's spicy compounds, gingerols and shogaols, seem to help the stomach empty and quiet the signals that make you feel sick. That's why a warm cup of real ginger can settle a queasy stomach.\n\nSlice fresh ginger into hot water and let it steep for ten minutes. Most ginger ale has little or no real ginger, and pregnant people or anyone on blood thinners should ask a doctor first.",
+  "beats": [
+    {
+      "texto": "Feeling queasy? Do you know why I actually help?!",
+      "cena": "planta",
+      "enfase": ["queasy?", "why"],
+      "choque": true
+    },
+    {
+      "texto": "I'm ginger. My spicy root can ease nausea, especially the kind that comes with pregnancy.",
+      "cena": "planta",
+      "enfase": ["nausea,"]
+    },
+    {
+      "texto": "My heat comes from gingerols. Dry or cook me, and they turn into shogaols.",
+      "cena": "molecula",
+      "rotulo": "Gingerols",
+      "enfase": ["gingerols."],
+      "secao": "Why it works"
+    },
+    {
+      "texto": "In your stomach, they seem to help it empty, so food doesn't sit there churning.",
+      "cena": "corpo",
+      "orgao": "estomago",
+      "enfase": ["empty,"]
+    },
+    {
+      "texto": "They also seem to quiet the gut signals that tell your brain you feel sick.",
+      "cena": "antes-depois",
+      "antes": "Queasy and heavy",
+      "depois": "Settled and calm",
+      "enfase": ["quiet"]
+    },
+    {
+      "texto": "Now here's how to use me every day.",
+      "cena": "frase",
+      "frase": "How to use ginger every day",
+      "enfase": ["every"]
+    },
+    {
+      "texto": "Upset stomach? Slice a thumb of me into hot water and let it steep.",
+      "cena": "exemplo",
+      "local": "cozinha",
+      "rotulo": "Upset stomach",
+      "enfase": ["steep."],
+      "secao": "In real life"
+    },
+    {
+      "texto": "Ten minutes in the cup pulls my spicy compounds into the water.",
+      "cena": "numero",
+      "numero": "10 min",
+      "rotulo": "In hot water",
+      "enfase": ["Ten"]
+    },
+    {
+      "texto": "Reaching for ginger ale? Most of it has little or no real ginger, just sugar and bubbles.",
+      "cena": "mito",
+      "mito": "Ginger ale settles your stomach",
+      "facto": "Most has little real ginger",
+      "enfase": ["little", "sugar"]
+    },
+    {
+      "texto": "Bought too much? Keep me in the freezer. Frozen, I grate easily, skin and all.",
+      "cena": "exemplo",
+      "local": "cozinha",
+      "rotulo": "After shopping",
+      "enfase": ["freezer."]
+    },
+    {
+      "texto": "A knob with little buds can even sprout in a pot by a warm window.",
+      "cena": "exemplo",
+      "local": "janela",
+      "rotulo": "Grow your own",
+      "enfase": ["sprout"]
+    },
+    {
+      "texto": "One thing: I can cause heartburn. Pregnant, or on blood thinners? Ask your doctor first.",
+      "cena": "exemplo",
+      "local": "sala",
+      "rotulo": "Before you try",
+      "enfase": ["doctor"]
+    },
+    {
+      "texto": "So: steep me fresh, skip the soda, and keep me in the freezer.",
+      "cena": "lista",
+      "itens": ["Steep it fresh", "Skip the ginger ale", "Keep it in the freezer"],
+      "enfase": ["fresh,"],
+      "secao": "Try this"
+    },
+    {
+      "texto": "Send this to someone with a queasy stomach. And follow for more!",
+      "cena": "fim",
+      "enfase": ["Send", "follow"]
+    }
+  ]
+}
