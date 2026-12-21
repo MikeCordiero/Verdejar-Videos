@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "garlic-crush-and-wait",
+  "data": "2026-12-23",
+  "tema": "comida",
+  "titulo": "Garlic: crush it, then wait",
+  "capa": {"texto": "Stop cooking garlic right away", "destaque": "Stop"},
+  "padrao": "erro",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Garlic", "forma": "folhas", "cor": "branco"},
+  "legenda": "A whole garlic clove barely smells. Crushing it mixes a compound called alliin with an enzyme, alliinase, and together they make allicin, the sharp, healthy part of garlic. Heat stops that enzyme in about a minute.\n\nCrush or chop your garlic first, prep the rest of the meal for ten minutes, and only then put it in the pan. And a sprouting clove in a pot gives you mild garlic greens to snip all winter.",
+  "beats": [
+    {"texto": "Stop throwing chopped garlic straight into the pan!", "cena": "planta", "enfase": ["Stop", "straight"], "choque": true},
+    {"texto": "Give it ten minutes first, and you keep far more of what makes garlic good.", "cena": "numero", "numero": "10 min", "rotulo": "Crush, then wait", "enfase": ["ten"]},
+    {"texto": "A whole clove barely smells. Its two key parts are kept apart, in separate pockets.", "cena": "molecula", "rotulo": "Alliin + alliinase", "enfase": ["apart,"], "secao": "Why it works"},
+    {"texto": "Crushing breaks those pockets. An enzyme, alliinase, turns alliin into allicin, the sharp compound you smell.", "cena": "molecula", "rotulo": "Allicin", "enfase": ["allicin,"]},
+    {"texto": "But heat switches that enzyme off in about a minute. Straight into the pan, and it never finishes.", "cena": "antes-depois", "antes": "Straight into the pan", "depois": "Rested ten minutes", "enfase": ["minute."]},
+    {"texto": "Rest it first, and the good compounds are already made before the heat arrives.", "cena": "grafico", "barras": [{"rotulo": "Cooked at once", "valor": 0.3}, {"rotulo": "Rested first", "valor": 0.9}], "eixo": "Garlic compounds", "enfase": ["already"]},
+    {"texto": "Now here's how to use it every day.", "cena": "frase", "frase": "How to use it every day", "enfase": ["every"]},
+    {"texto": "Making dinner? Crush the garlic first, then chop the onions and the rest while it rests.", "cena": "exemplo", "local": "cozinha", "rotulo": "Dinner prep", "enfase": ["first,"], "secao": "In real life"},
+    {"texto": "Want the strongest kick? Stir crushed garlic into olive oil and lemon, and skip the heat.", "cena": "exemplo", "local": "cozinha", "rotulo": "Salad dressing", "enfase": ["skip"]},
+    {"texto": "Roasting whole heads? They turn sweet and mild, because nothing was crushed before the heat.", "cena": "exemplo", "local": "sala", "rotulo": "Sunday roast", "enfase": ["mild,"]},
+    {"texto": "Got a clove that's sprouting? Plant it in a pot and snip the green shoots like chives.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["snip"]},
+    {"texto": "Crush it, wait ten minutes, then cook. Or plant the sprouting one.", "cena": "lista", "itens": ["Crush or chop it first", "Wait ten minutes", "Then add the heat"], "enfase": ["wait"], "secao": "Try this"},
+    {"texto": "Send this to whoever cooks at your place. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
