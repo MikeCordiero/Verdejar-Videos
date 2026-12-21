@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-an-echeveria",
+    "titulo": "How to care for an echeveria",
+    "planta": "Echeveria"
+  },
+  "modelo": "erros",
+  "padrao": "antes-depois",
+  "titulo": "Stretched echeveria? One fix",
+  "capa": {"texto": "Your echeveria needs MORE light", "destaque": "MORE"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "cato",
+    "vaso": "terracota"
+  },
+  "pronuncia": {"echeveria": "etch-eh-VEER-ee-uh", "Echeveria": "etch-eh-VEER-ee-uh"},
+  "legenda": "An echeveria stores water in its leaves and wants plenty of light. A stretched, pale rosette asks for a brighter window; soft leaves ask for drier, gritty compost.",
+  "beats": [
+    {"texto": "From stretched to tight: your echeveria needs one change!", "cena": "pouca-luz", "lugar": "classico", "enfase": ["stretched", "one"], "choque": true},
+    {"texto": "Relax! Your echeveria isn't sick. It's hungry for light.", "cena": "calma", "lugar": "sala", "enfase": ["light."]},
+    {"texto": "Indoors, with too little light, the rosette stretches and fades.", "cena": "pouca-luz", "enfase": ["stretches"]},
+    {"texto": "So the one change is the brightest window you have.", "cena": "feliz", "lugar": "janela", "enfase": ["brightest"]},
+    {"texto": "But here's the thing. Light isn't what usually kills it.", "cena": "triste", "enfase": ["kills"]},
+    {"texto": "Wet compost does. Especially in the cold.", "cena": "afogar", "enfase": ["Wet", "cold."], "choque": true},
+    {"texto": "Soft, see-through leaves mean too much water.", "cena": "afogar", "enfase": ["Soft,"]},
+    {"texto": "Its thick leaves store water, so dry soil is fine.", "cena": "secura", "enfase": ["store"]},
+    {"texto": "Use gritty cactus compost and a pot with a drainage hole.", "cena": "dedo", "enfase": ["gritty"]},
+    {"texto": "Check the soil first, and water only once it's dry.", "cena": "regar", "lugar": "janela", "enfase": ["dry."]},
+    {"texto": "Every spot is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Echeveria: stretched and pale?",
+    "capa": {"texto": "I'm STRETCHING for light", "destaque": "STRETCHING"},
+    "beats": [
+      {"texto": "Keep me in this dark corner and I'll stretch!", "cena": "pouca-luz", "lugar": "classico", "enfase": ["stretch!"], "choque": true},
+      {"texto": "Relax! I'm not sick. I'm just hungry for light.", "cena": "calma", "lugar": "sala", "enfase": ["light."], "etiqueta": "Not sick"},
+      {"texto": "Without light, my rosette stretches and loses colour.", "cena": "pouca-luz", "secao": "The problem", "enfase": ["colour."], "etiqueta": "Too little light", "carimbo": "So pale!"},
+      {"texto": "Give me your brightest window, please!", "cena": "feliz", "lugar": "janela", "secao": "The fix", "enfase": ["brightest"], "etiqueta": "Brightest window", "carimbo": "Sunbathing!"},
+      {"texto": "But wet, cold compost is what really kills me.", "cena": "afogar", "secao": "The real danger", "enfase": ["kills"], "etiqueta": "Gritty, fast-draining", "carimbo": "Rotting!"},
+      {"texto": "My leaves store water. Check my soil first.", "cena": "dedo", "enfase": ["store"], "etiqueta": "Check the soil"},
+      {"texto": "Never sure when I need a drink? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

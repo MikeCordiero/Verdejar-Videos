@@ -85,3 +85,4 @@
 | 2026-12-19 | how-to-plant-an-amaryllis-bulb | erros (sala) | erro | Stop burying your amaryllis bulb this Christmas! |
 | 2026-12-19 | oman-botanic-garden-desert-plants | erros (cozinha) | segredo | Your aloe vera hides a secret about watering! |
 | 2026-12-20 | air-plant-christmas-ornaments | erros (sala) | lista | 3 mistakes that kill your air plant ornament! |
+| 2026-12-21 | how-to-care-for-an-echeveria | erros (janela) | antes-depois | From stretched to tight: your echeveria needs one change! |
