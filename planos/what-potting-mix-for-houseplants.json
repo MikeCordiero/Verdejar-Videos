@@ -1,0 +1,46 @@
+{
+  "artigo": {
+    "endereco": "what-potting-mix-for-houseplants",
+    "titulo": "What potting mix is best for houseplants?",
+    "planta": "Monstera"
+  },
+  "modelo": "erros",
+  "padrao": "lista",
+  "titulo": "3 potting mix mistakes",
+  "capa": {"texto": "Stop SUFFOCATING your roots", "destaque": "SUFFOCATING"},
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "terracota"
+  },
+  "legenda": "Houseplants need a compost made for containers, never soil from the garden. And those crocks at the bottom of the pot? They hold water next to the roots.",
+  "beats": [
+    {"texto": "3 potting mix mistakes that suffocate your roots!", "cena": "afogar", "lugar": "classico", "enfase": ["suffocate"], "choque": true},
+    {"texto": "Relax! The right mix is easy to find.", "cena": "calma", "lugar": "cozinha", "enfase": ["easy"]},
+    {"texto": "Mistake one: soil dug from the garden.", "cena": "afogar", "enfase": ["garden."]},
+    {"texto": "Every watering packs it down, and it carries microbes.", "cena": "afogar", "enfase": ["packs"]},
+    {"texto": "Mistake two: reusing old compost from another plant.", "cena": "triste", "enfase": ["old"]},
+    {"texto": "It can pass root rot fungi to the next one.", "cena": "afogar", "enfase": ["fungi"]},
+    {"texto": "Send this to a friend who repots! And the worst one?", "cena": "afogar", "enfase": ["worst"]},
+    {"texto": "Crocks or gravel at the bottom of the pot!", "cena": "afogar", "enfase": ["Crocks"], "choque": true},
+    {"texto": "Water sits just above them, right next to the roots.", "cena": "afogar", "enfase": ["roots."]},
+    {"texto": "Use houseplant compost, add perlite if it's heavy, and keep a clear hole.", "cena": "regar", "enfase": ["perlite", "hole."]},
+    {"texto": "Every mix dries differently. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Monstera: wrong potting mix?",
+    "capa": {"texto": "My roots can't BREATHE", "destaque": "BREATHE"},
+    "beats": [
+      {"texto": "You're drowning my roots and don't even know it!", "cena": "afogar", "lugar": "classico", "enfase": ["drowning"], "choque": true},
+      {"texto": "Relax! I'm not dying. I just need a better mix.", "cena": "calma", "lugar": "cozinha", "enfase": ["mix."], "etiqueta": "Wrong potting mix"},
+      {"texto": "Garden soil packs down in my pot. My roots can't breathe!", "cena": "afogar", "secao": "Mistake 1", "enfase": ["breathe!"], "etiqueta": "No garden soil", "carimbo": "Suffocating!"},
+      {"texto": "Know a plant killer? Send them this!", "cena": "afogar", "enfase": ["Send"]},
+      {"texto": "Crocks at the bottom?! Water sits right by my roots.", "cena": "afogar", "secao": "Mistake 2", "enfase": ["Crocks"], "etiqueta": "No crocks"},
+      {"texto": "Give me compost with bark and perlite, and a clear hole.", "cena": "regar", "secao": "The fix", "enfase": ["bark", "perlite,"], "etiqueta": "Bark and perlite", "carimbo": "Saved!"},
+      {"texto": "Never sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
