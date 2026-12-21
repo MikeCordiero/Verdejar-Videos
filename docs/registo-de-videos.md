@@ -87,3 +87,4 @@
 | 2026-12-20 | air-plant-christmas-ornaments | erros (sala) | lista | 3 mistakes that kill your air plant ornament! |
 | 2026-12-21 | how-to-care-for-an-echeveria | erros (janela) | antes-depois | From stretched to tight: your echeveria needs one change! |
 | 2026-12-21 | living-stones-the-plant-that-looks-like-a-pebble | sintoma (sala) | mito | Your living stone is shrivelling?! Don't water it! |
+| 2026-12-21 | how-to-care-for-skimmia-in-a-pot | erros (varanda) | erro | Stop putting your skimmia in the sun! |

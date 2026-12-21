@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-skimmia-in-a-pot",
+    "titulo": "Skimmia in a pot at Christmas: how to care for it",
+    "planta": "Skimmia"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Keep your skimmia out of sun",
+  "capa": {"texto": "Your skimmia wants SHADE", "destaque": "SHADE"},
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {
+    "forma": "flor",
+    "vaso": "creme",
+    "corFlor": "vermelho"
+  },
+  "pronuncia": {"skimmia": "SKIM-ee-uh", "Skimmia": "SKIM-ee-uh"},
+  "legenda": "Skimmia is the Christmas shrub for a shady doorway. Keep it outdoors out of strong sun, in compost that stays moist but never waterlogged.",
+  "beats": [
+    {"texto": "Stop putting your skimmia in the sun!", "cena": "sol-forte", "lugar": "classico", "enfase": ["Stop", "sun!"], "choque": true},
+    {"texto": "Relax! It's an easy shrub. It just loves the shade.", "cena": "calma", "lugar": "varanda", "enfase": ["shade."]},
+    {"texto": "Strong sun scorches the leaves and turns them yellow.", "cena": "sol-forte", "enfase": ["yellow."]},
+    {"texto": "Dry, poor soil does the same.", "cena": "secura", "enfase": ["Dry,"]},
+    {"texto": "So keep it outdoors, by a shady door or balcony.", "cena": "feliz", "lugar": "varanda", "enfase": ["shady"]},
+    {"texto": "But here's the thing. A full saucer drowns the roots.", "cena": "afogar", "enfase": ["drowns"], "choque": true},
+    {"texto": "Its roots hate soggy soil, and they hate drought too.", "cena": "secura", "enfase": ["soggy", "drought"]},
+    {"texto": "Check the soil first, water until it drains, then empty the saucer.", "cena": "regar", "lugar": "varanda", "enfase": ["empty"]},
+    {"texto": "No berries?! Only females carry them, with a male nearby.", "cena": "feliz", "enfase": ["females"]},
+    {"texto": "Every pot is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Skimmia: yellow leaves?",
+    "capa": {"texto": "Sun turns me YELLOW", "destaque": "YELLOW"},
+    "beats": [
+      {"texto": "Leave me in this sun and I'll turn yellow!", "cena": "sol-forte", "lugar": "classico", "enfase": ["yellow!"], "choque": true},
+      {"texto": "Relax! I'm not dying. I just love the shade.", "cena": "calma", "lugar": "varanda", "enfase": ["shade."], "etiqueta": "Shade lover"},
+      {"texto": "Strong sun scorches my leaves.", "cena": "sol-forte", "secao": "The problem", "enfase": ["scorches"], "etiqueta": "No strong sun", "carimbo": "Scorched!"},
+      {"texto": "Give me a shady door or balcony, please!", "cena": "feliz", "lugar": "varanda", "secao": "The fix", "enfase": ["shady"], "etiqueta": "Outdoors, in shade"},
+      {"texto": "And empty my saucer! My roots hate soggy soil.", "cena": "afogar", "enfase": ["empty"], "etiqueta": "Empty the saucer", "carimbo": "Drowning!"},
+      {"texto": "Check my soil first, then water me until it drains.", "cena": "regar", "enfase": ["first,"], "etiqueta": "Check the soil", "carimbo": "Saved!"},
+      {"texto": "Never sure when I need a drink? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
