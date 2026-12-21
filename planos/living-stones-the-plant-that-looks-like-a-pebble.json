@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "living-stones-the-plant-that-looks-like-a-pebble",
+    "titulo": "Living stones: why does this plant look like a pebble?",
+    "planta": "Living stones"
+  },
+  "modelo": "sintoma",
+  "padrao": "mito",
+  "titulo": "Shrivelling living stone?",
+  "capa": {"texto": "Your pebble plant is NOT dying", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {
+    "forma": "cato",
+    "vaso": "creme"
+  },
+  "pronuncia": {"Lithops": "LITH-ops", "lithops": "LITH-ops"},
+  "legenda": "Living stones look like pebbles so animals don't eat them. When the old leaves shrivel, the plant is swapping them for new ones: hold the water until they're dry skin.",
+  "beats": [
+    {"texto": "Your living stone is shrivelling?! Don't water it!", "cena": "triste", "lugar": "classico", "enfase": ["shrivelling?!", "Don't"], "choque": true},
+    {"texto": "Relax! It's not dying. It's changing its leaves.", "cena": "calma", "lugar": "sala", "enfase": ["changing"]},
+    {"texto": "They look like pebbles so animals don't eat them.", "cena": "feliz", "enfase": ["pebbles"]},
+    {"texto": "Each pebble is really two plump leaves, full of water.", "cena": "feliz", "enfase": ["leaves,"]},
+    {"texto": "Once a year, new leaves grow from the middle.", "cena": "calma", "enfase": ["new"]},
+    {"texto": "The old pair slowly dries into a thin papery skin.", "cena": "triste", "enfase": ["papery"]},
+    {"texto": "That's not thirst. The new leaves drink from the old ones.", "cena": "secura", "enfase": ["not", "drink"]},
+    {"texto": "Water now, and the plant swells and can rot.", "cena": "afogar", "enfase": ["rot."], "choque": true},
+    {"texto": "Outside the change, wrinkles can mean thirst. Check the soil first.", "cena": "dedo", "enfase": ["Check"]},
+    {"texto": "Give it your sunniest window, or it stretches.", "cena": "feliz", "lugar": "janela", "enfase": ["sunniest"]},
+    {"texto": "Every plant is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Living stones: shrivelling?",
+    "capa": {"texto": "I'm NOT dying, don't water me", "destaque": "NOT"},
+    "beats": [
+      {"texto": "Don't you dare water me right now!", "cena": "triste", "lugar": "classico", "enfase": ["dare"], "choque": true},
+      {"texto": "Relax! I'm not dying. I'm changing my leaves.", "cena": "calma", "lugar": "sala", "enfase": ["changing"], "etiqueta": "Not dying"},
+      {"texto": "I look like a pebble so nobody eats me.", "cena": "feliz", "secao": "My disguise", "enfase": ["pebble"], "etiqueta": "Pebble disguise", "carimbo": "Camouflage!"},
+      {"texto": "Once a year, my new leaves drink up the old ones.", "cena": "secura", "secao": "The leaf change", "enfase": ["drink"], "etiqueta": "New leaves inside", "carimbo": "Not thirsty!"},
+      {"texto": "Water me then, and I swell and rot.", "cena": "afogar", "enfase": ["rot."], "etiqueta": "No water now", "carimbo": "Rotting!"},
+      {"texto": "Give me your sunniest window, and check my soil first.", "cena": "feliz", "lugar": "janela", "secao": "The fix", "enfase": ["sunniest"], "etiqueta": "Sunniest window"},
+      {"texto": "Never sure when I need a drink? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
