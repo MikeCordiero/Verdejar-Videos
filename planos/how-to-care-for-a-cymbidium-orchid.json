@@ -1,0 +1,43 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-cymbidium-orchid",
+    "titulo": "How to care for a cymbidium orchid in winter",
+    "planta": "Cymbidium orchid"
+  },
+  "modelo": "sintoma",
+  "padrao": "segredo",
+  "titulo": "Cymbidium dropping buds?",
+  "capa": {"texto": "Your orchid WANTS cool nights", "destaque": "WANTS"},
+  "natal": true,
+  "lugar": "quarto",
+  "planta": {"forma": "flor", "vaso": "creme", "corFlor": "rosa"},
+  "pronuncia": {"cymbidium": "sim-BID-ee-um"},
+  "legenda": "A cymbidium isn't like the orchid on most windowsills: it likes things gently cool. Keep it bright and away from the heating while the buds are closed, and let the cool autumn nights set next year's flowers.",
+  "beats": [
+    {"texto": "Dropping buds?! Your cymbidium orchid is hiding a secret!", "cena": "ar-seco", "lugar": "sala", "enfase": ["secret!"], "choque": true},
+    {"texto": "Don't panic! It's probably just too warm.", "cena": "calma", "enfase": ["warm."]},
+    {"texto": "Moth orchids love a warm home. This one doesn't.", "cena": "feliz", "enfase": ["doesn't."]},
+    {"texto": "Warm nights turn closed buds yellow, and they fall off.", "cena": "triste", "lugar": "sala", "enfase": ["yellow,"]},
+    {"texto": "So keep it in your coolest bright room, away from the radiator.", "cena": "calma", "lugar": "janela", "enfase": ["coolest"]},
+    {"texto": "Flowers already open?! Then it can join your Christmas dinner.", "cena": "feliz", "lugar": "sala", "enfase": ["open?!"]},
+    {"texto": "Before you water, push a finger in. If it's damp, wait.", "cena": "dedo", "seco": false, "lugar": "cozinha", "enfase": ["wait."]},
+    {"texto": "When it's almost dry, water well and let it drain.", "cena": "regar", "enfase": ["drain."]},
+    {"texto": "And the secret? Cool autumn nights bring the flowers back!", "cena": "feliz", "lugar": "varanda", "enfase": ["Cool"]},
+    {"texto": "Every home is different. There's an app that tells you when to water.", "cena": "app", "lugar": "janela", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Cymbidium: falling buds?",
+    "capa": {"texto": "Your radiator is ruining me", "destaque": "ruining"},
+    "beats": [
+      {"texto": "Your radiator is making me drop all my buds!", "cena": "ar-seco", "lugar": "sala", "enfase": ["drop"], "choque": true},
+      {"texto": "Relax! I'm not dying. I'm just far too warm.", "cena": "calma", "enfase": ["warm."], "etiqueta": "Not dying"},
+      {"texto": "I'm a cymbidium. I'm the orchid that likes it cool!", "cena": "feliz", "lugar": "quarto", "secao": "My secret", "enfase": ["cool!"], "etiqueta": "Likes it cool", "carimbo": "Cool orchid!"},
+      {"texto": "Give me your coolest bright room until my buds open.", "cena": "calma", "lugar": "janela", "secao": "The fix", "enfase": ["coolest"], "etiqueta": "Cool, bright room"},
+      {"texto": "Check my pot first. Still damp? Not today, thank you!", "cena": "dedo", "seco": false, "enfase": ["damp?"], "etiqueta": "Almost dry, then water", "carimbo": "Not today!"},
+      {"texto": "And those cool autumn nights? They make me flower again!", "cena": "feliz", "lugar": "varanda", "secao": "Flowers again", "enfase": ["flower"], "etiqueta": "Cool autumn nights", "carimbo": "I'm back!"},
+      {"texto": "Not sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
