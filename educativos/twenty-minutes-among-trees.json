@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "twenty-minutes-among-trees",
+  "data": "2026-12-24",
+  "tema": "mente",
+  "titulo": "Trees and your stress",
+  "capa": {"texto": "20 minutes of trees, less stress", "destaque": "trees"},
+  "padrao": "desafio",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Pine", "forma": "erva"},
+  "legenda": "Your body makes a stress hormone called cortisol, and time around trees helps bring it down. The sweet spot is twenty to thirty minutes, and you don't even have to walk fast: sitting on a bench counts too.\n\nPick the nearest park or a street with trees, put your phone on silent, and give yourself a slow break, especially on a loud, busy day like today.",
+  "beats": [
+    {"texto": "Give trees twenty minutes, and feel your stress drop!", "cena": "planta", "enfase": ["twenty", "stress"], "choque": true},
+    {"texto": "That's all it takes for your body to start calming down.", "cena": "numero", "numero": "20 min", "rotulo": "around trees", "enfase": ["calming"]},
+    {"texto": "When you're stressed, your body releases a hormone called cortisol. It keeps you on alert.", "cena": "molecula", "rotulo": "Cortisol", "enfase": ["cortisol."], "secao": "Why it works"},
+    {"texto": "Among trees, cortisol goes down. Your pulse slows, and your blood pressure eases.", "cena": "corpo", "orgao": "coracao", "enfase": ["slows,"]},
+    {"texto": "The same walk through busy streets doesn't calm you as much.", "cena": "grafico", "barras": [{"rotulo": "City walk", "valor": 0.8}, {"rotulo": "Forest walk", "valor": 0.6}], "eixo": "Stress hormone", "enfase": ["streets"]},
+    {"texto": "Even the scent may help. Pine trees release pinene, that fresh, woody smell.", "cena": "molecula", "rotulo": "Pinene", "enfase": ["scent"]},
+    {"texto": "And you don't have to exercise. Sitting on a bench counts too.", "cena": "mito", "mito": "You need a long hike", "facto": "Sitting counts too", "enfase": ["Sitting"]},
+    {"texto": "Now here's how to fit it into a busy day.", "cena": "frase", "frase": "How to fit it into a busy day", "enfase": ["busy"]},
+    {"texto": "House full of family? Slip out for a slow walk to the nearest park.", "cena": "exemplo", "local": "rua", "rotulo": "Holiday chaos", "enfase": ["slow"], "secao": "In real life"},
+    {"texto": "Long day at work? Take your lunch break under a tree.", "cena": "exemplo", "local": "secretaria", "rotulo": "Lunch break", "enfase": ["lunch"]},
+    {"texto": "Meeting a friend? Skip the noisy café, and talk on a park bench.", "cena": "exemplo", "local": "rua", "rotulo": "Catching up", "enfase": ["bench."]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Find some trees, silence your phone, and stay for twenty minutes.", "cena": "lista", "itens": ["Find some trees", "Silence your phone", "Stay for twenty minutes"], "enfase": ["trees,"]},
+    {"texto": "Send this to someone who needs a quiet moment today. And follow for more!", "cena": "fim", "enfase": ["quiet", "follow"]}
+  ]
+}
