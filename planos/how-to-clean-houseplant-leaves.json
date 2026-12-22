@@ -1,0 +1,43 @@
+{
+  "artigo": {
+    "endereco": "how-to-clean-houseplant-leaves",
+    "titulo": "How to clean houseplant leaves (and how often)",
+    "planta": "Rubber plant"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Skip the leaf shine!",
+  "capa": {"texto": "Leaf shine is NOT helping", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "Dusty leaves get less light, and too much leaf shine only leaves a sticky layer that gathers more dust. A soft cloth and plain water do the job on big, smooth leaves.",
+  "beats": [
+    {"texto": "Stop spraying leaf shine on your dusty rubber plant!", "cena": "triste", "lugar": "classico", "enfase": ["Stop"], "choque": true},
+    {"texto": "Relax! A soft cloth and plain water are enough.", "cena": "calma", "lugar": "escritorio", "enfase": ["water"]},
+    {"texto": "Dust blocks the light your plant lives on.", "cena": "pouca-luz", "enfase": ["light"]},
+    {"texto": "It can clog the tiny pores it breathes through, too.", "cena": "triste", "enfase": ["pores"]},
+    {"texto": "Too much leaf shine plugs those pores, and gathers even more dust!", "cena": "triste", "lugar": "sala", "enfase": ["more", "dust!"], "choque": true},
+    {"texto": "So wipe big, smooth leaves with a damp cloth, both sides.", "cena": "feliz", "enfase": ["damp", "cloth,"]},
+    {"texto": "Lots of small leaves?! Give them a gentle, lukewarm shower.", "cena": "regar", "lugar": "casa-de-banho", "enfase": ["shower."]},
+    {"texto": "Fuzzy leaves, like African violets?! Use a soft, dry brush.", "cena": "feliz", "lugar": "janela", "enfase": ["dry", "brush."]},
+    {"texto": "Not sure it's time?! Run a finger along a leaf.", "cena": "calma", "lugar": "escritorio", "enfase": ["finger"]},
+    {"texto": "Comes up grey?! Time to clean.", "cena": "feliz", "enfase": ["grey?!"]},
+    {"texto": "Every plant is different. There's an app that reminds you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Rubber plant: dusty leaves?",
+    "capa": {"texto": "I'm NOT dying, I'm dusty", "destaque": "dusty"},
+    "beats": [
+      {"texto": "You're smothering me and you don't even know it!", "cena": "triste", "lugar": "classico", "enfase": ["smothering"], "choque": true},
+      {"texto": "Relax! I'm not dying. I'm just dusty.", "cena": "calma", "lugar": "escritorio", "enfase": ["dusty."], "etiqueta": "Just dusty"},
+      {"texto": "Dust steals my light, and I live on light!", "cena": "pouca-luz", "enfase": ["steals"], "etiqueta": "Dust blocks light"},
+      {"texto": "And leaf shine?! Too much of it plugs my pores!", "cena": "triste", "lugar": "sala", "enfase": ["plugs"], "etiqueta": "Skip leaf shine", "carimbo": "Sticky!"},
+      {"texto": "Just wipe me with a damp cloth. Both sides, please!", "cena": "feliz", "secao": "The fix", "enfase": ["damp", "cloth."], "etiqueta": "Damp cloth", "carimbo": "So fresh!"},
+      {"texto": "My fuzzy friends, the African violets?! Dry brush only!", "cena": "feliz", "lugar": "janela", "enfase": ["Dry", "brush"], "etiqueta": "Fuzzy? Dry brush"},
+      {"texto": "Never sure what I need? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
