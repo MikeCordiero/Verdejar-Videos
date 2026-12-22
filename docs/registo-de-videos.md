@@ -89,3 +89,4 @@
 | 2026-12-21 | living-stones-the-plant-that-looks-like-a-pebble | sintoma (sala) | mito | Your living stone is shrivelling?! Don't water it! |
 | 2026-12-21 | how-to-care-for-skimmia-in-a-pot | erros (varanda) | erro | Stop putting your skimmia in the sun! |
 | 2026-12-21 | what-potting-mix-for-houseplants | erros (cozinha) | lista | 3 potting mix mistakes that suffocate your roots! |
+| 2026-12-22 | how-to-care-for-a-ponytail-palm | sintoma (sala) | pergunta | Why is your ponytail palm's base going soft?! |

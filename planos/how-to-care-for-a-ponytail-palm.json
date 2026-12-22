@@ -1,0 +1,43 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-ponytail-palm",
+    "titulo": "How to care for a ponytail palm",
+    "planta": "Ponytail palm"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Ponytail palm: soft base?",
+  "capa": {"texto": "Soft base? STOP watering your palm", "destaque": "STOP"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "palmeira", "vaso": "azul"},
+  "legenda": "A ponytail palm stores water in its swollen base, so a missed watering does less harm than too much. A soft base with yellow leaves asks for drier compost; brown, dry tips ask for a steadier rhythm.",
+  "beats": [
+    {"texto": "Why is your ponytail palm's base going soft?!", "cena": "triste", "lugar": "classico", "enfase": ["soft"], "choque": true},
+    {"texto": "Don't panic! Your plant is telling you something.", "cena": "calma", "lugar": "sala", "enfase": ["telling"]},
+    {"texto": "That swollen base is its water tank.", "cena": "feliz", "enfase": ["tank."]},
+    {"texto": "So a missed watering does little harm.", "cena": "secura", "enfase": ["little"]},
+    {"texto": "But soggy compost? The roots start to rot.", "cena": "afogar", "enfase": ["rot."], "choque": true},
+    {"texto": "A soft base and yellow leaves usually mean too much water.", "cena": "triste", "enfase": ["yellow"]},
+    {"texto": "Brown, dry tips are different. That's uneven watering, or very dry air.", "cena": "ar-seco", "enfase": ["tips"]},
+    {"texto": "So here's the fix. Stop watering, and let the compost dry.", "cena": "dedo", "enfase": ["Stop"]},
+    {"texto": "Then water only when the soil is nearly dry.", "cena": "regar", "enfase": ["nearly"]},
+    {"texto": "Give it a bright window, and a pot with holes.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Ponytail palm: too much water",
+    "capa": {"texto": "Put the watering can DOWN", "destaque": "DOWN"},
+    "beats": [
+      {"texto": "One more drink and I'm going to rot!", "cena": "afogar", "lugar": "classico", "enfase": ["rot!"], "choque": true},
+      {"texto": "Relax! You can still help me. Look at my big base.", "cena": "calma", "lugar": "sala", "enfase": ["base."], "etiqueta": "Look at my base"},
+      {"texto": "That's my water tank. I carry my own drinks!", "cena": "feliz", "secao": "My secret", "enfase": ["tank."], "etiqueta": "Stores water", "carimbo": "Water tank!"},
+      {"texto": "If it goes soft and my leaves turn yellow, I'm drowning.", "cena": "afogar", "secao": "The warning sign", "enfase": ["soft"], "etiqueta": "Soft base, yellow leaves", "carimbo": "Drowning!"},
+      {"texto": "So stop, and let my soil get nearly dry.", "cena": "dedo", "secao": "The fix", "enfase": ["stop,"], "etiqueta": "Check the soil"},
+      {"texto": "And give me a bright window, please!", "cena": "feliz", "lugar": "janela", "enfase": ["bright"], "etiqueta": "Bright window", "carimbo": "Much better!"},
+      {"texto": "Not sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
