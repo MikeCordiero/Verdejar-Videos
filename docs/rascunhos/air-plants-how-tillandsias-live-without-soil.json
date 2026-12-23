@@ -1,0 +1,49 @@
+{
+  "artigo": {
+    "endereco": "air-plants-how-tillandsias-live-without-soil",
+    "titulo": "Air plants: how do tillandsias live without soil?",
+    "planta": "Air plant"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Air plants don't live on air",
+  "capa": {"texto": "Your air plant can't live on AIR", "destaque": "AIR"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {
+    "forma": "folhagem",
+    "vaso": "lilas"
+  },
+  "legenda": "No soil doesn't mean no water. Air plants drink through tiny scales on their leaves, so soak the leaves, then let them drain upside down.",
+  "beats": [
+    {"texto": "Think your air plant lives on air?! Wrong!", "cena": "triste", "lugar": "classico", "enfase": ["Wrong!"], "choque": true},
+    {"texto": "Relax! The name is misleading.", "cena": "calma", "lugar": "janela", "enfase": ["misleading."]},
+    {"texto": "It doesn't need soil. But it does need water.", "cena": "secura", "enfase": ["water."]},
+    {"texto": "Tiny silver scales cover its leaves, and they do the drinking.", "cena": "feliz", "enfase": ["scales"]},
+    {"texto": "Water rushes in fast, then escapes slowly.", "cena": "regar", "enfase": ["fast,"]},
+    {"texto": "The roots?! They mostly just hold on.", "cena": "calma", "enfase": ["hold"]},
+    {"texto": "In the wild, it catches rain and fog.", "cena": "feliz", "lugar": "varanda", "enfase": ["fog."]},
+    {"texto": "But your living room?! The heating dries the air.", "cena": "ar-seco", "lugar": "sala", "enfase": ["dries"]},
+    {"texto": "So soak the leaves. No potting soil needed.", "cena": "regar", "lugar": "janela", "enfase": ["leaves."]},
+    {"texto": "Then shake it, and let it drain upside down.", "cena": "calma", "enfase": ["drain"]},
+    {"texto": "Trapped water can rot the centre.", "cena": "afogar", "enfase": ["rot"], "choque": true},
+    {"texto": "Give it bright light, but no harsh sun.", "cena": "feliz", "enfase": ["bright"]},
+    {"texto": "Unsure when? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Air plants need water too",
+    "capa": {"texto": "I can't live on AIR alone", "destaque": "AIR"},
+    "beats": [
+      {"texto": "I can't live on air! I'm dying of thirst!", "cena": "triste", "lugar": "classico", "enfase": ["thirst!"], "choque": true},
+      {"texto": "Relax! You can still save me. Blame my name.", "cena": "calma", "lugar": "sala", "enfase": ["name."], "etiqueta": "No soil, still thirsty"},
+      {"texto": "See my silver scales? I drink through my leaves!", "cena": "feliz", "secao": "My secret", "enfase": ["leaves!"], "etiqueta": "Leaves do the drinking", "carimbo": "Leaf drinker"},
+      {"texto": "My roots?! I only use them to hold on.", "cena": "calma", "enfase": ["hold"], "etiqueta": "Roots just hold on"},
+      {"texto": "And your heating dries me out!", "cena": "ar-seco", "secao": "The problem", "enfase": ["dries"], "etiqueta": "Dry indoor air", "carimbo": "Too dry!"},
+      {"texto": "So give my leaves a good soak.", "cena": "regar", "lugar": "janela", "secao": "The fix", "enfase": ["soak."], "etiqueta": "Soak the leaves", "carimbo": "Saved!"},
+      {"texto": "Then drain me upside down, or my centre can rot.", "cena": "afogar", "enfase": ["upside"], "etiqueta": "Drain upside down"},
+      {"texto": "Unsure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
