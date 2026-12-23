@@ -1,0 +1,30 @@
+{
+  "tipo": "educativo",
+  "endereco": "oat-bath-for-itchy-winter-skin",
+  "data": "2026-12-25",
+  "tema": "pele",
+  "titulo": "Oats for dry, itchy skin",
+  "capa": {"texto": "Don't eat this. BATHE in it", "destaque": "BATHE"},
+  "padrao": "contraintuitivo",
+  "voz": "bm_fable",
+  "fala": "planta",
+  "planta": {"nome": "Oats", "forma": "espiga", "cor": "amarelo"},
+  "legenda": "Oats ground into a very fine powder can calm dry, itchy skin. In the bath they leave a soft film that helps skin hold on to water and keeps irritants out.\n\nUse plain, unflavoured oats, lukewarm water and a short soak of ten to fifteen minutes. Pat dry and moisturise while your skin is still damp. Skip it if you're allergic to oats.",
+  "beats": [
+    {"texto": "Itchy winter skin? Don't eat me, bathe in me!", "cena": "planta", "enfase": ["bathe"], "choque": true},
+    {"texto": "I'm oats. Yes, your breakfast. And I can calm dry, itchy skin.", "cena": "planta", "enfase": ["calm"]},
+    {"texto": "I'm rich in beta-glucan, a natural sugar that holds on to water.", "cena": "molecula", "rotulo": "Beta-glucan", "enfase": ["water."], "secao": "Why it works"},
+    {"texto": "Ground very fine, I leave a soft film on your skin.", "cena": "corpo", "orgao": "pele", "enfase": ["film"]},
+    {"texto": "My film helps keep moisture in and irritants out.", "cena": "antes-depois", "antes": "Dry and itchy", "depois": "Soft and calm", "enfase": ["moisture"]},
+    {"texto": "But a hot bath undoes my work. Hot water dries your skin even more.", "cena": "mito", "mito": "Hot baths help dry skin", "facto": "Lukewarm is kinder", "enfase": ["hot"]},
+    {"texto": "Now here's how to use me tonight.", "cena": "frase", "frase": "How to use me tonight", "enfase": ["tonight."]},
+    {"texto": "Take a cup of plain oats and blend me into a very fine powder.", "cena": "exemplo", "local": "cozinha", "rotulo": "In the kitchen", "enfase": ["powder."], "secao": "In real life"},
+    {"texto": "Test me in a glass of water. If it turns milky, I'm ready.", "cena": "exemplo", "local": "cozinha", "rotulo": "The milky test", "enfase": ["milky,"]},
+    {"texto": "Stir me into a lukewarm bath, and soak for ten to fifteen minutes.", "cena": "exemplo", "local": "banho", "rotulo": "Bath time", "enfase": ["lukewarm"]},
+    {"texto": "Pat yourself dry, and put on moisturiser while your skin is still damp.", "cena": "exemplo", "local": "cama", "rotulo": "Before bed", "enfase": ["damp."]},
+    {"texto": "Allergic to oats? Skip me. And if the itch won't stop, see a doctor.", "cena": "frase", "frase": "Allergic to oats? Skip me", "enfase": ["Skip"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Blend me fine, keep the water lukewarm, and moisturise after.", "cena": "lista", "itens": ["Blend the oats fine", "Keep the water lukewarm", "Moisturise after"], "enfase": ["fine,"]},
+    {"texto": "Send this to someone with itchy winter skin. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
