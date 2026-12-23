@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-kentia-palm",
+    "titulo": "How to care for a kentia palm",
+    "planta": "Kentia palm"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Kentia palm: too much sun?",
+  "capa": {"texto": "Your palm does NOT want that sun", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "palmeira", "vaso": "creme"},
+  "pronuncia": {"kentia": "KEN-tee-uh"},
+  "legenda": "A kentia palm copes with low light, dry air and cool rooms. What harms it is strong sun through glass and compost that stays wet. Give it soft, bright light, and let the top of the soil dry first.",
+  "beats": [
+    {"texto": "Think your kentia palm needs strong sun?! Think again!", "cena": "sol-forte", "lugar": "classico", "enfase": ["sun?!"], "choque": true},
+    {"texto": "Relax! It's one of the easier palms to keep indoors.", "cena": "calma", "lugar": "sala", "enfase": ["easier"]},
+    {"texto": "But strong sun through glass scorches its leaves.", "cena": "sol-forte", "lugar": "janela", "enfase": ["scorches"]},
+    {"texto": "It even copes in a dim bedroom.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["dim"]},
+    {"texto": "It just looks fuller in soft, bright light.", "cena": "feliz", "lugar": "sala", "enfase": ["soft,"]},
+    {"texto": "And the bigger danger? Too much water.", "cena": "afogar", "enfase": ["water."], "choque": true},
+    {"texto": "In soggy soil, the roots rot and the leaves turn yellow.", "cena": "triste", "enfase": ["yellow."]},
+    {"texto": "So push a finger in. Water only when the top is dry.", "cena": "dedo", "enfase": ["finger"]},
+    {"texto": "In winter it drinks less, because the soil dries more slowly.", "cena": "frio", "lugar": "janela", "enfase": ["less,"]},
+    {"texto": "And be patient. A few new leaves a year is normal.", "cena": "feliz", "lugar": "sala", "enfase": ["patient."]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Kentia palm: too much sun",
+    "capa": {"texto": "Close the curtain! I'm BURNING", "destaque": "BURNING"},
+    "beats": [
+      {"texto": "Close that curtain! You're burning me alive!", "cena": "sol-forte", "lugar": "janela", "enfase": ["burning"], "choque": true},
+      {"texto": "Phew! I'm fine. I just need a softer spot.", "cena": "calma", "lugar": "sala", "enfase": ["softer"], "etiqueta": "Soft, bright light"},
+      {"texto": "Sun through glass scorches my leaves. A dim bedroom? I can cope!", "cena": "pouca-luz", "lugar": "quarto", "secao": "My light", "enfase": ["cope!"], "etiqueta": "Copes with low light", "carimbo": "No hot sun!"},
+      {"texto": "But my real nightmare? Wet feet. My roots rot!", "cena": "afogar", "lugar": "sala", "secao": "My nightmare", "enfase": ["nightmare?"], "etiqueta": "No soggy soil", "carimbo": "Drowning!"},
+      {"texto": "So touch my soil first. Dry on top? Now I'm thirsty.", "cena": "dedo", "secao": "The fix", "enfase": ["first."], "etiqueta": "Check the soil"},
+      {"texto": "And don't rush me. I grow slowly, and I'm proud of it!", "cena": "feliz", "enfase": ["slowly,"], "etiqueta": "Slow is normal", "carimbo": "Slow and happy"},
+      {"texto": "Not sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
