@@ -94,3 +94,4 @@
 | 2026-12-22 | how-to-clean-houseplant-leaves | erros (escritorio) | erro | Stop spraying leaf shine on your dusty rubber plant! |
 | 2026-12-23 | how-to-care-for-a-kentia-palm | sintoma (escritorio) | pergunta | Why is your kentia palm turning yellow?! |
 | 2026-12-23 | air-plants-how-tillandsias-live-without-soil | erros (casa-de-banho) | mito | Your air plant can't live on air alone! |
+| 2026-12-23 | mealybugs-on-houseplants | sintoma (janela) | lista | 3 signs mealybugs are draining your jade plant! |

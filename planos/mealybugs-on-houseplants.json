@@ -1,0 +1,46 @@
+{
+  "artigo": {
+    "endereco": "mealybugs-on-houseplants",
+    "titulo": "Mealybugs on houseplants: how to spot and get rid of them",
+    "planta": "Jade plant"
+  },
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "3 signs of mealybugs",
+  "capa": {"texto": "That white fluff is ALIVE", "destaque": "ALIVE"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "terracota"},
+  "legenda": "White fluff where the leaves meet the stem is probably mealybugs. Move the plant away from the others, test rubbing alcohol on one leaf, then dab each bug with a cotton bud and keep checking.",
+  "pronuncia": {"mealybugs": "MEE-lee-bugz"},
+  "beats": [
+    {"texto": "3 signs mealybugs are draining your jade plant!", "cena": "triste", "lugar": "classico", "enfase": ["draining"], "choque": true},
+    {"texto": "Don't panic! A few can be dabbed away.", "cena": "calma", "lugar": "janela", "enfase": ["dabbed"]},
+    {"texto": "First, white fluff hiding where the leaves meet the stem.", "cena": "triste", "enfase": ["white", "fluff"]},
+    {"texto": "Second, sticky leaves. That's what they leave behind as they feed.", "cena": "triste", "lugar": "sala", "enfase": ["sticky"]},
+    {"texto": "Send this to a friend whose plant looks fluffy!", "cena": "triste", "enfase": ["friend"]},
+    {"texto": "And the sneakiest sign?! Yellow, misshapen new leaves.", "cena": "triste", "lugar": "quarto", "enfase": ["Yellow,"], "choque": true},
+    {"texto": "Found them?! Move your plant away. They walk to the next pot!", "cena": "calma", "enfase": ["walk"]},
+    {"texto": "Test rubbing alcohol on one leaf first, and wait a day.", "cena": "calma", "lugar": "cozinha", "enfase": ["one", "leaf"]},
+    {"texto": "Then dab every bug with a cotton bud.", "cena": "feliz", "enfase": ["cotton", "bud."]},
+    {"texto": "Repeat for weeks. Their eggs hide under wax.", "cena": "feliz", "lugar": "janela", "enfase": ["Repeat"]},
+    {"texto": "Every plant is different. There's an app that helps.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Jade plant: white fluff?",
+    "capa": {"texto": "That's NOT cotton on me", "destaque": "NOT"},
+    "beats": [
+      {"texto": "Tiny fluffy bugs are drinking me alive! Help!", "cena": "triste", "lugar": "classico", "enfase": ["alive!"], "choque": true},
+      {"texto": "Don't panic! I'm not finished. I've just got mealybugs.", "cena": "calma", "lugar": "janela", "enfase": ["mealybugs."], "etiqueta": "Just mealybugs"},
+      {"texto": "See the white fluff in my leaf joints?! That's them!", "cena": "triste", "enfase": ["white", "fluff"], "etiqueta": "White fluff", "carimbo": "Found them!"},
+      {"texto": "They leave my leaves sticky, too!", "cena": "triste", "lugar": "sala", "enfase": ["sticky,"], "etiqueta": "Sticky leaves"},
+      {"texto": "Move me away from my friends. These bugs walk!", "cena": "calma", "lugar": "quarto", "secao": "The fix", "enfase": ["walk!"], "etiqueta": "Isolate the plant"},
+      {"texto": "Test rubbing alcohol on one of my leaves, then wait a day.", "cena": "calma", "lugar": "cozinha", "enfase": ["one"], "etiqueta": "Test one leaf"},
+      {"texto": "All good?! Dab every bug with a cotton bud!", "cena": "feliz", "enfase": ["Dab"], "etiqueta": "Alcohol + cotton bud", "carimbo": "Bye, bugs!"},
+      {"texto": "Keep checking me for weeks. Their eggs hide!", "cena": "feliz", "lugar": "janela", "enfase": ["eggs"], "etiqueta": "Keep checking"},
+      {"texto": "Every plant is different. There's an app that helps.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
