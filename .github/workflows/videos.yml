@@ -131,8 +131,14 @@ jobs:
           set -euo pipefail
           for e in $ENDERECOS; do
             echo "::group::$e"
-            # À mão pode ser um plano antigo (de antes dos 40 s no clássico): valida com os limites de então.
-            PLANO_ANTIGO=$([ "${GITHUB_EVENT_NAME}" = workflow_dispatch ] && echo 1 || true) node scripts/validar-plano.mjs "planos/$e.json"
+            # À mão pode ser um plano novo ou um antigo (de antes dos 40 s no clássico): vale com as
+            # regras de hoje e, se não, com as de então. (Antes validava sempre com as antigas, e
+            # nenhum plano novo se podia refazer à mão: falhou a palmeira-kentia, a 23 de dezembro de 2026.)
+            if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then
+              node scripts/validar-plano.mjs "planos/$e.json" || PLANO_ANTIGO=1 node scripts/validar-plano.mjs "planos/$e.json"
+            else
+              node scripts/validar-plano.mjs "planos/$e.json"
+            fi
             mkdir -p "saida/$e"
             if [ -n "$SO_CARTOON" ]; then
               # Só o cartoon, para um artigo cujo vídeo de sempre já saiu: junta-o à release que existe.
