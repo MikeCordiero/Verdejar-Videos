@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-kentia-palm",
+    "titulo": "How to care for a kentia palm",
+    "planta": "Kentia palm"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Kentia palm turning yellow?",
+  "capa": {"texto": "Yellow kentia? STOP watering it", "destaque": "STOP"},
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {"forma": "palmeira", "vaso": "creme"},
+  "legenda": "Yellow fronds on a kentia palm usually mean too much water, not too little. Let the top of the compost dry, keep it in bright, soft light, and give it time: it grows slowly.",
+  "pronuncia": {"kentia": "KEN-tee-uh", "Kentia": "KEN-tee-uh"},
+  "beats": [
+    {"texto": "Why is your kentia palm turning yellow?!", "cena": "triste", "lugar": "classico", "enfase": ["yellow"], "choque": true},
+    {"texto": "Relax! It's one of the palms that copes best indoors.", "cena": "calma", "lugar": "escritorio", "enfase": ["best"]},
+    {"texto": "The usual suspect? Too much water.", "cena": "copo", "enfase": ["Too much"]},
+    {"texto": "When the compost stays wet, the roots start to rot.", "cena": "afogar", "enfase": ["rot."], "choque": true},
+    {"texto": "Brown tips are different. That's uneven watering, or very dry air.", "cena": "ar-seco", "lugar": "sala", "enfase": ["tips"]},
+    {"texto": "And scorched patches? Strong sun through the glass.", "cena": "sol-forte", "lugar": "janela", "enfase": ["scorched"]},
+    {"texto": "So push a finger into the compost first.", "cena": "dedo", "lugar": "escritorio", "enfase": ["finger"]},
+    {"texto": "Top layer dry? Water it. Still damp? Wait.", "cena": "regar", "enfase": ["Wait."]},
+    {"texto": "In winter it slows down, so it needs even less.", "cena": "frio", "enfase": ["less."]},
+    {"texto": "Give it bright, soft light, and be patient. It grows slowly.", "cena": "feliz", "enfase": ["patient."]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Kentia palm: yellow leaves",
+    "capa": {"texto": "You're DROWNING me with love", "destaque": "DROWNING"},
+    "beats": [
+      {"texto": "You're drowning me and you don't even know it!", "cena": "afogar", "lugar": "classico", "enfase": ["drowning"], "choque": true},
+      {"texto": "Relax! I'm an easy palm. I just hate wet feet.", "cena": "calma", "lugar": "escritorio", "enfase": ["easy"], "etiqueta": "Easy indoor palm"},
+      {"texto": "See my yellow fronds? That's too much water.", "cena": "triste", "secao": "The warning sign", "enfase": ["yellow"], "etiqueta": "Yellow: too much water", "carimbo": "Too wet!"},
+      {"texto": "Touch my soil first. Dry on top? Now I'm thirsty!", "cena": "dedo", "secao": "The fix", "enfase": ["first."], "etiqueta": "Check the soil"},
+      {"texto": "Keep me bright, but no hot sun through the glass!", "cena": "sol-forte", "lugar": "janela", "enfase": ["hot"], "etiqueta": "Bright, soft light", "carimbo": "No sunburn!"},
+      {"texto": "And don't rush me. I grow slowly.", "cena": "feliz", "lugar": "escritorio", "enfase": ["slowly."], "etiqueta": "Slow is normal"},
+      {"texto": "Not sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
