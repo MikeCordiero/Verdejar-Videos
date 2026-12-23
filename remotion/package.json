@@ -12,7 +12,7 @@
     "@fontsource/archivo-black": "^5.3.1",
     "@fontsource/bowlby-one-sc": "^5.3.1",
     "@fontsource/caveat-brush": "^5.3.1",
-    "@remotion/cli": "4.0.549",
+    "@remotion/cli": "4.0.551",
     "@remotion/fonts": "4.0.549",
     "@remotion/media": "4.0.549",
     "react": "19.3.1",
