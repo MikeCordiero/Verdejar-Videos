@@ -36,6 +36,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # para saber até onde já se fizeram vídeos (ver «Que planos são novos»)
 
 concurrency:
   group: videos
@@ -50,7 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0 # o histórico todo: a base pode estar vários commits atrás
           persist-credentials: false
 
       - name: Que planos são novos
@@ -58,13 +59,27 @@ jobs:
         env:
           MANUAL: ${{ inputs.endereco }}
           ANTES: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           if [ -n "${MANUAL:-}" ]; then
             [[ "$MANUAL" =~ ^[a-z0-9-]+$ ]] || { echo "Endereço inválido"; exit 1; }
             lista="$MANUAL"
           else
-            base="${ANTES:-}"
+            # A base é o último commit que uma corrida por push acabou bem, e não só o
+            # «before» deste push: quando dois planos entram no mesmo segundo (dois artigos
+            # juntos), o GitHub pode lançar uma só corrida, para o último push, e o plano do
+            # primeiro ficava sem vídeo (aconteceu a 23 de dezembro de 2026, à palmeira-kentia).
+            # Uma corrida que falhou não conta: os planos dela entram na seguinte.
+            base=$(gh api "repos/$REPO/actions/workflows/videos.yml/runs?event=push&status=success&branch=${GITHUB_REF_NAME}&per_page=1" \
+              --jq '.workflow_runs[0].head_sha // ""' 2>/dev/null || true)
+            if [ -n "$base" ] && git cat-file -e "$base" 2>/dev/null && git merge-base --is-ancestor "$base" HEAD; then
+              echo "Base: a última corrida que acabou bem ($base)."
+            else
+              base="${ANTES:-}"
+              echo "Base: o «before» deste push."
+            fi
             if [ -z "$base" ] || ! git cat-file -e "$base" 2>/dev/null; then base=HEAD~1; fi
             lista=$(git diff --name-only --diff-filter=AM "$base" HEAD -- 'planos/*.json' | sed -E 's#planos/(.*)\.json#\1#' | tr '\n' ' ')
           fi
