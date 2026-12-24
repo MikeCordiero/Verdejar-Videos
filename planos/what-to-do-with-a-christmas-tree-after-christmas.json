@@ -1,0 +1,45 @@
+{
+  "artigo": {
+    "endereco": "what-to-do-with-a-christmas-tree-after-christmas",
+    "titulo": "What to do with a real Christmas tree after Christmas",
+    "planta": "Christmas tree"
+  },
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "Old Christmas tree: 4 jobs left",
+  "capa": {"texto": "Your old tree has 4 jobs left", "destaque": "4"},
+  "natal": true,
+  "lugar": "varanda",
+  "planta": {"forma": "arvore", "vaso": "terracota"},
+  "legenda": "A real Christmas tree can still protect plants, shelter birds or become mulch. Take every decoration off first. Sprayed with fake snow? Keep it out of the garden and ask your local council where it should go.",
+  "beats": [
+    {"texto": "Dumping your Christmas tree? It has 4 jobs left!", "cena": "triste", "lugar": "sala", "enfase": ["Dumping", "4"], "choque": true},
+    {"texto": "Good news! It can't regrow, but it's still useful.", "cena": "calma", "enfase": ["useful."]},
+    {"texto": "First, take off every light and bauble.", "cena": "feliz", "enfase": ["every"]},
+    {"texto": "Job one: a winter blanket. Lay branches gently over your sleeping perennials.", "cena": "item", "lugar": "varanda", "item": {"nome": "Winter blanket", "forma": "flor", "corFlor": "amarelo", "vaso": "azul"}, "enfase": ["blanket."]},
+    {"texto": "They soften cold, drying winds. Lift them in spring.", "cena": "frio", "enfase": ["spring."]},
+    {"texto": "Job two: a bird shelter. Stand it in a quiet corner.", "cena": "item", "item": {"nome": "Bird shelter", "forma": "arvore", "vaso": "terracota"}, "enfase": ["bird"]},
+    {"texto": "Job three: mulch. Chip it, and spread it over the soil.", "cena": "item", "item": {"nome": "Garden mulch", "forma": "flor", "corFlor": "rosa", "vaso": "creme"}, "enfase": ["mulch."]},
+    {"texto": "Know someone with a real tree? Send them this!", "cena": "item", "item": {"nome": "Garden mulch", "forma": "flor", "corFlor": "rosa", "vaso": "creme"}, "enfase": ["Send"]},
+    {"texto": "Job four: no garden? Check your local tree recycling.", "cena": "item", "item": {"nome": "Tree recycling", "forma": "arvore", "vaso": "verde"}, "enfase": ["recycling."]},
+    {"texto": "Just never burn it in your fireplace!", "cena": "ar-seco", "lugar": "sala", "enfase": ["never"], "choque": true},
+    {"texto": "Got living plants? There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Old Christmas tree: 4 jobs",
+    "capa": {"texto": "Don't you DARE throw me out", "destaque": "DARE"},
+    "beats": [
+      {"texto": "Don't throw me out! I have 4 jobs left!", "cena": "triste", "lugar": "sala", "enfase": ["Don't", "4"], "choque": true},
+      {"texto": "Relax! I can't grow back, but I'm still useful.", "cena": "calma", "enfase": ["useful."], "etiqueta": "Still useful"},
+      {"texto": "One: lay my branches over your sleeping plants.", "cena": "item", "lugar": "varanda", "item": {"nome": "Winter blanket", "forma": "arvore", "vaso": "terracota"}, "enfase": ["branches"], "etiqueta": "Lift them in spring", "carimbo": "Cosy!"},
+      {"texto": "Two: stand me in a corner. Birds hide in me!", "cena": "item", "item": {"nome": "Bird shelter", "forma": "arvore", "vaso": "terracota"}, "enfase": ["Birds"], "etiqueta": "Fix me firmly", "carimbo": "Birds welcome"},
+      {"texto": "Three: chip me into mulch for your soil.", "cena": "item", "item": {"nome": "Garden mulch", "forma": "arvore", "vaso": "terracota"}, "enfase": ["mulch"], "etiqueta": "Keep it on top"},
+      {"texto": "Send me to a friend with a real tree!", "cena": "item", "item": {"nome": "Garden mulch", "forma": "arvore", "vaso": "terracota"}, "enfase": ["friend"]},
+      {"texto": "Four: no garden? Take me to tree recycling.", "cena": "item", "item": {"nome": "Tree recycling", "forma": "arvore", "vaso": "terracota"}, "enfase": ["recycling."], "etiqueta": "Decorations off"},
+      {"texto": "But never burn me! I can dirty your chimney.", "cena": "ar-seco", "lugar": "sala", "secao": "One big no", "enfase": ["never"], "etiqueta": "Not in the fireplace", "carimbo": "No fire!"},
+      {"texto": "Got living plants? There's an app that tells you when.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
