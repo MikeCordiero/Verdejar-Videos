@@ -1,0 +1,43 @@
+{
+  "artigo": {
+    "endereco": "how-to-care-for-a-money-tree",
+    "titulo": "How to care for a money tree (Pachira)",
+    "planta": "Money tree"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Money tree dropping leaves?",
+  "capa": {"texto": "STOP moving your money tree", "destaque": "STOP"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "A money tree that drops its leaves is often reacting to a move or a cold draught. Pick one bright spot, leave it there, and let the top of the compost dry before you water.",
+  "beats": [
+    {"texto": "Stop moving your money tree! It's dropping its leaves!", "cena": "triste", "lugar": "classico", "enfase": ["Stop", "dropping"], "choque": true},
+    {"texto": "Relax! It's probably just reacting to the change.", "cena": "calma", "lugar": "sala", "enfase": ["change."]},
+    {"texto": "Just brought it home? That's a move too.", "cena": "triste", "enfase": ["home?"]},
+    {"texto": "It's tropical, so cold draughts upset it as well.", "cena": "frio", "lugar": "janela", "enfase": ["draughts"]},
+    {"texto": "Keep it away from doors, open windows and radiators.", "cena": "ar-seco", "lugar": "sala", "enfase": ["away"]},
+    {"texto": "But are the leaves yellow, and the compost wet?", "cena": "copo", "enfase": ["yellow,"]},
+    {"texto": "That's the bigger danger! Soggy compost rots the roots.", "cena": "afogar", "enfase": ["rots"], "choque": true},
+    {"texto": "So push a finger into the compost first.", "cena": "dedo", "enfase": ["finger"]},
+    {"texto": "Top layer dry? Water it. Still damp? Wait.", "cena": "regar", "enfase": ["Wait."]},
+    {"texto": "Then choose one bright spot, without harsh sun, and leave it there.", "cena": "feliz", "lugar": "janela", "enfase": ["one"]},
+    {"texto": "Every home is different. There's an app that tells you when.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Money tree: falling leaves",
+    "capa": {"texto": "Move me again and I go BALD", "destaque": "BALD"},
+    "beats": [
+      {"texto": "Move me one more time and I'm going bald!", "cena": "triste", "lugar": "classico", "enfase": ["bald!"], "choque": true},
+      {"texto": "Relax! I'm not dying. I just hate surprises.", "cena": "calma", "lugar": "sala", "enfase": ["surprises."], "etiqueta": "Hates being moved"},
+      {"texto": "Is that a cold draught? I'm tropical, you know!", "cena": "frio", "lugar": "janela", "enfase": ["tropical,"], "etiqueta": "No cold draughts", "carimbo": "Brrr!"},
+      {"texto": "And please, don't drown me. My roots can rot!", "cena": "afogar", "lugar": "sala", "enfase": ["rot!"], "etiqueta": "No soggy soil", "carimbo": "Too wet!"},
+      {"texto": "Touch my soil first. Dry on top? Now I'm thirsty!", "cena": "dedo", "secao": "The fix", "enfase": ["first."], "etiqueta": "Check the soil"},
+      {"texto": "Give me one bright spot, and let me stay!", "cena": "feliz", "lugar": "janela", "enfase": ["stay!"], "etiqueta": "One bright spot", "carimbo": "Home at last!"},
+      {"texto": "Not sure when I'm thirsty? There's an app that tells you.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

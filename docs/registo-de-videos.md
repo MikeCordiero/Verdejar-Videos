@@ -95,3 +95,4 @@
 | 2026-12-23 | how-to-care-for-a-kentia-palm | sintoma (escritorio) | pergunta | Why is your kentia palm turning yellow?! |
 | 2026-12-23 | air-plants-how-tillandsias-live-without-soil | erros (casa-de-banho) | mito | Your air plant can't live on air alone! |
 | 2026-12-23 | mealybugs-on-houseplants | sintoma (janela) | lista | 3 signs mealybugs are draining your jade plant! |
+| 2026-12-24 | how-to-care-for-a-money-tree | erros (sala) | erro | Stop moving your money tree! It's dropping its leaves! |
