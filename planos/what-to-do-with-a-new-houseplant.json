@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "what-to-do-with-a-new-houseplant",
+    "titulo": "Just bought a houseplant: what to do first",
+    "planta": "Pothos"
+  },
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "New plant? Check it first!",
+  "capa": {"texto": "Your new plant may hide pests", "destaque": "pests"},
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {"forma": "folhagem", "vaso": "rosa"},
+  "legenda": "A new houseplant needs very little at first: a check for pests, some time apart from your other plants and one bright spot. Repotting and feeding can usually wait until it settles in.",
+  "beats": [
+    {"texto": "Just bought a plant? It may be hiding stowaways!", "cena": "triste", "lugar": "classico", "enfase": ["hiding", "stowaways!"], "choque": true},
+    {"texto": "Relax! A quick look is all it takes.", "cena": "calma", "lugar": "cozinha", "enfase": ["look"]},
+    {"texto": "Check under the leaves and along the stems.", "cena": "feliz", "enfase": ["under"]},
+    {"texto": "Fine webs could be spider mites. White fluff could be mealybugs.", "cena": "triste", "enfase": ["webs", "fluff"]},
+    {"texto": "Keep it apart from your other plants for a few weeks.", "cena": "calma", "lugar": "quarto", "enfase": ["apart"]},
+    {"texto": "Dropping leaves?! It's probably just missing its greenhouse.", "cena": "pouca-luz", "enfase": ["greenhouse."]},
+    {"texto": "One bright spot, no harsh sun, and leave it there.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "And that pretty foil? It traps water around the roots!", "cena": "afogar", "enfase": ["foil?", "traps"], "choque": true},
+    {"texto": "Take it off, and water only if the soil feels dry.", "cena": "dedo", "enfase": ["dry."]},
+    {"texto": "Repotting can usually wait until it settles.", "cena": "feliz", "enfase": ["wait"]},
+    {"texto": "Not sure when to water?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "New plant? Do this first!",
+    "capa": {"texto": "Don't put me with your plants", "destaque": "Don't"},
+    "beats": [
+      {"texto": "Don't you dare put me near your plants!", "cena": "triste", "lugar": "sala", "enfase": ["dare"], "choque": true},
+      {"texto": "Relax! I'm just new. Check me for bugs first.", "cena": "calma", "enfase": ["bugs"], "etiqueta": "Check for pests"},
+      {"texto": "Look under my leaves. Any webs or white fluff?!", "cena": "feliz", "lugar": "cozinha", "enfase": ["under"], "etiqueta": "Under the leaves", "carimbo": "Stowaways?"},
+      {"texto": "Then give me my own room for a few weeks.", "cena": "calma", "lugar": "quarto", "enfase": ["own", "room"], "etiqueta": "Quarantine first"},
+      {"texto": "And this foil?! It's drowning my roots!", "cena": "afogar", "secao": "The pretty trap", "enfase": ["drowning"], "etiqueta": "Foil holds water", "carimbo": "Take it off!"},
+      {"texto": "If I drop a leaf, don't panic. I miss my greenhouse.", "cena": "pouca-luz", "secao": "Settling in", "enfase": ["greenhouse."], "etiqueta": "Leaf drop is normal"},
+      {"texto": "One bright spot, and I'll settle in!", "cena": "feliz", "lugar": "janela", "enfase": ["bright"], "etiqueta": "Bright, no harsh sun", "carimbo": "Home!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

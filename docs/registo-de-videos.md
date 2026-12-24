@@ -97,3 +97,4 @@
 | 2026-12-23 | mealybugs-on-houseplants | sintoma (janela) | lista | 3 signs mealybugs are draining your jade plant! |
 | 2026-12-24 | how-to-care-for-a-money-tree | erros (sala) | erro | Stop moving your money tree! It's dropping its leaves! |
 | 2026-12-24 | what-to-do-with-a-christmas-tree-after-christmas | lista (varanda) | lista | Dumping your Christmas tree? It has 4 jobs left! |
+| 2026-12-24 | what-to-do-with-a-new-houseplant | erros (cozinha) | segredo | Just bought a plant? It may be hiding stowaways! |
