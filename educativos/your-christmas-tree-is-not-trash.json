@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "your-christmas-tree-is-not-trash",
+  "data": "2026-12-26",
+  "tema": "ambiente",
+  "titulo": "Your Christmas tree's second life",
+  "capa": {"texto": "Your Christmas tree is NOT trash", "destaque": "NOT"},
+  "padrao": "proibido",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Christmas tree", "forma": "erva"},
+  "legenda": "A real Christmas tree still has a job to do after the holidays. Buried in a landfill it breaks down without air and gives off methane, but chipped into mulch it covers the soil, holds in water and slowly feeds the ground.\n\nTake off every ornament, light and strand of tinsel first. Then look up tree collection in your town, or stand the tree in a quiet corner of the garden as winter shelter for birds.",
+  "beats": [
+    {"texto": "Never throw your real Christmas tree in the trash!", "cena": "planta", "enfase": ["Never", "trash!"], "choque": true},
+    {"texto": "It can still protect your soil, and even shelter birds.", "cena": "frase", "frase": "It still has work to do", "enfase": ["birds."]},
+    {"texto": "Buried in a landfill, a tree is packed so tightly that almost no air gets in.", "cena": "mito", "mito": "It just rots away harmlessly", "facto": "Without air, it makes methane", "enfase": ["air"], "secao": "Why it matters"},
+    {"texto": "So it breaks down slowly and gives off methane, a powerful greenhouse gas.", "cena": "molecula", "rotulo": "Methane", "enfase": ["methane,"]},
+    {"texto": "Chip that same tree into mulch, and it becomes a blanket for the ground.", "cena": "antes-depois", "antes": "Buried: methane", "depois": "Chipped: mulch", "enfase": ["blanket"]},
+    {"texto": "Mulch holds water in the soil, keeps weeds down, and adds nutrients as it breaks down.", "cena": "prato", "itens": ["Holds water", "Fewer weeds", "Nutrients"], "enfase": ["water"]},
+    {"texto": "Now here's how to give yours a second life.", "cena": "frase", "frase": "How to give yours a second life", "enfase": ["second"]},
+    {"texto": "Taking it down? Remove every light, every ornament, and all the tinsel first.", "cena": "exemplo", "local": "sala", "rotulo": "Decorations off", "enfase": ["tinsel"], "secao": "In real life"},
+    {"texto": "No garden? Look for tree collection in your town. Many places turn them into mulch.", "cena": "exemplo", "local": "rua", "rotulo": "Collection day", "enfase": ["collection"]},
+    {"texto": "Got a garden? Stand the tree in a quiet corner. Birds can hide there from cold and predators.", "cena": "exemplo", "local": "janela", "rotulo": "A shelter for birds", "enfase": ["Birds"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Strip the decorations, find a collection point, or leave it out for the birds.", "cena": "lista", "itens": ["Strip the decorations", "Find a collection point", "Or leave it for the birds"], "enfase": ["birds."]},
+    {"texto": "Send this to someone with a real tree at home. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
