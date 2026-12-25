@@ -19,3 +19,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-24 | twenty-minutes-among-trees | mente | desafio | 164 | narrador | Give trees twenty minutes, and feel your stress drop! |
 | 2026-12-25 | oat-bath-for-itchy-winter-skin | pele | contraintuitivo | 170 | planta | Itchy winter skin? Don't eat me, bathe in me! |
 | 2026-12-26 | your-christmas-tree-is-not-trash | ambiente | proibido | 168 | narrador | Never throw your real Christmas tree in the trash! |
+| 2026-12-27 | plants-in-your-bedroom-at-night | mitos | confissao | 193 | planta | They say I steal your oxygen at night. Lies! |

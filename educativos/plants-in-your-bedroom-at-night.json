@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "plants-in-your-bedroom-at-night",
+  "data": "2026-12-27",
+  "tema": "mitos",
+  "titulo": "Do plants steal your oxygen at night?",
+  "capa": {"texto": "I don't steal your oxygen", "destaque": "don't"},
+  "padrao": "confissao",
+  "voz": "am_puck",
+  "fala": "planta",
+  "planta": {"nome": "Pothos", "forma": "folhas"},
+  "legenda": "Plants breathe, just like you do, so yes, they use a little oxygen at night. But a houseplant uses far less than a sleeping person, and nowhere near enough to matter in a bedroom.\n\nIf your room feels stuffy in the morning, open the window or leave the door ajar. Then put your plant where it gets daylight, and out of reach of pets that like to chew.",
+  "beats": [
+    {"texto": "They say I steal your oxygen at night. Lies!", "cena": "planta", "enfase": ["steal", "Lies!"], "choque": true},
+    {"texto": "I'm a pothos, and you can sleep next to me. I use far too little to matter.", "cena": "mito", "mito": "Plants steal your oxygen", "facto": "Far too little to matter", "enfase": ["little"]},
+    {"texto": "The rumour starts with something true. I breathe, just like you.", "cena": "frase", "frase": "I breathe, just like you", "enfase": ["breathe,"], "secao": "What happens"},
+    {"texto": "In daylight, I also make sugar from light, and I give off oxygen while I do it.", "cena": "molecula", "rotulo": "Oxygen", "enfase": ["oxygen"]},
+    {"texto": "When it gets dark, that stops. I take in a little oxygen and give off a little carbon dioxide.", "cena": "antes-depois", "antes": "Day: gives oxygen", "depois": "Night: uses a little", "enfase": ["dark,"]},
+    {"texto": "But the person snoring beside you gives off far more carbon dioxide than I do.", "cena": "corpo", "orgao": "pulmoes", "enfase": ["snoring"]},
+    {"texto": "And my friends aloe and snake plant even take in carbon dioxide at night.", "cena": "frase", "frase": "Some plants take it in at night", "enfase": ["aloe", "snake"]},
+    {"texto": "So here's what really helps your bedroom.", "cena": "frase", "frase": "What really helps your bedroom", "enfase": ["really"]},
+    {"texto": "Stuffy room in the morning? Don't blame me. Open the window, or sleep with the door ajar.", "cena": "exemplo", "local": "cama", "rotulo": "Stuffy morning", "enfase": ["window,"], "secao": "In real life"},
+    {"texto": "Choosing my spot? Put me near the window. It's daylight I need, not your bedside lamp.", "cena": "exemplo", "local": "janela", "rotulo": "Picking a spot", "enfase": ["daylight"]},
+    {"texto": "Does your cat sleep in there too? Keep me up high. Chewing my leaves hurts their mouth.", "cena": "exemplo", "local": "sala", "rotulo": "Cat at home", "enfase": ["high."]},
+    {"texto": "Here's the whole truth, in three steps.", "cena": "frase", "frase": "The whole truth, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Keep your bedroom plants, give them daylight, and let in fresh air.", "cena": "lista", "itens": ["Keep your bedroom plants", "Give them daylight", "Let in fresh air"], "enfase": ["Keep"]},
+    {"texto": "Send this to someone who moves their plants out at night. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
