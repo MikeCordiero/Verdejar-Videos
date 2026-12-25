@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "how-do-succulents-survive-without-water",
+    "titulo": "How do succulents survive weeks without water?",
+    "planta": "Aloe vera"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Succulents need no water?",
+  "capa": {"texto": "Your succulent DOES need water", "destaque": "DOES"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "espada", "vaso": "terracota"},
+  "legenda": "Succulents carry their own water and spend it slowly, but they still need a proper soak. Wet all the soil, then let it dry out completely.",
+  "beats": [
+    {"texto": "Think your succulent doesn't need water?! Think again!", "cena": "triste", "lugar": "classico", "enfase": ["water?!"], "choque": true},
+    {"texto": "Relax! It's just very good at saving it.", "cena": "calma", "lugar": "sala", "enfase": ["saving"]},
+    {"texto": "Its leaves are water tanks. Some store it in stems or roots.", "cena": "feliz", "enfase": ["water", "tanks."]},
+    {"texto": "In dry soil, an aloe's cells fold up like an accordion.", "cena": "secura", "enfase": ["accordion."]},
+    {"texto": "That's why a thirsty leaf wrinkles instead of snapping.", "cena": "triste", "lugar": "janela", "enfase": ["wrinkles"]},
+    {"texto": "Many only open their pores at night, so less water escapes.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["night,"]},
+    {"texto": "But tiny sips every week?! That's the mistake.", "cena": "copo", "lugar": "sala", "enfase": ["mistake."], "choque": true},
+    {"texto": "They only drink well from thoroughly wet soil.", "cena": "secura", "enfase": ["wet"]},
+    {"texto": "Wrinkled leaves in damp soil?! The roots may be rotting.", "cena": "afogar", "enfase": ["rotting."]},
+    {"texto": "So soak all the soil, then let it dry out completely.", "cena": "regar", "lugar": "janela", "enfase": ["soak", "completely."]},
+    {"texto": "Not sure when?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Succulents need no water?",
+    "capa": {"texto": "Tiny sips? I'm still thirsty!", "destaque": "thirsty"},
+    "beats": [
+      {"texto": "Stop giving me tiny sips! I'm still thirsty!", "cena": "copo", "lugar": "sala", "enfase": ["thirsty!"], "choque": true},
+      {"texto": "Relax! I'm tough. My leaves are water tanks.", "cena": "calma", "enfase": ["tanks."], "etiqueta": "Leaves store water"},
+      {"texto": "When I'm dry, my cells fold up like an accordion.", "cena": "secura", "secao": "My survival tricks", "enfase": ["accordion."], "etiqueta": "Folding cells", "carimbo": "Accordion mode"},
+      {"texto": "And I only open my pores at night, to save water.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["night,"], "etiqueta": "Pores open at night"},
+      {"texto": "Wrinkled in damp soil? My roots may be rotting!", "cena": "afogar", "lugar": "janela", "secao": "The mistakes", "enfase": ["rotting!"], "etiqueta": "Damp soil: don't water", "carimbo": "Drowning!"},
+      {"texto": "And tiny sips? I can't drink well from half-dry soil.", "cena": "triste", "enfase": ["sips?"], "etiqueta": "No tiny sips"},
+      {"texto": "So soak me properly, then let my soil dry out completely.", "cena": "regar", "secao": "The fix", "enfase": ["soak", "completely."], "etiqueta": "Soak, then wait", "carimbo": "Tank full!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
