@@ -1,0 +1,44 @@
+{
+  "artigo": {
+    "endereco": "yellow-leaves-on-a-moth-orchid",
+    "titulo": "Why are my orchid leaves turning yellow?",
+    "planta": "Moth orchid"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Yellow orchid leaves?",
+  "capa": {"texto": "Yellow orchid? Check the roots", "destaque": "roots"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "flor", "vaso": "lilas", "corFlor": "branco"},
+  "legenda": "One yellow leaf at the bottom of a moth orchid is usually just age. Several at once are a message, and the roots tell you which one.",
+  "beats": [
+    {"texto": "Why are your orchid's leaves turning yellow?!", "cena": "triste", "lugar": "classico", "enfase": ["yellow?!"], "choque": true},
+    {"texto": "Relax! One old leaf at the bottom is normal.", "cena": "calma", "lugar": "janela", "enfase": ["normal."]},
+    {"texto": "Still partly green? Leave it. It's still feeding the plant.", "cena": "feliz", "enfase": ["Leave"]},
+    {"texto": "But several at once?! Look at the roots.", "cena": "triste", "enfase": ["roots."]},
+    {"texto": "Dark and soft means too much water.", "cena": "afogar", "enfase": ["Dark", "soft"], "choque": true},
+    {"texto": "Roots need air. In soggy bark they rot, and the leaves go thirsty.", "cena": "afogar", "enfase": ["air."]},
+    {"texto": "Firm and silvery, with wrinkled leaves? That's thirst.", "cena": "secura", "enfase": ["thirst."]},
+    {"texto": "A cold night can yellow the lower leaves too.", "cena": "frio", "enfase": ["cold"]},
+    {"texto": "So trim the soft roots, and repot in fresh bark.", "cena": "calma", "lugar": "cozinha", "enfase": ["fresh", "bark."]},
+    {"texto": "Then water only when the bark is nearly dry. Firm roots can bring it back!", "cena": "dedo", "enfase": ["nearly", "dry."]},
+    {"texto": "Not sure when?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Yellow orchid leaves?",
+    "capa": {"texto": "I'm yellow. Check my roots!", "destaque": "roots"},
+    "beats": [
+      {"texto": "I'm turning yellow, and you're still watering me?!", "cena": "afogar", "lugar": "sala", "enfase": ["yellow,"], "choque": true},
+      {"texto": "Relax! If it's one old leaf, I'm just ageing.", "cena": "calma", "enfase": ["ageing."], "etiqueta": "One old leaf: normal"},
+      {"texto": "Several at once? Look at my roots!", "cena": "triste", "lugar": "janela", "secao": "Check the roots", "enfase": ["roots!"], "etiqueta": "Several: a message"},
+      {"texto": "Dark and soft? I'm drowning. My roots need air!", "cena": "afogar", "enfase": ["drowning."], "etiqueta": "Dark, soft: too wet", "carimbo": "Drowning!"},
+      {"texto": "Firm and silvery, but my leaves wrinkle? I'm thirsty.", "cena": "secura", "enfase": ["thirsty."], "etiqueta": "Firm, silvery: thirsty"},
+      {"texto": "Trim my soft roots, and give me fresh bark.", "cena": "calma", "lugar": "cozinha", "secao": "The fix", "enfase": ["fresh"], "etiqueta": "Fresh bark"},
+      {"texto": "Next time, wait until my bark is nearly dry.", "cena": "dedo", "enfase": ["nearly", "dry."], "etiqueta": "Check the bark", "carimbo": "Much better!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
