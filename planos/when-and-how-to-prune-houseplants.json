@@ -1,0 +1,45 @@
+{
+  "artigo": {
+    "endereco": "when-and-how-to-prune-houseplants",
+    "titulo": "When and how to prune houseplants",
+    "planta": "Rubber plant"
+  },
+  "modelo": "erros",
+  "padrao": "antes-depois",
+  "titulo": "Skinny to bushy: where to cut",
+  "capa": {"texto": "Cut here for a bushier plant", "destaque": "here"},
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "A few thoughtful cuts just above a node can turn a tall, bare rubber plant into a fuller one. Remove dead leaves any time, and keep the bigger cuts for early spring.",
+  "beats": [
+    {"texto": "From skinny to bushy: your rubber plant needs this!", "cena": "triste", "lugar": "classico", "enfase": ["skinny", "bushy"], "choque": true},
+    {"texto": "Good news! It only takes a few thoughtful cuts.", "cena": "calma", "lugar": "escritorio", "enfase": ["few"]},
+    {"texto": "The tip of each stem holds back the buds below.", "cena": "pouca-luz", "enfase": ["tip"]},
+    {"texto": "Cut it off, and those buds can branch.", "cena": "feliz", "enfase": ["branch."]},
+    {"texto": "Where?! Just above a node, where a leaf meets the stem.", "cena": "calma", "enfase": ["above", "node,"]},
+    {"texto": "Use clean scissors. Sticky white sap will drip, so put newspaper down.", "cena": "triste", "lugar": "cozinha", "enfase": ["clean", "sap"]},
+    {"texto": "Tempted to do it in December?! Wait for early spring.", "cena": "frio", "lugar": "sala", "enfase": ["Wait"], "choque": true},
+    {"texto": "Until then, remove only dead leaves.", "cena": "calma", "enfase": ["dead"]},
+    {"texto": "After pruning, it drinks less. Check the soil first.", "cena": "dedo", "enfase": ["less."]},
+    {"texto": "Then give it light, or it stretches again.", "cena": "feliz", "lugar": "janela", "enfase": ["light,"]},
+    {"texto": "Not sure when to water?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "When to prune a rubber plant",
+    "capa": {"texto": "Put those scissors DOWN", "destaque": "DOWN"},
+    "beats": [
+      {"texto": "Put those scissors down! I'm not ready!", "cena": "frio", "lugar": "sala", "enfase": ["down!"], "choque": true},
+      {"texto": "Relax! I do want a haircut. Just not in December.", "cena": "calma", "enfase": ["haircut."], "etiqueta": "Not in December"},
+      {"texto": "My dead leaves?! Take those any time.", "cena": "triste", "enfase": ["any"], "etiqueta": "Dead leaves: any time"},
+      {"texto": "But my big cut waits for early spring.", "cena": "feliz", "lugar": "janela", "secao": "The big cut", "enfase": ["spring."], "etiqueta": "Early spring", "carimbo": "Wait for it!"},
+      {"texto": "See where my leaf meets my stem? Cut just above!", "cena": "calma", "enfase": ["above!"], "etiqueta": "Just above a node"},
+      {"texto": "My sticky white sap will drip. Newspaper, please!", "cena": "triste", "lugar": "cozinha", "enfase": ["sap"], "etiqueta": "Sticky white sap", "carimbo": "Drip!"},
+      {"texto": "Then I grow new branches. Hello, bushy me!", "cena": "feliz", "lugar": "escritorio", "secao": "After the cut", "enfase": ["bushy"], "etiqueta": "New branches", "carimbo": "Bushy!"},
+      {"texto": "And I'll drink less, so check my soil first.", "cena": "dedo", "enfase": ["less,"], "etiqueta": "Check the soil"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
