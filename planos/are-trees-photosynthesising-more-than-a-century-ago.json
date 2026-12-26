@@ -1,0 +1,43 @@
+{
+  "artigo": {
+    "endereco": "are-trees-photosynthesising-more-than-a-century-ago",
+    "titulo": "Are trees photosynthesising more than a century ago?",
+    "planta": "Rubber plant"
+  },
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "What your rubber plant lacks",
+  "capa": {"texto": "It's NOT thirsty. It needs light", "destaque": "light"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "Forest leaves are estimated to photosynthesise about 25% more than in 1901. Indoors, your rubber plant usually runs short of something else: light. Move it closer to the window and feel the soil before you water.",
+  "beats": [
+    {"texto": "Your rubber plant is missing something! It's not water!", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["missing"], "choque": true},
+    {"texto": "Relax! The trees outside can explain it.", "cena": "calma", "lugar": "varanda", "enfase": ["trees"]},
+    {"texto": "Tree rings suggest forest leaves now work about 25% harder than in 1901.", "cena": "item", "item": {"nome": "Forest tree", "forma": "arvore", "vaso": "terracota"}, "enfase": ["25%"]},
+    {"texto": "Mostly thanks to more carbon dioxide in the air.", "cena": "item", "item": {"nome": "Forest tree", "forma": "arvore", "vaso": "terracota"}, "enfase": ["air."]},
+    {"texto": "But in your living room?! Light usually runs short.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["Light"]},
+    {"texto": "In a dark corner, leaves barely work, and roots drink slowly.", "cena": "pouca-luz", "lugar": "escritorio", "enfase": ["slowly."]},
+    {"texto": "So the soil stays wet longer. Don't keep pouring!", "cena": "afogar", "enfase": ["wet"], "choque": true},
+    {"texto": "Move it closer to the window, off the cold glass.", "cena": "feliz", "lugar": "janela", "enfase": ["closer"]},
+    {"texto": "Wipe the dust off its leaves. Then feel the soil.", "cena": "dedo", "seco": false, "enfase": ["dust"]},
+    {"texto": "Still damp?! Leave the watering can for another day.", "cena": "calma", "enfase": ["damp?!"]},
+    {"texto": "Not sure when?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Rubber plant in a dark corner",
+    "capa": {"texto": "Get me OUT of this corner", "destaque": "OUT"},
+    "beats": [
+      {"texto": "Stop watering me! I'm stuck in the dark!", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["dark!"], "choque": true},
+      {"texto": "Relax! I'm not dying. I just need more light.", "cena": "calma", "enfase": ["light."], "etiqueta": "Light comes first"},
+      {"texto": "Back here, my leaves barely work. I drink slowly.", "cena": "pouca-luz", "enfase": ["slowly."], "etiqueta": "Low light, slow drinker", "carimbo": "Half asleep"},
+      {"texto": "So my soil stays wet. And you keep pouring?!", "cena": "afogar", "enfase": ["pouring?!"], "etiqueta": "Soil stays wet", "carimbo": "Too much!"},
+      {"texto": "Move me closer to the window. Not against the cold glass!", "cena": "feliz", "lugar": "janela", "secao": "The fix", "enfase": ["closer"], "etiqueta": "Closer to the window", "carimbo": "Hello, sun!"},
+      {"texto": "Wipe my dusty leaves, and feel my soil before you water.", "cena": "dedo", "seco": false, "enfase": ["feel"], "etiqueta": "Check the soil"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

@@ -101,3 +101,4 @@
 | 2026-12-25 | yellow-leaves-on-a-moth-orchid | sintoma (janela) | pergunta | Why are your orchid's leaves turning yellow?! |
 | 2026-12-25 | how-do-succulents-survive-without-water | erros (sala) | mito | Think your succulent doesn't need water?! Think again! |
 | 2026-12-25 | when-and-how-to-prune-houseplants | erros (escritorio) | antes-depois | From skinny to bushy: your rubber plant needs this! |
+| 2026-12-26 | are-trees-photosynthesising-more-than-a-century-ago | erros (sala) | segredo | Your rubber plant is missing something! It's not water! |
