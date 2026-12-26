@@ -20,3 +20,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-25 | oat-bath-for-itchy-winter-skin | pele | contraintuitivo | 170 | planta | Itchy winter skin? Don't eat me, bathe in me! |
 | 2026-12-26 | your-christmas-tree-is-not-trash | ambiente | proibido | 168 | narrador | Never throw your real Christmas tree in the trash! |
 | 2026-12-27 | plants-in-your-bedroom-at-night | mitos | confissao | 193 | planta | They say I steal your oxygen at night. Lies! |
+| 2026-12-28 | hands-in-soil-calmer-mind | mente | corpo | 166 | narrador | Pot one plant, and feel your body calm down! |

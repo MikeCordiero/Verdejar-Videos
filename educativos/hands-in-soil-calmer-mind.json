@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "hands-in-soil-calmer-mind",
+  "data": "2026-12-28",
+  "tema": "mente",
+  "titulo": "Hands in soil, calmer mind",
+  "capa": {"texto": "Stressed? Get your hands dirty", "destaque": "dirty"},
+  "padrao": "corpo",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Peace lily", "forma": "flor", "cor": "branco"},
+  "legenda": "Potting a plant is slow, simple work for your hands, and your body can answer by easing out of alert mode. Half an hour of gardening after a stressful moment can also bring your stress hormone down and your good mood back.\n\nStart small: one pot, some fresh soil and a pinch of cress seeds on the windowsill. Leave your phone in another room while you do it.",
+  "beats": [
+    {"texto": "Pot one plant, and feel your body calm down!", "cena": "planta", "enfase": ["calm"], "choque": true},
+    {"texto": "Working with soil and leaves can ease stress, in your mind and your body.", "cena": "antes-depois", "antes": "After screen work", "depois": "After potting a plant", "enfase": ["ease"]},
+    {"texto": "Under stress, your nervous system stays on alert, ready to run.", "cena": "corpo", "orgao": "cerebro", "enfase": ["alert,"], "secao": "Why it works"},
+    {"texto": "Potting a plant can turn that alert down. Computer work can push it up.", "cena": "grafico", "barras": [{"rotulo": "Computer work", "valor": 0.8}, {"rotulo": "Potting a plant", "valor": 0.45}], "eixo": "Alert mode", "enfase": ["down."]},
+    {"texto": "Gardening also helps lower cortisol, your body's main stress hormone.", "cena": "molecula", "rotulo": "Cortisol", "enfase": ["cortisol,"]},
+    {"texto": "After a stressful moment, half an hour can bring your good mood back.", "cena": "numero", "numero": "30 min", "rotulo": "of gentle gardening", "enfase": ["mood"]},
+    {"texto": "No garden? Here's how to do it at home.", "cena": "frase", "frase": "No garden? No problem", "enfase": ["home."]},
+    {"texto": "Rough day at work? Fill a small pot with soil, using your hands.", "cena": "exemplo", "local": "cozinha", "rotulo": "After work", "enfase": ["hands."], "secao": "In real life"},
+    {"texto": "It's winter? Sprinkle cress seeds on top, and keep them on a bright windowsill.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["cress"]},
+    {"texto": "Quiet Sunday? Give one plant your full attention. Trim it, turn it, wipe its leaves.", "cena": "exemplo", "local": "sala", "rotulo": "Slow Sunday", "enfase": ["attention."]},
+    {"texto": "And you don't need a green thumb. The calm comes from doing it.", "cena": "mito", "mito": "You need a green thumb", "facto": "The doing is what calms", "enfase": ["doing"]},
+    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
+    {"texto": "Put the phone away, pick one pot, and take your time.", "cena": "lista", "itens": ["Put the phone away", "Pick one pot", "Take your time"], "enfase": ["one"]},
+    {"texto": "Send this to someone who needs a calmer week. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
