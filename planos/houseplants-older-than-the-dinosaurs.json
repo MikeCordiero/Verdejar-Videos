@@ -1,0 +1,47 @@
+{
+  "artigo": {
+    "endereco": "houseplants-older-than-the-dinosaurs",
+    "titulo": "Are some houseplants older than the dinosaurs?",
+    "planta": "Sago palm"
+  },
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Sago palm: living fossil?",
+  "capa": {"texto": "Your sago palm is NOT a fossil", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "palmeira", "vaso": "azul"},
+  "pronuncia": {"sago": "SAY-go"},
+  "legenda": "The sago palm's family is older than the first dinosaurs, but today's species are far younger. What matters at home is simpler: bright light, sharp drainage, soil that dries partway and a lot of patience.",
+  "beats": [
+    {"texto": "Your sago palm is lying about its age!", "cena": "triste", "lugar": "classico", "enfase": ["lying"], "choque": true},
+    {"texto": "Relax! It's a good story, but only half true.", "cena": "calma", "lugar": "sala", "enfase": ["half"]},
+    {"texto": "Its family is older than the first dinosaurs.", "cena": "feliz", "enfase": ["older"]},
+    {"texto": "But today's species?! Only about 12 million years old.", "cena": "calma", "lugar": "escritorio", "enfase": ["12", "million"]},
+    {"texto": "Old surname, young grandchild.", "cena": "feliz", "enfase": ["young"]},
+    {"texto": "It isn't even a palm! It makes cones, never flowers.", "cena": "calma", "lugar": "janela", "enfase": ["cones,"]},
+    {"texto": "But its age won't tell you how to water.", "cena": "copo", "enfase": ["water."]},
+    {"texto": "Too much water and poor drainage?! It can't stand them.", "cena": "afogar", "enfase": ["drainage?!"], "choque": true},
+    {"texto": "Give it bright light, but not harsh full sun.", "cena": "sol-forte", "enfase": ["bright"]},
+    {"texto": "Feel the soil. Let it dry partway, then water.", "cena": "dedo", "enfase": ["partway,"]},
+    {"texto": "No new leaf for ages?! That's fine. It's just slow.", "cena": "feliz", "lugar": "sala", "enfase": ["slow."]},
+    {"texto": "Not sure when?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Sago palm: living fossil?",
+    "capa": {"texto": "I'm NOT a fossil. I'm drowning!", "destaque": "NOT"},
+    "beats": [
+      {"texto": "I'm not a fossil, and you're drowning me!", "cena": "afogar", "lugar": "sala", "enfase": ["drowning"], "choque": true},
+      {"texto": "Relax! My family is ancient. I'm not.", "cena": "calma", "enfase": ["ancient."], "etiqueta": "Ancient family"},
+      {"texto": "My ancestors beat the first dinosaurs. True story!", "cena": "feliz", "lugar": "janela", "secao": "The true half", "enfase": ["dinosaurs."], "etiqueta": "Older than dinosaurs", "carimbo": "Fact!"},
+      {"texto": "But my species?! Only about 12 million years old. A baby!", "cena": "calma", "lugar": "escritorio", "secao": "The myth", "enfase": ["baby!"], "etiqueta": "Much younger species", "carimbo": "Just a baby!"},
+      {"texto": "And I'm not even a palm! I make cones.", "cena": "feliz", "enfase": ["cones."], "etiqueta": "Not a real palm"},
+      {"texto": "Soggy soil? I can't stand it!", "cena": "afogar", "lugar": "sala", "secao": "What I really need", "enfase": ["Soggy"], "etiqueta": "Good drainage"},
+      {"texto": "Give me bright light, and feel my soil first.", "cena": "dedo", "lugar": "janela", "enfase": ["feel"], "etiqueta": "Check the soil"},
+      {"texto": "No new leaf?! I'm not dying. I'm just slow.", "cena": "feliz", "enfase": ["slow."], "etiqueta": "Be patient", "carimbo": "Slow mode"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
