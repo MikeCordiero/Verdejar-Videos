@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "beetroot-relaxes-your-blood-vessels",
+  "data": "2026-12-29",
+  "tema": "corpo",
+  "titulo": "Beetroot and your blood pressure",
+  "capa": {"texto": "This root relaxes your arteries", "destaque": "relaxes"},
+  "padrao": "contraintuitivo",
+  "voz": "bm_fable",
+  "fala": "planta",
+  "planta": {"nome": "Beetroot", "forma": "folhas", "cor": "vermelho"},
+  "legenda": "Beetroot is rich in natural nitrate. Friendly bacteria in your mouth start turning it into nitric oxide, which relaxes your blood vessels and can lower blood pressure a little.\n\nGrate it raw or steam it, because boiling washes some of the nitrate into the water. It's a helpful food, not a replacement for your medicine. And if your dentist prescribed a mouthwash, keep using it.",
+  "beats": [
+    {"texto": "Your mouthwash could be wasting my best trick!", "cena": "planta", "enfase": ["mouthwash"], "choque": true},
+    {"texto": "I'm beetroot, and I need your mouth bacteria to help your heart.", "cena": "corpo", "orgao": "coracao", "enfase": ["bacteria"]},
+    {"texto": "I'm full of nitrate, a natural compound I pull from the soil.", "cena": "molecula", "rotulo": "Nitrate", "enfase": ["nitrate,"], "secao": "Why it works"},
+    {"texto": "Friendly bacteria on your tongue start changing it. Your body turns it into nitric oxide.", "cena": "molecula", "rotulo": "Nitric oxide", "enfase": ["tongue"]},
+    {"texto": "That tells your blood vessels to relax, so blood flows more easily.", "cena": "antes-depois", "antes": "Tight vessels", "depois": "Relaxed vessels", "enfase": ["relax,"]},
+    {"texto": "So I can lower your blood pressure a little. I don't replace your medicine!", "cena": "mito", "mito": "Beetroot replaces medicine", "facto": "It's a helpful extra", "enfase": ["little."]},
+    {"texto": "Now here's how to get the most out of me.", "cena": "frase", "frase": "How to get the most out of me", "enfase": ["most"]},
+    {"texto": "Making a salad? Grate me in raw, with a squeeze of lemon.", "cena": "exemplo", "local": "cozinha", "rotulo": "Quick lunch", "enfase": ["raw,"], "secao": "In real life"},
+    {"texto": "Want me warm? Steam me. Boiling washes some of my nitrate into the water.", "cena": "exemplo", "local": "cozinha", "rotulo": "Warm dinner", "enfase": ["Steam"]},
+    {"texto": "Antibacterial mouthwash kills my little helpers too. Keep it only if your dentist prescribed it.", "cena": "exemplo", "local": "banho", "rotulo": "Brushing your teeth", "enfase": ["helpers"]},
+    {"texto": "Pink pee the next morning? Relax, that's usually just my colour.", "cena": "exemplo", "local": "banho", "rotulo": "The next morning", "enfase": ["Pink"]},
+    {"texto": "So grate me raw, steam me gently, and look after your friendly bacteria.", "cena": "lista", "itens": ["Grate it raw", "Steam, don't boil", "Keep friendly bacteria"], "enfase": ["friendly"], "secao": "Try this"},
+    {"texto": "Send this to someone who loves beetroot. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
