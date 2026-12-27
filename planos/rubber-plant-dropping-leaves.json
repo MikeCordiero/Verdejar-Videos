@@ -1,0 +1,46 @@
+{
+  "artigo": {
+    "endereco": "rubber-plant-dropping-leaves",
+    "titulo": "Why is my rubber plant dropping leaves?",
+    "planta": "Rubber plant"
+  },
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "Rubber plant dropping leaves?",
+  "capa": {"texto": "3 reasons its leaves are falling", "destaque": "falling"},
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {"forma": "folhagem", "vaso": "terracota"},
+  "legenda": "One old lower leaf now and then is normal on a rubber plant. Several at once usually point to too much water, too little light or cold draughts. Find what changed, and fix only that.",
+  "beats": [
+    {"texto": "3 reasons your rubber plant is dropping leaves!", "cena": "triste", "lugar": "classico", "enfase": ["dropping"], "choque": true},
+    {"texto": "Relax! One old lower leaf now and then is normal.", "cena": "calma", "lugar": "quarto", "enfase": ["normal."]},
+    {"texto": "But several at once?! Something in your home changed.", "cena": "triste", "enfase": ["several", "changed."]},
+    {"texto": "Number one: a cold draught from the door or window.", "cena": "frio", "lugar": "janela", "enfase": ["cold"]},
+    {"texto": "It's a tropical fig, so move it off cold glass.", "cena": "calma", "enfase": ["tropical"]},
+    {"texto": "Number two: a dark corner can't support that many leaves.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["dark"]},
+    {"texto": "Know someone sweeping up leaves? Send them this!", "cena": "pouca-luz", "enfase": ["Send"]},
+    {"texto": "And the most common one?! Too much water.", "cena": "afogar", "lugar": "sala", "enfase": ["water."], "choque": true},
+    {"texto": "Always wet soil leaves the roots without air.", "cena": "afogar", "enfase": ["air."]},
+    {"texto": "Feel the soil. Still damp? Wait.", "cena": "dedo", "seco": false, "enfase": ["Wait."]},
+    {"texto": "Fix only what was wrong, then wait.", "cena": "feliz", "enfase": ["only"]},
+    {"texto": "Not sure when to water?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Why rubber plants drop leaves",
+    "capa": {"texto": "I'm going BALD and it's on you", "destaque": "BALD"},
+    "beats": [
+      {"texto": "I'm going bald, and you're holding the watering can!", "cena": "triste", "lugar": "sala", "enfase": ["bald,"], "choque": true},
+      {"texto": "Don't panic! One old leaf is just my age.", "cena": "calma", "enfase": ["age."], "etiqueta": "One old leaf: normal"},
+      {"texto": "Brrr! That cold draught makes me drop them.", "cena": "frio", "lugar": "janela", "secao": "Reason 1", "enfase": ["cold"], "etiqueta": "No cold draughts", "carimbo": "Brrr!"},
+      {"texto": "In a dark corner, I can't keep all my leaves.", "cena": "pouca-luz", "lugar": "quarto", "secao": "Reason 2", "enfase": ["dark"], "etiqueta": "Brighter spot, please"},
+      {"texto": "Send this to my other owners! And the worst one?", "cena": "pouca-luz", "enfase": ["worst"]},
+      {"texto": "Too much water! My roots can't breathe!", "cena": "afogar", "lugar": "sala", "secao": "Reason 3", "enfase": ["breathe!"], "etiqueta": "Too much water", "carimbo": "Drowning!"},
+      {"texto": "Feel my soil first. Still damp? Wait.", "cena": "dedo", "seco": false, "secao": "The fix", "enfase": ["Wait."], "etiqueta": "Check the soil"},
+      {"texto": "Fix one thing, and I'll grow new leaves!", "cena": "feliz", "enfase": ["new"], "etiqueta": "Then be patient", "carimbo": "Comeback!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
