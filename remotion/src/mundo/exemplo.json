@@ -1,0 +1,768 @@
+{
+ "tipo": "educativo",
+ "estilo": "mundo",
+ "endereco": "hands-in-soil-calmer-mind",
+ "data": "2026-12-28",
+ "tema": "mente",
+ "titulo": "Why does potting a plant calm you down?",
+ "capa": {
+  "texto": "Why does this calm you down?",
+  "destaque": "calm"
+ },
+ "padrao": "pergunta",
+ "voz": {
+  "am_michael": 0.7,
+  "am_fenrir": 0.3
+ },
+ "fala": "narrador",
+ "planta": "flor",
+ "pessoa": {
+  "camisola": "#E8573F",
+  "cabelo": "#5A3420",
+  "pele": "#F2C08E"
+ },
+ "legenda": "Potting a plant is slow, simple work for your hands, and your body can answer by easing out of alert mode. Half an hour of gardening after a stressful moment can also bring your stress hormone down.\n\nStart small: one pot, some fresh soil, one plant. Leave your phone in another room while you do it.",
+ "beats": [
+  {
+   "texto": "Why does potting a plant calm you down?!",
+   "enfase": [
+    "calm"
+   ],
+   "planos": [
+    {
+     "cena": "heroi",
+     "camara": "aproxima"
+    }
+   ],
+   "t0": 0.12,
+   "palavras": [
+    [
+     "Why",
+     0.12
+    ],
+    [
+     "does",
+     0.378
+    ],
+    [
+     "potting",
+     0.693
+    ],
+    [
+     "a",
+     1.18
+    ],
+    [
+     "plant",
+     1.381
+    ],
+    [
+     "calm",
+     1.754
+    ],
+    [
+     "you",
+     2.069
+    ],
+    [
+     "down?!",
+     2.327
+    ]
+   ],
+   "t1": 2.642
+  },
+  {
+   "texto": "Picture a bad day at work. Messages everywhere, no time to breathe.",
+   "enfase": [
+    "bad"
+   ],
+   "planos": [
+    {
+     "cena": "escritorio",
+     "camara": "orbita",
+     "estado": "stress"
+    },
+    {
+     "cena": "escritorio",
+     "camara": "perto",
+     "estado": "stress"
+    }
+   ],
+   "t0": 3.242,
+   "palavras": [
+    [
+     "Picture",
+     3.242
+    ],
+    [
+     "a",
+     3.754
+    ],
+    [
+     "bad",
+     3.965
+    ],
+    [
+     "day",
+     4.236
+    ],
+    [
+     "at",
+     4.507
+    ],
+    [
+     "work.",
+     4.718
+    ],
+    [
+     "Messages",
+     5.35
+    ],
+    [
+     "everywhere,",
+     5.909
+    ],
+    [
+     "no",
+     6.587
+    ],
+    [
+     "time",
+     6.793
+    ],
+    [
+     "to",
+     7.117
+    ],
+    [
+     "breathe.",
+     7.323
+    ]
+   ],
+   "t1": 7.824
+  },
+  {
+   "texto": "Inside your head, an alarm goes off.",
+   "enfase": [
+    "alarm"
+   ],
+   "planos": [
+    {
+     "cena": "cerebro",
+     "camara": "aproxima",
+     "estado": "alarme"
+    }
+   ],
+   "t0": 8.304,
+   "palavras": [
+    [
+     "Inside",
+     8.304
+    ],
+    [
+     "your",
+     8.722
+    ],
+    [
+     "head,",
+     9.028
+    ],
+    [
+     "an",
+     9.335
+    ],
+    [
+     "alarm",
+     9.53
+    ],
+    [
+     "goes",
+     9.892
+    ],
+    [
+     "off.",
+     10.199
+    ]
+   ],
+   "t1": 10.45
+  },
+  {
+   "texto": "Your heart beats faster, and stress hormones pour into your blood.",
+   "enfase": [
+    "heart",
+    "stress"
+   ],
+   "planos": [
+    {
+     "cena": "coracao",
+     "camara": "baixo",
+     "estado": "alarme"
+    },
+    {
+     "cena": "vaso-sanguineo",
+     "camara": "dentro",
+     "de": 0.55,
+     "ate": 0.35,
+     "particulas": "stress"
+    }
+   ],
+   "t0": 10.99,
+   "palavras": [
+    [
+     "Your",
+     10.99
+    ],
+    [
+     "heart",
+     11.276
+    ],
+    [
+     "beats",
+     11.615
+    ],
+    [
+     "faster,",
+     11.954
+    ],
+    [
+     "and",
+     12.344
+    ],
+    [
+     "stress",
+     12.579
+    ],
+    [
+     "hormones",
+     12.969
+    ],
+    [
+     "pour",
+     13.464
+    ],
+    [
+     "into",
+     13.751
+    ],
+    [
+     "your",
+     14.037
+    ],
+    [
+     "blood.",
+     14.324
+    ]
+   ],
+   "t1": 14.662
+  },
+  {
+   "texto": "Nothing is chasing you. But your body acts like something is.",
+   "enfase": [
+    "body"
+   ],
+   "planos": [
+    {
+     "cena": "escritorio",
+     "camara": "cima",
+     "estado": "stress"
+    },
+    {
+     "cena": "coracao",
+     "camara": "perto",
+     "estado": "alarme"
+    }
+   ],
+   "t0": 15.082,
+   "palavras": [
+    [
+     "Nothing",
+     15.082
+    ],
+    [
+     "is",
+     15.516
+    ],
+    [
+     "chasing",
+     15.695
+    ],
+    [
+     "you.",
+     16.129
+    ],
+    [
+     "But",
+     16.658
+    ],
+    [
+     "your",
+     16.883
+    ],
+    [
+     "body",
+     17.157
+    ],
+    [
+     "acts",
+     17.431
+    ],
+    [
+     "like",
+     17.705
+    ],
+    [
+     "something",
+     17.979
+    ],
+    [
+     "is.",
+     18.503
+    ]
+   ],
+   "t1": 18.677
+  },
+  {
+   "texto": "Now, put your hands in some soil.",
+   "enfase": [
+    "hands"
+   ],
+   "planos": [
+    {
+     "cena": "plantar",
+     "camara": "lado"
+    }
+   ],
+   "t0": 19.157,
+   "palavras": [
+    [
+     "Now,",
+     19.157
+    ],
+    [
+     "put",
+     19.426
+    ],
+    [
+     "your",
+     19.695
+    ],
+    [
+     "hands",
+     20.024
+    ],
+    [
+     "in",
+     20.412
+    ],
+    [
+     "some",
+     20.621
+    ],
+    [
+     "soil.",
+     20.95
+    ]
+   ],
+   "t1": 21.279
+  },
+  {
+   "texto": "The work is slow and simple. Scoop, press, repeat.",
+   "enfase": [
+    "slow"
+   ],
+   "planos": [
+    {
+     "cena": "plantar",
+     "camara": "perto"
+    },
+    {
+     "cena": "plantar",
+     "camara": "cima"
+    }
+   ],
+   "t0": 21.819,
+   "palavras": [
+    [
+     "The",
+     21.819
+    ],
+    [
+     "work",
+     22.082
+    ],
+    [
+     "is",
+     22.404
+    ],
+    [
+     "slow",
+     22.609
+    ],
+    [
+     "and",
+     22.931
+    ],
+    [
+     "simple.",
+     23.195
+    ],
+    [
+     "Scoop,",
+     23.934
+    ],
+    [
+     "press,",
+     24.314
+    ],
+    [
+     "repeat.",
+     24.694
+    ]
+   ],
+   "t1": 25.132
+  },
+  {
+   "texto": "Little by little, the alarm switches off.",
+   "enfase": [
+    "off"
+   ],
+   "planos": [
+    {
+     "cena": "cerebro",
+     "camara": "orbita",
+     "estado": "calmo"
+    }
+   ],
+   "t0": 25.552,
+   "palavras": [
+    [
+     "Little",
+     25.552
+    ],
+    [
+     "by",
+     25.923
+    ],
+    [
+     "little,",
+     26.097
+    ],
+    [
+     "the",
+     26.468
+    ],
+    [
+     "alarm",
+     26.691
+    ],
+    [
+     "switches",
+     27.013
+    ],
+    [
+     "off.",
+     27.483
+    ]
+   ],
+   "t1": 27.706
+  },
+  {
+   "texto": "Your body leaves alert mode, and your stress hormones can start to drop.",
+   "enfase": [
+    "drop"
+   ],
+   "planos": [
+    {
+     "cena": "coracao",
+     "camara": "frente",
+     "estado": "calmo"
+    },
+    {
+     "cena": "vaso-sanguineo",
+     "camara": "dentro",
+     "de": 0.4,
+     "ate": 0.85,
+     "particulas": "nenhuma"
+    }
+   ],
+   "t0": 28.186,
+   "palavras": [
+    [
+     "Your",
+     28.186
+    ],
+    [
+     "body",
+     28.481
+    ],
+    [
+     "leaves",
+     28.775
+    ],
+    [
+     "alert",
+     29.176
+    ],
+    [
+     "mode,",
+     29.524
+    ],
+    [
+     "and",
+     29.818
+    ],
+    [
+     "your",
+     30.059
+    ],
+    [
+     "stress",
+     30.353
+    ],
+    [
+     "hormones",
+     30.755
+    ],
+    [
+     "can",
+     31.263
+    ],
+    [
+     "start",
+     31.504
+    ],
+    [
+     "to",
+     31.852
+    ],
+    [
+     "drop.",
+     32.039
+    ]
+   ],
+   "t1": 32.333
+  },
+  {
+   "texto": "You don't need a garden. One pot by the window is enough to start.",
+   "enfase": [
+    "One"
+   ],
+   "planos": [
+    {
+     "cena": "janela",
+     "camara": "afasta"
+    },
+    {
+     "cena": "janela",
+     "camara": "orbita"
+    }
+   ],
+   "t0": 32.873,
+   "palavras": [
+    [
+     "You",
+     32.873
+    ],
+    [
+     "don't",
+     33.166
+    ],
+    [
+     "need",
+     33.525
+    ],
+    [
+     "a",
+     33.883
+    ],
+    [
+     "garden.",
+     34.111
+    ],
+    [
+     "One",
+     34.899
+    ],
+    [
+     "pot",
+     35.16
+    ],
+    [
+     "by",
+     35.421
+    ],
+    [
+     "the",
+     35.624
+    ],
+    [
+     "window",
+     35.884
+    ],
+    [
+     "is",
+     36.319
+    ],
+    [
+     "enough",
+     36.522
+    ],
+    [
+     "to",
+     36.956
+    ],
+    [
+     "start.",
+     37.159
+    ]
+   ],
+   "t1": 37.535
+  },
+  {
+   "texto": "Follow for a new plant answer every day.",
+   "enfase": [
+    "Follow"
+   ],
+   "planos": [
+    {
+     "cena": "seguir",
+     "camara": "baixo"
+    }
+   ],
+   "t0": 37.955,
+   "palavras": [
+    [
+     "Follow",
+     37.955
+    ],
+    [
+     "for",
+     38.351
+    ],
+    [
+     "a",
+     38.588
+    ],
+    [
+     "new",
+     38.773
+    ],
+    [
+     "plant",
+     39.01
+    ],
+    [
+     "answer",
+     39.353
+    ],
+    [
+     "every",
+     39.749
+    ],
+    [
+     "day.",
+     40.092
+    ]
+   ],
+   "t1": 40.329
+  },
+  {
+   "texto": "So, the answer: slow hands tell your brain the danger is over. And if a friend ever asks you…",
+   "enfase": [
+    "slow",
+    "over"
+   ],
+   "planos": [
+    {
+     "cena": "plantar",
+     "camara": "orbita"
+    },
+    {
+     "cena": "heroi",
+     "camara": "orbita-larga"
+    }
+   ],
+   "t0": 40.809,
+   "palavras": [
+    [
+     "So,",
+     40.809
+    ],
+    [
+     "the",
+     41.012
+    ],
+    [
+     "answer:",
+     41.274
+    ],
+    [
+     "slow",
+     41.709
+    ],
+    [
+     "hands",
+     42.029
+    ],
+    [
+     "tell",
+     42.406
+    ],
+    [
+     "your",
+     42.725
+    ],
+    [
+     "brain",
+     43.045
+    ],
+    [
+     "the",
+     43.422
+    ],
+    [
+     "danger",
+     43.684
+    ],
+    [
+     "is",
+     44.119
+    ],
+    [
+     "over.",
+     44.323
+    ],
+    [
+     "And",
+     44.942
+    ],
+    [
+     "if",
+     45.243
+    ],
+    [
+     "a",
+     45.478
+    ],
+    [
+     "friend",
+     45.712
+    ],
+    [
+     "ever",
+     46.215
+    ],
+    [
+     "asks",
+     46.583
+    ],
+    [
+     "you…",
+     46.951
+    ]
+   ],
+   "t1": 47.253
+  }
+ ],
+ "duracao": 47.7
+}

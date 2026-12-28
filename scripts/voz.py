@@ -15,9 +15,14 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 SR = 24000
-PAUSA = 0.75          # silêncio entre falas (o Miguel quer o ritmo pausado)
-PAUSA_HOOK = 0.95     # depois do hook, mais: é a mudança de tom
-PAUSA_FRASE = 0.5     # entre frases dentro da mesma fala ("Relax! It's…")
+# O ritmo (dezembro de 2026): a voz dizia as frases depressa de mais (até 340 palavras por minuto) e
+# parava sempre 0,75 s certos entre elas, o que soava a máquina. Agora as palavras vão mais devagar e
+# as pausas são mais curtas e desiguais: respira-se mais antes de uma parte nova.
+PALAVRAS_MIN = 195    # nenhuma frase acima disto (palavras por minuto, a falar): abranda-se só essa
+PAUSA = 0.42          # entre falas
+PAUSA_SECAO = 0.7     # antes de uma parte nova do vídeo
+PAUSA_HOOK = 0.6      # depois da pergunta
+PAUSA_FRASE = 0.3     # entre frases dentro da mesma fala
 CAUDA = 1.6           # o fim fica no ecrã depois da última palavra
 
 plano_path, saida = sys.argv[1], sys.argv[2]
@@ -46,6 +51,9 @@ def pronunciar(txt):
         txt = re.sub(rf"\b{re.escape(a)}\b", b, txt, flags=re.I)
     return txt
 
+if plano.get("estilo") == "mundo":
+    CAUDA = 0.45      # curta: o vídeo corre em loop e a última frase liga à primeira
+
 partes, t = [np.zeros(int(0.12 * SR), np.float32)], 0.12
 def afinar(s, f):
     # sobe o tom sem mudar a duração (ffmpeg: asetrate + atempo)
@@ -59,8 +67,8 @@ def entoar(s, fim, expressivo):
     """Desenha a melodia da frase (o Kokoro, sozinho, quase não sobe nas perguntas).
 
     Praat (overlap-add, a mesma técnica dos laboratórios de fonética): muda só o tom, não a voz
-    nem a duração. Pergunta: sobe bem no fim. Exclamação: mais variação e um pouco mais aguda.
-    Afirmação: desce no fim. Hook e resposta: mais amplitude de tom (mais expressão).
+    nem a duração. Só se mexe nas perguntas, que sobem no fim; o resto fica como o modelo o disse,
+    porque redesenhar todas as frases deixava a voz metálica.
     """
     snd = parselmouth.Sound(s.astype(np.float64), SR)
     dur = snd.get_total_duration()
@@ -73,7 +81,10 @@ def entoar(s, fim, expressivo):
         return s
     pts = [(call(pt, "Get time from index", i), call(pt, "Get value at index", i)) for i in range(1, n + 1)]
     med = float(np.median([f for _, f in pts]))
-    amp = 1.7 if expressivo else (1.35 if fim == "!" else 1.1)
+    # Mexer muito no tom estraga a voz (soa metálica): só se ajudam as perguntas, e de leve.
+    if fim != "?":
+        return s
+    amp = 1.12 if expressivo else 1.0
     novos = []
     for t, f in pts:
         u = t / dur
@@ -81,15 +92,7 @@ def entoar(s, fim, expressivo):
         if fim == "?":
             if u > 0.5:                                         # puxa o fim para cima (~6 meios-tons
                 w = ((u - 0.5) / 0.5) ** 1.1                    # acima da média), mesmo que o modelo desça
-                g = g * (1 - w) + med * 1.5 * w
-        elif fim == "!":
-            g *= 1.05
-            if u > 0.82:
-                g *= 1 - 0.07 * (u - 0.82) / 0.18
-        else:
-            if u > 0.65:                                        # desce: soa a resposta, a ponto final
-                w = (u - 0.65) / 0.35
-                g = g * (1 - w) + med * 0.84 * w
+                g = g * (1 - w) + med * 1.28 * w
         novos.append((t, max(70.0, min(520.0, g))))
     call(pt, "Remove points between", 0, dur)
     for t, f in novos:
@@ -118,6 +121,9 @@ for i, b in enumerate(plano["beats"]):
     b["t0"], b["palavras"] = round(t, 3), []
     for j, fr in enumerate(frases):
         s = narrar(fr, vel, estilo, tom)
+        ppm = len(fr.split()) / (len(s) / SR) * 60
+        if len(fr.split()) >= 4 and ppm > PALAVRAS_MIN:      # abranda no próprio modelo, sem esticar o som
+            s = narrar(fr, vel * max(0.72, PALAVRAS_MIN / ppm), estilo, tom)
         fim = "?" if "?" in fr[-3:] else ("!" if fr.endswith("!") else ".")
         s = entoar(s, fim, expressivo=i in (0, 1))
         dur = len(s) / SR
@@ -129,7 +135,10 @@ for i, b in enumerate(plano["beats"]):
         if j < len(frases) - 1:
             partes.append(np.zeros(int(PAUSA_FRASE * SR), np.float32)); t += PAUSA_FRASE
     b["t1"] = round(t, 3)
-    pausa = PAUSA_HOOK if i == 0 else PAUSA
+    prox = plano["beats"][i + 1] if i + 1 < len(plano["beats"]) else None
+    if prox is None:
+        break
+    pausa = PAUSA_HOOK if i == 0 else PAUSA_SECAO if prox.get("secao") else PAUSA + 0.06 * (i % 3)
     partes.append(np.zeros(int(pausa * SR), np.float32))
     t += pausa
 

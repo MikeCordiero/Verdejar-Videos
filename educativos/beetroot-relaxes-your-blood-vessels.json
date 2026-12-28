@@ -1,28 +1,222 @@
 {
   "tipo": "educativo",
+  "estilo": "mundo",
   "endereco": "beetroot-relaxes-your-blood-vessels",
   "data": "2026-12-29",
   "tema": "corpo",
-  "titulo": "Beetroot and your blood pressure",
-  "capa": {"texto": "This root relaxes your arteries", "destaque": "relaxes"},
-  "padrao": "contraintuitivo",
-  "voz": "bm_fable",
-  "fala": "planta",
-  "planta": {"nome": "Beetroot", "forma": "folhas", "cor": "vermelho"},
-  "legenda": "Beetroot is rich in natural nitrate. Friendly bacteria in your mouth start turning it into nitric oxide, which relaxes your blood vessels and can lower blood pressure a little.\n\nGrate it raw or steam it, because boiling washes some of the nitrate into the water. It's a helpful food, not a replacement for your medicine. And if your dentist prescribed a mouthwash, keep using it.",
+  "titulo": "What happens when you eat beetroot?",
+  "capa": {
+    "texto": "What beetroot does to you",
+    "destaque": "beetroot"
+  },
+  "padrao": "pergunta",
+  "voz": {
+    "af_bella": 0.75,
+    "af_nova": 0.25
+  },
+  "fala": "narrador",
+  "planta": "raiz",
+  "pessoa": {
+    "camisola": "#4C6FD1",
+    "cabelo": "#1F1A1A",
+    "pele": "#B97A50"
+  },
+  "legenda": "Beetroot is rich in natural nitrate. Friendly bacteria in your mouth help turn it into nitric oxide, which relaxes your blood vessels and can lower blood pressure a little.\n\nGrate it raw or steam it, because boiling washes some of the nitrate into the water. It's a helpful food, not a replacement for your medicine. And if your dentist prescribed a mouthwash, keep using it.",
   "beats": [
-    {"texto": "Your mouthwash could be wasting my best trick!", "cena": "planta", "enfase": ["mouthwash"], "choque": true},
-    {"texto": "I'm beetroot, and I need your mouth bacteria to help your heart.", "cena": "corpo", "orgao": "coracao", "enfase": ["bacteria"]},
-    {"texto": "I'm full of nitrate, a natural compound I pull from the soil.", "cena": "molecula", "rotulo": "Nitrate", "enfase": ["nitrate,"], "secao": "Why it works"},
-    {"texto": "Friendly bacteria on your tongue start changing it. Your body turns it into nitric oxide.", "cena": "molecula", "rotulo": "Nitric oxide", "enfase": ["tongue"]},
-    {"texto": "That tells your blood vessels to relax, so blood flows more easily.", "cena": "antes-depois", "antes": "Tight vessels", "depois": "Relaxed vessels", "enfase": ["relax,"]},
-    {"texto": "So I can lower your blood pressure a little. I don't replace your medicine!", "cena": "mito", "mito": "Beetroot replaces medicine", "facto": "It's a helpful extra", "enfase": ["little."]},
-    {"texto": "Now here's how to get the most out of me.", "cena": "frase", "frase": "How to get the most out of me", "enfase": ["most"]},
-    {"texto": "Making a salad? Grate me in raw, with a squeeze of lemon.", "cena": "exemplo", "local": "cozinha", "rotulo": "Quick lunch", "enfase": ["raw,"], "secao": "In real life"},
-    {"texto": "Want me warm? Steam me. Boiling washes some of my nitrate into the water.", "cena": "exemplo", "local": "cozinha", "rotulo": "Warm dinner", "enfase": ["Steam"]},
-    {"texto": "Antibacterial mouthwash kills my little helpers too. Keep it only if your dentist prescribed it.", "cena": "exemplo", "local": "banho", "rotulo": "Brushing your teeth", "enfase": ["helpers"]},
-    {"texto": "Pink pee the next morning? Relax, that's usually just my colour.", "cena": "exemplo", "local": "banho", "rotulo": "The next morning", "enfase": ["Pink"]},
-    {"texto": "So grate me raw, steam me gently, and look after your friendly bacteria.", "cena": "lista", "itens": ["Grate it raw", "Steam, don't boil", "Keep friendly bacteria"], "enfase": ["friendly"], "secao": "Try this"},
-    {"texto": "Send this to someone who loves beetroot. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
-  ]
+    {
+      "texto": "What happens inside you when you eat a beetroot?!",
+      "enfase": [
+        "inside"
+      ],
+      "planos": [
+        {
+          "cena": "heroi",
+          "camara": "aproxima"
+        }
+      ]
+    },
+    {
+      "texto": "You take a bite, and it's full of something called nitrate.",
+      "enfase": [
+        "nitrate"
+      ],
+      "planos": [
+        {
+          "cena": "comer",
+          "camara": "perto"
+        },
+        {
+          "cena": "comer",
+          "camara": "orbita"
+        }
+      ]
+    },
+    {
+      "texto": "You swallow it. But then, something strange happens.",
+      "enfase": [
+        "strange"
+      ],
+      "planos": [
+        {
+          "cena": "corpo",
+          "camara": "frente",
+          "percurso": "desce"
+        }
+      ]
+    },
+    {
+      "texto": "Your body sends that nitrate back up, into your saliva.",
+      "enfase": [
+        "back",
+        "up"
+      ],
+      "planos": [
+        {
+          "cena": "corpo",
+          "camara": "aproxima",
+          "percurso": "sobe"
+        }
+      ]
+    },
+    {
+      "texto": "Why? Because tiny bacteria live on your tongue, and they love it.",
+      "enfase": [
+        "bacteria"
+      ],
+      "planos": [
+        {
+          "cena": "boca",
+          "camara": "aproxima",
+          "particulas": "nitrato"
+        },
+        {
+          "cena": "boca",
+          "camara": "lado",
+          "particulas": "nitrato"
+        }
+      ]
+    },
+    {
+      "texto": "They change it, and your body turns it into a gas: nitric oxide.",
+      "enfase": [
+        "nitric",
+        "oxide"
+      ],
+      "planos": [
+        {
+          "cena": "boca",
+          "camara": "cima",
+          "particulas": "gas"
+        },
+        {
+          "cena": "boca",
+          "camara": "baixo",
+          "particulas": "gas"
+        }
+      ]
+    },
+    {
+      "texto": "That gas gives your blood vessels one message. Relax.",
+      "enfase": [
+        "Relax"
+      ],
+      "planos": [
+        {
+          "cena": "vaso-sanguineo",
+          "camara": "dentro",
+          "de": 0.2,
+          "ate": 1,
+          "particulas": "gas"
+        }
+      ]
+    },
+    {
+      "texto": "The walls open, blood flows more easily, and your blood pressure can drop a little.",
+      "enfase": [
+        "open",
+        "drop"
+      ],
+      "planos": [
+        {
+          "cena": "coracao",
+          "camara": "baixo",
+          "estado": "calmo"
+        },
+        {
+          "cena": "coracao",
+          "camara": "orbita",
+          "estado": "calmo"
+        }
+      ]
+    },
+    {
+      "texto": "But strong mouthwash kills those bacteria, and the trick gets weaker.",
+      "enfase": [
+        "mouthwash"
+      ],
+      "planos": [
+        {
+          "cena": "boca",
+          "camara": "frente",
+          "elixir": true
+        }
+      ]
+    },
+    {
+      "texto": "So eat it raw or steamed. Boiling washes the nitrate into the water.",
+      "enfase": [
+        "raw",
+        "steamed"
+      ],
+      "planos": [
+        {
+          "cena": "cozinhar",
+          "camara": "orbita",
+          "modo": "vapor"
+        },
+        {
+          "cena": "cozinhar",
+          "camara": "cima",
+          "modo": "agua"
+        }
+      ]
+    },
+    {
+      "texto": "Follow for a new plant answer every day.",
+      "enfase": [
+        "Follow"
+      ],
+      "planos": [
+        {
+          "cena": "seguir",
+          "camara": "baixo"
+        }
+      ]
+    },
+    {
+      "texto": "So, the answer: it opens your blood vessels, and gives your heart an easier job. Now tell a friend, and ask them…",
+      "enfase": [
+        "opens",
+        "easier"
+      ],
+      "planos": [
+        {
+          "cena": "vaso-sanguineo",
+          "camara": "dentro",
+          "de": 0.35,
+          "ate": 1,
+          "particulas": "gas"
+        },
+        {
+          "cena": "heroi",
+          "camara": "orbita-larga"
+        }
+      ]
+    }
+  ],
+  "check": {
+    "cativante": "Sim: a pergunta acaba aos 2,8 s, há 5 planos nos primeiros 10 s e «something strange happens» segura a resposta.",
+    "som": "Medido: o tom varia 7,1 meios-tons por fala e as pausas não são iguais. Falta o ouvido de uma pessoa.",
+    "ritmo": "Dá para seguir: 162 palavras por minuto ao todo, a fala mais rápida a 203; legendas de 2 a 4 palavras."
+  }
 }

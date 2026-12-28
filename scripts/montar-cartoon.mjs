@@ -1,6 +1,7 @@
 // Renderiza o vídeo do estilo cartoon (Remotion, remotion/src/cartoon) a partir dos tempos da voz.
 // Uso: node scripts/montar-cartoon.mjs <pasta> [Composicao]   (com <pasta>/tempos.json e <pasta>/voz.wav)
-// A composição por omissão é «Cartoon»; os educativos usam «Explica» (remotion/src/explica).
+// A composição por omissão é «Cartoon»; os educativos usam «Mundo» (3D, remotion/src/mundo) ou,
+// nos planos antigos, «Explica».
 // Escreve <pasta>/video.mp4. A música de fundo é escolhida e misturada como no estilo de sempre
 // (a mesma faixa do artigo, baixinha e a baixar quando a voz fala).
 // REMOTION_CHROME (opcional): um Chrome já instalado, onde o do Remotion não se pode descarregar.
@@ -42,6 +43,9 @@ const props = join(pasta, 'props.json');
 writeFileSync(props, JSON.stringify({ plano, audio: nomeAudio }));
 const bruto = join(pasta, 'video-bruto.mp4');
 const args = ['remotion', 'render', composicao, bruto, `--props=${props}`, '--log=error', '--codec=h264', '--crf=16'];
+// O estilo «mundo» é 3D: sem placa gráfica, o Chrome desenha-o no processador (swangle).
+if (composicao === 'Mundo') args.push('--gl=swangle', '--timeout=120000');
+if (process.env.ESCALA) args.push(`--scale=${process.env.ESCALA}`); // só para ver depressa
 if (process.env.REMOTION_CHROME) args.push(`--browser-executable=${process.env.REMOTION_CHROME}`);
 try { execFileSync('npx', args, { cwd: rem, stdio: 'inherit' }); } finally { rmSync(join(rem, 'public', nomeAudio), { force: true }); }
 // No formato que a Meta pede para os Reels, como no estilo de sempre (montar.mjs): H.264 High 4.1,

@@ -1,4 +1,4 @@
-# Faz e publica os vídeos educativos (estilo «explicativo animado», remotion/src/explica).
+# Faz e publica os vídeos educativos (3D de blocos, remotion/src/mundo; os planos antigos em remotion/src/explica).
 #
 # Os planos (educativos/<endereco>.json) são escritos com antecedência pelos agentes (ver
 # docs/agente-educativo.md); cada um tem a "data" em que sai. Um push só valida os planos novos.
@@ -141,9 +141,14 @@ jobs:
             if ! node scripts/validar-educativo.mjs "educativos/$e.json"; then falhou=1; echo "::endgroup::"; continue; fi
             mkdir -p "saida/$e"
             python -I scripts/voz.py "educativos/$e.json" "saida/$e"
-            node scripts/montar-cartoon.mjs "saida/$e" Explica
+            # A voz tem de passar nas medidas (não soar a robô nem depressa de mais): docs/estilo-mundo.md.
+            mundo=$(node -p "require('./educativos/$e.json').estilo === 'mundo' ? 1 : ''")
+            if [ -n "$mundo" ] && ! python -I scripts/medir-voz.py "saida/$e"; then
+              echo "::error::$e: a voz não passou no check; não se publica."; falhou=1; echo "::endgroup::"; continue
+            fi
+            node scripts/montar-cartoon.mjs "saida/$e" "$([ -n "$mundo" ] && echo Mundo || echo Explica)"
             # A capa do Reel (o que fica no perfil): imagem própria, clara e com a frase em grande.
-            (cd remotion && npx remotion still CapaEdu "../saida/$e/capa.png" --props="../saida/$e/props.json" --log=error)
+            (cd remotion && npx remotion still "$([ -n "$mundo" ] && echo CapaMundo || echo CapaEdu)" "../saida/$e/capa.png" --gl=swangle --props="../saida/$e/props.json" --log=error)
             ffmpeg -y -loglevel error -i "saida/$e/capa.png" -q:v 2 "saida/$e/$e-capa.jpg"
             cp "educativos/$e.json" "saida/$e/plano.json"
             cp "saida/$e/video.mp4" "saida/$e/$e.mp4"

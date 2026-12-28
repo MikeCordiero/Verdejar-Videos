@@ -20,6 +20,6 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-25 | oat-bath-for-itchy-winter-skin | pele | contraintuitivo | 170 | planta | Itchy winter skin? Don't eat me, bathe in me! |
 | 2026-12-26 | your-christmas-tree-is-not-trash | ambiente | proibido | 168 | narrador | Never throw your real Christmas tree in the trash! |
 | 2026-12-27 | plants-in-your-bedroom-at-night | mitos | confissao | 193 | planta | They say I steal your oxygen at night. Lies! |
-| 2026-12-28 | hands-in-soil-calmer-mind | mente | corpo | 166 | narrador | Pot one plant, and feel your body calm down! |
-| 2026-12-29 | beetroot-relaxes-your-blood-vessels | corpo | contraintuitivo | 159 | planta | Your mouthwash could be wasting my best trick! |
+| 2026-12-28 | hands-in-soil-calmer-mind | mente | pergunta | 126 | narrador | Why does potting a plant calm you down?! |
+| 2026-12-29 | beetroot-relaxes-your-blood-vessels | corpo | pergunta | 141 | narrador | What happens inside you when you eat a beetroot?! |
 | 2026-12-30 | red-cabbage-microgreens-vitamin-c | comida | numero | 177 | narrador | Six times the vitamin C, from your own windowsill! |

@@ -1,29 +1,220 @@
 {
   "tipo": "educativo",
+  "estilo": "mundo",
   "endereco": "hands-in-soil-calmer-mind",
   "data": "2026-12-28",
   "tema": "mente",
-  "titulo": "Hands in soil, calmer mind",
-  "capa": {"texto": "Stressed? Get your hands dirty", "destaque": "dirty"},
-  "padrao": "corpo",
-  "voz": "bm_george",
+  "titulo": "Why does potting a plant calm you down?",
+  "capa": {
+    "texto": "Why does this calm you down?",
+    "destaque": "calm"
+  },
+  "padrao": "pergunta",
+  "voz": {
+    "am_michael": 0.7,
+    "am_fenrir": 0.3
+  },
   "fala": "narrador",
-  "planta": {"nome": "Peace lily", "forma": "flor", "cor": "branco"},
-  "legenda": "Potting a plant is slow, simple work for your hands, and your body can answer by easing out of alert mode. Half an hour of gardening after a stressful moment can also bring your stress hormone down and your good mood back.\n\nStart small: one pot, some fresh soil and a pinch of cress seeds on the windowsill. Leave your phone in another room while you do it.",
+  "planta": "flor",
+  "pessoa": {
+    "camisola": "#E8573F",
+    "cabelo": "#5A3420",
+    "pele": "#F2C08E"
+  },
+  "legenda": "Potting a plant is slow, simple work for your hands, and your body can answer by easing out of alert mode. Half an hour of gardening after a stressful moment can also bring your stress hormone down.\n\nStart small: one pot, some fresh soil, one plant. Leave your phone in another room while you do it.",
   "beats": [
-    {"texto": "Pot one plant, and feel your body calm down!", "cena": "planta", "enfase": ["calm"], "choque": true},
-    {"texto": "Working with soil and leaves can ease stress, in your mind and your body.", "cena": "antes-depois", "antes": "After screen work", "depois": "After potting a plant", "enfase": ["ease"]},
-    {"texto": "Under stress, your nervous system stays on alert, ready to run.", "cena": "corpo", "orgao": "cerebro", "enfase": ["alert,"], "secao": "Why it works"},
-    {"texto": "Potting a plant can turn that alert down. Computer work can push it up.", "cena": "grafico", "barras": [{"rotulo": "Computer work", "valor": 0.8}, {"rotulo": "Potting a plant", "valor": 0.45}], "eixo": "Alert mode", "enfase": ["down."]},
-    {"texto": "Gardening also helps lower cortisol, your body's main stress hormone.", "cena": "molecula", "rotulo": "Cortisol", "enfase": ["cortisol,"]},
-    {"texto": "After a stressful moment, half an hour can bring your good mood back.", "cena": "numero", "numero": "30 min", "rotulo": "of gentle gardening", "enfase": ["mood"]},
-    {"texto": "No garden? Here's how to do it at home.", "cena": "frase", "frase": "No garden? No problem", "enfase": ["home."]},
-    {"texto": "Rough day at work? Fill a small pot with soil, using your hands.", "cena": "exemplo", "local": "cozinha", "rotulo": "After work", "enfase": ["hands."], "secao": "In real life"},
-    {"texto": "It's winter? Sprinkle cress seeds on top, and keep them on a bright windowsill.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["cress"]},
-    {"texto": "Quiet Sunday? Give one plant your full attention. Trim it, turn it, wipe its leaves.", "cena": "exemplo", "local": "sala", "rotulo": "Slow Sunday", "enfase": ["attention."]},
-    {"texto": "And you don't need a green thumb. The calm comes from doing it.", "cena": "mito", "mito": "You need a green thumb", "facto": "The doing is what calms", "enfase": ["doing"]},
-    {"texto": "Here's the whole trick, in three steps.", "cena": "frase", "frase": "The whole trick, in three steps", "enfase": ["three"], "secao": "Try this"},
-    {"texto": "Put the phone away, pick one pot, and take your time.", "cena": "lista", "itens": ["Put the phone away", "Pick one pot", "Take your time"], "enfase": ["one"]},
-    {"texto": "Send this to someone who needs a calmer week. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
-  ]
+    {
+      "texto": "Why does potting a plant calm you down?!",
+      "enfase": [
+        "calm"
+      ],
+      "planos": [
+        {
+          "cena": "heroi",
+          "camara": "aproxima"
+        }
+      ]
+    },
+    {
+      "texto": "Picture a bad day at work. Messages everywhere, no time to breathe.",
+      "enfase": [
+        "bad"
+      ],
+      "planos": [
+        {
+          "cena": "escritorio",
+          "camara": "orbita",
+          "estado": "stress"
+        },
+        {
+          "cena": "escritorio",
+          "camara": "perto",
+          "estado": "stress"
+        }
+      ]
+    },
+    {
+      "texto": "Inside your head, an alarm goes off.",
+      "enfase": [
+        "alarm"
+      ],
+      "planos": [
+        {
+          "cena": "cerebro",
+          "camara": "aproxima",
+          "estado": "alarme"
+        }
+      ]
+    },
+    {
+      "texto": "Your heart beats faster, and stress hormones pour into your blood.",
+      "enfase": [
+        "heart",
+        "stress"
+      ],
+      "planos": [
+        {
+          "cena": "coracao",
+          "camara": "baixo",
+          "estado": "alarme"
+        },
+        {
+          "cena": "vaso-sanguineo",
+          "camara": "dentro",
+          "de": 0.55,
+          "ate": 0.35,
+          "particulas": "stress"
+        }
+      ]
+    },
+    {
+      "texto": "Nothing is chasing you. But your body acts like something is.",
+      "enfase": [
+        "body"
+      ],
+      "planos": [
+        {
+          "cena": "escritorio",
+          "camara": "lado",
+          "estado": "stress"
+        },
+        {
+          "cena": "coracao",
+          "camara": "baixo",
+          "estado": "alarme"
+        }
+      ]
+    },
+    {
+      "texto": "Now, put your hands in some soil.",
+      "enfase": [
+        "hands"
+      ],
+      "planos": [
+        {
+          "cena": "plantar",
+          "camara": "lado"
+        }
+      ]
+    },
+    {
+      "texto": "The work is slow and simple. Scoop, press, repeat.",
+      "enfase": [
+        "slow"
+      ],
+      "planos": [
+        {
+          "cena": "plantar",
+          "camara": "baixo"
+        },
+        {
+          "cena": "plantar",
+          "camara": "cima"
+        }
+      ]
+    },
+    {
+      "texto": "Little by little, the alarm switches off.",
+      "enfase": [
+        "off"
+      ],
+      "planos": [
+        {
+          "cena": "cerebro",
+          "camara": "orbita",
+          "estado": "calmo"
+        }
+      ]
+    },
+    {
+      "texto": "Your body leaves alert mode, and your stress hormones can start to drop.",
+      "enfase": [
+        "drop"
+      ],
+      "planos": [
+        {
+          "cena": "coracao",
+          "camara": "frente",
+          "estado": "calmo"
+        },
+        {
+          "cena": "vaso-sanguineo",
+          "camara": "dentro",
+          "de": 0.4,
+          "ate": 0.85,
+          "particulas": "nenhuma"
+        }
+      ]
+    },
+    {
+      "texto": "You don't need a garden. One pot by the window is enough to start.",
+      "enfase": [
+        "One"
+      ],
+      "planos": [
+        {
+          "cena": "janela",
+          "camara": "afasta"
+        },
+        {
+          "cena": "janela",
+          "camara": "orbita"
+        }
+      ]
+    },
+    {
+      "texto": "Follow for a new plant answer every day.",
+      "enfase": [
+        "Follow"
+      ],
+      "planos": [
+        {
+          "cena": "seguir",
+          "camara": "baixo"
+        }
+      ]
+    },
+    {
+      "texto": "So, the answer: slow hands tell your brain the danger is over. And if a friend ever asks you…",
+      "enfase": [
+        "slow",
+        "over"
+      ],
+      "planos": [
+        {
+          "cena": "plantar",
+          "camara": "orbita"
+        },
+        {
+          "cena": "heroi",
+          "camara": "orbita-larga"
+        }
+      ]
+    }
+  ],
+  "check": {
+    "cativante": "Sim: a pergunta acaba aos 2,6 s, há 4 planos nos primeiros 10 s e o alarme na cabeça abre um problema que só se resolve com a terra.",
+    "som": "Medido: o tom varia 8,7 meios-tons por fala e as pausas não são iguais. Falta o ouvido de uma pessoa.",
+    "ritmo": "Dá para seguir: 158 palavras por minuto ao todo, a fala mais rápida a 202; legendas de 2 a 4 palavras."
+  }
 }
