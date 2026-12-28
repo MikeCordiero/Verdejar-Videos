@@ -5,8 +5,8 @@
   "tema": "corpo",
   "titulo": "Peppermint and your belly",
   "capa": {
-    "texto": "Mint calms your belly",
-    "destaque": "belly"
+    "texto": "Drink me after a big dinner",
+    "destaque": "dinner"
   },
   "padrao": "confissao",
   "voz": "bf_isabella",
@@ -20,42 +20,62 @@
     {
       "texto": "Bloated after dinner? I can calm your belly!",
       "cena": "planta",
-      "enfase": ["belly!"],
+      "enfase": [
+        "belly!"
+      ],
       "choque": true
     },
     {
       "texto": "I'm peppermint, and my leaves are full of menthol.",
       "cena": "molecula",
       "rotulo": "Menthol",
-      "enfase": ["menthol."],
+      "enfase": [
+        "menthol."
+      ],
       "secao": "Why it works"
     },
     {
       "texto": "My menthol relaxes the muscles in your gut, so the cramps let go.",
       "cena": "corpo",
       "orgao": "intestino",
-      "enfase": ["relaxes"]
+      "enfase": [
+        "relaxes"
+      ]
     },
     {
       "texto": "Tense muscles squeeze and trap the gas. Relaxed ones let it pass.",
       "cena": "antes-depois",
       "antes": "Tight and crampy",
       "depois": "Relaxed and calm",
-      "enfase": ["pass."]
+      "enfase": [
+        "pass."
+      ]
     },
     {
       "texto": "But careful: I also relax the valve on top of your stomach. With heartburn, I make it worse.",
       "cena": "mito",
       "mito": "Mint helps heartburn",
       "facto": "It can make it worse",
-      "enfase": ["heartburn,"]
+      "enfase": [
+        "heartburn,"
+      ]
+    },
+    {
+      "texto": "So here's how to use me at home.",
+      "cena": "frase",
+      "frase": "How to use me at home",
+      "enfase": [
+        "home."
+      ]
     },
     {
       "texto": "After a big dinner, steep a handful of my leaves in hot water.",
       "cena": "exemplo",
       "local": "cozinha",
       "rotulo": "After a big dinner",
-      "enfase": ["steep"],
+      "enfase": [
+        "steep"
+      ],
       "secao": "In real life"
     },
     {
@@ -63,33 +83,48 @@
       "cena": "exemplo",
       "local": "secretaria",
       "rotulo": "Busy afternoon",
-      "enfase": ["slowly,"]
+      "enfase": [
+        "slowly,"
+      ]
     },
     {
       "texto": "Keep me in a pot by the window. I grow fast, so pick me often.",
       "cena": "exemplo",
       "local": "janela",
       "rotulo": "Grow your own",
-      "enfase": ["often."]
+      "enfase": [
+        "often."
+      ]
     },
     {
       "texto": "Five minutes in the cup is enough to pull my menthol out.",
       "cena": "numero",
       "numero": "5 min",
       "rotulo": "In hot water",
-      "enfase": ["Five"]
+      "enfase": [
+        "Five"
+      ]
     },
     {
       "texto": "So: drink me after big meals, skip me with heartburn, and grow your own.",
       "cena": "lista",
-      "itens": ["Tea after big meals", "Skip it with heartburn", "Grow a pot at home"],
-      "enfase": ["drink"],
+      "itens": [
+        "Tea after big meals",
+        "Skip it with heartburn",
+        "Grow a pot at home"
+      ],
+      "enfase": [
+        "drink"
+      ],
       "secao": "Try this"
     },
     {
-      "texto": "Save this for your next big dinner. And follow for more!",
+      "texto": "Send this to the friend who always overeats. And follow for more!",
       "cena": "fim",
-      "enfase": ["Save", "follow"]
+      "enfase": [
+        "Send",
+        "follow"
+      ]
     }
   ]
 }
