@@ -1,0 +1,45 @@
+{
+  "artigo": {
+    "endereco": "terracotta-or-plastic-pots",
+    "titulo": "Terracotta or plastic pots: which is better?",
+    "planta": "Snake plant"
+  },
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Wrong pot for your snake plant?",
+  "capa": {"texto": "Your plant is in the WRONG pot", "destaque": "WRONG"},
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {"forma": "espada", "vaso": "azul"},
+  "legenda": "Terracotta dries out faster, plastic holds moisture for longer. Snake plants suit the first, ferns the second, and your own watering habits count too.",
+  "beats": [
+    {"texto": "Your snake plant might be in the wrong pot!", "cena": "afogar", "lugar": "classico", "enfase": ["wrong", "pot!"], "choque": true},
+    {"texto": "Don't panic! Neither terracotta nor plastic is always better.", "cena": "calma", "lugar": "quarto", "enfase": ["Neither"]},
+    {"texto": "Terracotta breathes. Water escapes through its sides, so soil dries faster.", "cena": "secura", "enfase": ["sides,", "faster."]},
+    {"texto": "Plastic lets nothing through. The soil stays wet for longer.", "cena": "afogar", "enfase": ["wet", "longer."]},
+    {"texto": "Your snake plant likes to dry out. Terracotta suits it!", "cena": "feliz", "lugar": "janela", "enfase": ["dry", "Terracotta"]},
+    {"texto": "Love watering?! Terracotta helps if you pour too much.", "cena": "copo", "lugar": "cozinha", "enfase": ["too", "much."]},
+    {"texto": "Always forget?! Plastic buys you more time.", "cena": "calendario", "lugar": "escritorio", "enfase": ["forget"]},
+    {"texto": "And your fern? It hates drying out, so choose plastic.", "cena": "item", "lugar": "casa-de-banho", "item": {"nome": "Boston fern", "forma": "folhagem", "vaso": "rosa"}, "enfase": ["fern?", "plastic."]},
+    {"texto": "Moving to terracotta?! Soak the pot overnight first.", "cena": "calma", "lugar": "cozinha", "enfase": ["Soak"]},
+    {"texto": "Then forget your old schedule. Check the soil first.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Every pot dries differently. There's an app that tells you when.", "cena": "app", "lugar": "quarto", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Terracotta or plastic pot?",
+    "capa": {"texto": "My pot is DROWNING me", "destaque": "DROWNING"},
+    "beats": [
+      {"texto": "My pot is drowning me, and you picked it!", "cena": "afogar", "lugar": "quarto", "enfase": ["drowning"], "choque": true},
+      {"texto": "Relax! I'm fine. I just like to dry out.", "cena": "calma", "enfase": ["dry"], "etiqueta": "Likes to dry out"},
+      {"texto": "My plastic pot holds water for longer.", "cena": "afogar", "secao": "Plastic", "enfase": ["longer."], "etiqueta": "Stays wet longer"},
+      {"texto": "And you're so generous with that watering can!", "cena": "copo", "lugar": "cozinha", "enfase": ["generous"], "etiqueta": "Too much water", "carimbo": "Glug glug!"},
+      {"texto": "Put me in terracotta. My soil dries faster!", "cena": "item", "lugar": "janela", "item": {"nome": "Snake plant", "forma": "espada", "vaso": "terracota"}, "secao": "Terracotta", "enfase": ["terracotta."], "etiqueta": "Dries faster", "carimbo": "Dry feet!"},
+      {"texto": "My fern friend stays in plastic. Ferns hate drying out!", "cena": "item", "lugar": "casa-de-banho", "item": {"nome": "Boston fern", "forma": "folhagem", "vaso": "rosa"}, "enfase": ["plastic."], "etiqueta": "Ferns: plastic"},
+      {"texto": "Soak my new pot overnight before I move in!", "cena": "item", "lugar": "cozinha", "item": {"nome": "Snake plant", "forma": "espada", "vaso": "terracota"}, "secao": "Moving day", "enfase": ["Soak"], "etiqueta": "Soak the new pot"},
+      {"texto": "Then check my soil first, not your calendar!", "cena": "dedo", "enfase": ["soil"], "etiqueta": "Check the soil", "carimbo": "Finger test!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "lugar": "quarto", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
