@@ -46,8 +46,16 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 - **Dois tons, um a seguir ao outro.** Depois do hook, a segunda fala acalma e acolhe
   («Relax! It's probably just the watering»). O choque prende; a calma é a marca.
   (Nos tops não há choque a acalmar: o hook anuncia a lista e o vídeo segue direto.)
-- **O vídeo clássico (narrador) dura cerca de 40 segundos**: 8 a 14 falas, **85 a 105 palavras faladas** (sem contar a última). A voz fala ao ritmo normal, com pausas grandes entre frases e entre falas; frases curtas, uma ideia por fala. É o vídeo completo do artigo: usa o tempo a mais para o **porquê** (o que se passa na planta) e para um **exemplo prático** de casa, não para repetir.
-- **O cartoon (a planta fala) é o curto e rápido**: 5 a 12 falas, 22 a 80 palavras (15 a 35 s).
+- **O tamanho é o que o tema pede: não há um número fixo.** O validador só tem margens largas
+  para travar o absurdo (o clássico entre 45 e 140 palavras faladas, sem contar a última, e 5 a
+  18 falas; o cartoon entre 20 e 110 palavras e 4 a 14 falas). Dentro disso decides tu:
+  - **O clássico (narrador) é o vídeo completo do artigo** e normalmente o mais longo (à volta
+    de 40 s é uma boa referência, não uma regra). Usa o tempo para o **porquê** (o que se passa
+    na planta) e para um **exemplo prático** de casa. Um artigo simples dá um vídeo mais curto;
+    um com mais para explicar, mais longo.
+  - **O cartoon (a planta fala) é normalmente o curto e rápido.**
+  A voz fala ao ritmo normal, com pausas grandes entre frases e entre falas; frases curtas, uma
+  ideia por fala.
 - **Inglês simples**, tom calmo e acolhedor. Sem superlativos («the best»), sem urgência
   («Download now»).
 - **Nunca dizer «Verdejar»** nem mostrar endereços. O fecho é sempre: uma fala com a cena
@@ -155,8 +163,8 @@ a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant m
   And the last one?». A cena é a mesma da fala anterior (num `item`, repete o mesmo `item`,
   com o mesmo nome: a câmara fica nessa planta). Conta para as palavras faladas. Nos vídeos
   que não enumeram, não há fala de partilha.
-- Sem gordura: se uma fala não serve a promessa do hook, sai. No clássico, os ~40 s enchem-se com
-  conteúdo (porquê, exemplo, o erro comum), nunca com repetições; no cartoon, curto é melhor.
+- Sem gordura: se uma fala não serve a promessa do hook, sai. Nunca se enche para ficar mais
+  longo, e nunca se corta o que ensina só para ficar mais curto.
 
 **Antes do commit, confirma**: há `capa` (e `cartoon.capa`), forte e curta · ≤ 9 palavras e começa pelo problema (nos tops, pela lista) ·
 tensão + número ou recompensa (nos tops, número + tema) · de preferência fala com quem vê (`you`/`your`) · planta ou sintoma nomeados · título fixo diz o mesmo em ≤ 6 palavras · a primeira
@@ -237,7 +245,7 @@ pessoa** («I'm Aloe vera. Give me your sunniest window!»). Numa lista, cada pl
 vez (a cena `item` dela). A boca mexe-se enquanto fala.
 
 O guião vai em `"cartoon": {"beats": [...]}`. As falas seguem **as mesmas regras** de cima
-(hook, `?!`, mas **curto: 5 a 12 falas e 22 a 80 palavras**, fala de partilha antes do último ponto, sem
+(hook, `?!`, normalmente mais curto que o clássico, fala de partilha antes do último ponto, sem
 números de rega, `app` e `link` no fim, a última fala exatamente «Comment APP and I'll send you
 the link!») e as mesmas cenas e lugares, mas:
 

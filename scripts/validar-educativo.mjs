@@ -83,9 +83,9 @@ export function validar(p, ficheiro) {
   ok(!/\b(stud(y|ies)|scientists?|researchers?|universit(y|ies)|journal|according to|published|experiment)\b/i.test(tudo), 'sem fontes: não se fala de estudos, cientistas, universidades nem experiências; diz-se o facto');
   if (mundo) { validarMundo(p, ok); return e; }
   // vídeos longos e explicativos (decisão do Miguel, dezembro de 2026): 45 a 90 s
-  ok(B.length >= 9 && B.length <= 22, 'beats: 9 a 22 falas (vídeo longo e explicativo)');
+  ok(B.length >= 6 && B.length <= 28, 'beats: 6 a 28 falas (margem larga: o tamanho é o que o tema pede)');
   const n = B.reduce((s, b) => s + palavras(b.texto).length, 0);
-  ok(n >= 100 && n <= 240, `entre 100 e 240 palavras faladas, para 45–90 s (tem ${n})`);
+  ok(n >= 60 && n <= 320, `entre 60 e 320 palavras faladas, mais ou menos 30 s a 2 min (tem ${n})`);
   ok(B.filter((b) => b.cena === 'exemplo').length >= 2, 'pelo menos 2 exemplos da vida prática (cena "exemplo")');
   ok(B.some((b) => b.secao), 'divide o vídeo em secções ("secao" na fala onde cada parte começa)');
   if (B[0]) {

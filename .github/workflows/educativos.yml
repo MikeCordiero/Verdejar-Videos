@@ -17,12 +17,16 @@ on:
     # Vários disparos ao fim da tarde (UTC), porque o GitHub atrasa ou salta agendamentos: o
     # primeiro que chega faz o vídeo e espera pelas 21:30 de Portugal para o publicar; os
     # seguintes veem que já saiu e não fazem nada.
+    # Começa cedo (o GitHub chegou a atrasar 4 a 6 horas) e o vídeo fica à espera das 21:30.
+    - cron: '7 16 * * *'
+    - cron: '37 16 * * *'
     - cron: '23 17 * * *'
     - cron: '23 18 * * *'
     - cron: '23 19 * * *'
     - cron: '53 19 * * *'
     - cron: '23 20 * * *'
     - cron: '53 20 * * *'
+    - cron: '23 21 * * *'
   workflow_dispatch:
     inputs:
       endereco:
@@ -63,7 +67,7 @@ jobs:
   fazer-e-publicar:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:

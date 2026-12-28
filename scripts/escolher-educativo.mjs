@@ -2,8 +2,8 @@
 // Uso: node scripts/escolher-educativo.mjs <releases.json>   (a lista de releases do GitHub)
 // Escreve o endereço escolhido (ou nada) no stdout; as explicações vão para o stderr.
 //
-// - Só entre as 15:00 e as 23:30 de Portugal (o GitHub às vezes dispara um agendamento com horas
-//   de atraso: um disparo de manhã não publica nada).
+// - Só entre as 15:00 e as 23:59 de Portugal (o GitHub às vezes dispara um agendamento com horas
+//   de atraso: antes tarde que nunca, mas um disparo de madrugada ou de manhã não publica nada).
 // - O plano com "data" de hoje, se ainda não saiu.
 // - Se hoje não há plano nenhum, o mais antigo que ficou por publicar, desde que hoje ainda não
 //   tenha saído nenhum por essa via (nunca dois atrasados no mesmo dia).
@@ -15,7 +15,7 @@ const hoje = agora.slice(0, 10);
 const hora = agora.slice(11, 16);
 const diz = (m) => console.error(m);
 
-if (hora < '15:00' || hora > '23:30') { diz(`São ${hora} em Portugal: fora da janela da noite, não publico.`); process.exit(0); }
+if (hora < '15:00') { diz(`São ${hora} em Portugal: fora da janela da noite, não publico.`); process.exit(0); }
 
 const releases = JSON.parse(readFileSync(process.argv[2], 'utf8')).filter((r) => r.tag_name.startsWith('edu-'));
 const publicados = new Set(releases.filter((r) => !r.prerelease).map((r) => r.tag_name.slice(4)));
