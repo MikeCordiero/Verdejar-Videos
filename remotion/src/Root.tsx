@@ -4,6 +4,7 @@ import { Cartoon } from "./cartoon/Cartoon";
 import type { Props } from "./cartoon/tipos";
 import exemplo from "./cartoon/exemplo.json";
 import { CapaEdu, Explica } from "./explica/Explica";
+import { Ilustra } from "./ilustra/Ilustra";
 import { CapaCartoon, CapaClassico } from "./capas/Capas";
 import type { PropsEdu } from "./explica/tipos";
 import exemploEdu from "./explica/exemplo.json";
@@ -34,6 +35,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Explica"
         component={Explica}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={300}
+        defaultProps={{ plano: exemploEdu as unknown as PropsEdu["plano"], audio: null }}
+        calculateMetadata={metaExplica}
+      />
+      <Composition
+        id="Ilustra"
+        component={Ilustra}
         width={1080}
         height={1920}
         fps={30}

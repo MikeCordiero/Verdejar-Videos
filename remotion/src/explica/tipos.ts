@@ -19,6 +19,6 @@ export type BeatEdu = {
   t0: number; t1: number; palavras: [string, number][];
 };
 export type PlanoEdu = {
-  titulo: string; capa?: { texto: string; destaque?: string }; tema?: string; fala?: Fala; planta: PlantaEdu; beats: BeatEdu[]; duracao: number;
+  titulo: string; endereco?: string; capa?: { texto: string; destaque?: string }; tema?: string; fala?: Fala; planta: PlantaEdu; beats: BeatEdu[]; duracao: number;
 };
 export type PropsEdu = { plano: PlanoEdu; audio: string | null };
