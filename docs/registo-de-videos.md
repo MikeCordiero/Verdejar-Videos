@@ -104,3 +104,4 @@
 | 2026-12-26 | are-trees-photosynthesising-more-than-a-century-ago | erros (sala) | segredo | Your rubber plant is missing something! It's not water! |
 | 2026-12-27 | rubber-plant-dropping-leaves | sintoma (quarto) | lista | 3 reasons your rubber plant is dropping leaves! |
 | 2026-12-27 | houseplants-older-than-the-dinosaurs | erros (janela) | mito | Your sago palm is lying about its age! |
+| 2026-12-28 | boston-fern-turning-brown | sintoma (casa-de-banho) | pergunta | Why is your Boston fern turning brown and bald?! |

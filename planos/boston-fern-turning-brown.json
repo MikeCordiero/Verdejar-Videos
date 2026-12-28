@@ -1,0 +1,45 @@
+{
+  "artigo": {
+    "endereco": "boston-fern-turning-brown",
+    "titulo": "Why is my Boston fern turning brown and dropping leaves?",
+    "planta": "Boston fern"
+  },
+  "modelo": "sintoma",
+  "padrao": "pergunta",
+  "titulo": "Boston fern turning brown?",
+  "capa": {"texto": "Your brown fern isn't dead yet", "destaque": "brown"},
+  "natal": false,
+  "lugar": "casa-de-banho",
+  "planta": {"forma": "folhagem", "vaso": "creme"},
+  "legenda": "A brown Boston fern is usually complaining about dry air or soil that dried out too far. Brown fronds won't turn green again, so fix the cause and watch the centre for new curls.",
+  "beats": [
+    {"texto": "Why is your Boston fern turning brown and bald?!", "cena": "triste", "lugar": "classico", "enfase": ["brown"], "choque": true},
+    {"texto": "Don't panic! The air is probably too dry.", "cena": "calma", "lugar": "sala", "enfase": ["air"]},
+    {"texto": "This fern comes from damp places. Beside a heater, it dries and sheds its leaflets.", "cena": "ar-seco", "enfase": ["damp"]},
+    {"texto": "So try a bathroom with a window.", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["bathroom"]},
+    {"texto": "And misting?! It only helps for minutes.", "cena": "calma", "enfase": ["minutes."]},
+    {"texto": "But here's the thing. Dry soil does it too.", "cena": "secura", "enfase": ["soil"]},
+    {"texto": "The oldest fronds go first.", "cena": "triste", "enfase": ["oldest"]},
+    {"texto": "Feel the surface. Dry?! Water until it drains.", "cena": "regar", "enfase": ["drains."]},
+    {"texto": "Still soggy?! Wait, and empty the saucer.", "cena": "afogar", "enfase": ["Wait,"]},
+    {"texto": "Brown fronds won't turn green again. Cut those at the base.", "cena": "calma", "lugar": "janela", "enfase": ["Cut"]},
+    {"texto": "Then watch the centre for new curls.", "cena": "feliz", "enfase": ["new", "curls."]},
+    {"texto": "Not sure when to water?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Boston fern turning brown?",
+    "capa": {"texto": "Your heater is making me BALD", "destaque": "BALD"},
+    "beats": [
+      {"texto": "Move me now, or I'll drop every last leaf!", "cena": "ar-seco", "lugar": "sala", "enfase": ["now,"], "choque": true},
+      {"texto": "Okay, breathe! I'm not dead. I'm just dry.", "cena": "calma", "enfase": ["dry."], "etiqueta": "Not dead, just dry"},
+      {"texto": "That heater dries my air, and my tips go brown.", "cena": "ar-seco", "secao": "The dry air", "enfase": ["heater"], "etiqueta": "Away from heaters", "carimbo": "Too dry!"},
+      {"texto": "A bathroom with a window?! Now I'm home!", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["home!"], "etiqueta": "Loves humid air", "carimbo": "Steam lover"},
+      {"texto": "Don't let my soil dry out completely. I sulk.", "cena": "secura", "secao": "The thirsty soil", "enfase": ["completely."], "etiqueta": "Hates drying out"},
+      {"texto": "Feel my soil first. Dry on top? Water me!", "cena": "regar", "secao": "The fix", "enfase": ["Feel"], "etiqueta": "Check the soil"},
+      {"texto": "Cut my brown fronds, and watch my new curls!", "cena": "feliz", "lugar": "janela", "enfase": ["curls!"], "etiqueta": "Cut brown fronds", "carimbo": "Comeback!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
