@@ -10,23 +10,27 @@ planeta. É um tipo de vídeo à parte dos Reels dos artigos:
   quer guardar ou mostrar a alguém.
 - **Sem citações** no vídeo nem na legenda, e **sem hashtags**.
 
-O teu trabalho é escrever o plano (`educativos/<endereco>.json`). O resto é automático: o GitHub
-(`.github/workflows/educativos.yml`) gera a voz, faz o vídeo no estilo explicativo
-(`remotion/src/explica/`) e publica-o.
+O teu trabalho são **dois ficheiros**: o plano (`educativos/<endereco>.json`) e as **cenas
+ilustradas** (`remotion/src/ilustra/cenas/<endereco>.tsx`), um quadro desenhado de propósito para
+cada fala. O resto é automático: o GitHub (`.github/workflows/educativos.yml`) gera a voz, faz o
+vídeo e publica-o. O Miguel gostou muito deste estilo: é o de todos os educativos. Sem o ficheiro das
+cenas o vídeo sai num estilo de reserva, mais pobre; isso só deve acontecer por acidente.
 
 ## Passo a passo
 
 Os planos escrevem-se **com antecedência**: cada plano leva a `"data"` em que sai, e o GitHub
 publica sozinho, às 21:30 de Portugal, o plano dessa data. Este passo a passo corre várias vezes
 por dia (no fim de cada execução do agente dos artigos, e numa tarefa própria à tarde); cada
-execução escreve **no máximo um** plano.
+execução faz **no máximo um** vídeo (plano e cenas).
 
 1. `git fetch origin main` e trabalha a partir do `main` atual (`git pull --rebase` se preciso).
 2. Que dia falta? Vê a data e a hora em Portugal (`TZ=Europe/Lisbon date '+%F %H:%M'`). Os dias a
    cobrir são **hoje** (só se ainda não são 21:00) e os **dois dias seguintes**. Um dia está
    coberto se já há um ficheiro em `educativos/` com essa `"data"` (`grep -l '"data": "AAAA-MM-DD"'
    educativos/*.json`). Escolhe o **primeiro dia por cobrir**. Se estão todos cobertos, não fazes
-   nada (diz isso no relatório) e terminas.
+   nada disto e passas ao passo 10. **Antes de escrever um plano novo**, vê se algum plano de hoje
+   em diante ainda não tem cenas (`remotion/src/ilustra/cenas/<endereco>.tsx`): se houver, o teu
+   trabalho desta vez é desenhá-las (passo 7), não escrever outro plano.
 3. O tema sai do dia da semana **desse dia** (`TZ=Europe/Lisbon date -d AAAA-MM-DD +%u`; tabela
    abaixo). Lê `docs/registo-educativos.md` e escolhe um assunto dentro do tema que não esteja no
    registo (nem a mesma planta com o mesmo benefício).
@@ -39,12 +43,23 @@ execução escreve **no máximo um** plano.
 5. Escolhe o padrão do hook (secção «O hook»), **diferente do vídeo do dia anterior** (vê o registo).
 6. Escreve o plano em `educativos/<endereco>.json`, com `"data": "AAAA-MM-DD"` (o dia escolhido
    no passo 2), e valida-o: `node scripts/validar-educativo.mjs educativos/<endereco>.json`.
-7. Acrescenta uma linha a `docs/registo-educativos.md` (a data é o dia em que sai).
-8. Faz commit **só** desses dois ficheiros (`Educativo AAAA-MM-DD: <título>`) e push para o
+7. Desenha as cenas em `remotion/src/ilustra/cenas/<endereco>.tsx` (secção «As cenas
+   ilustradas») e **vê-as com os teus olhos** antes de publicar (secção «Ver e corrigir»).
+8. Acrescenta uma linha a `docs/registo-educativos.md` (a data é o dia em que sai).
+9. Faz commit **só** desses três ficheiros (`Educativo AAAA-MM-DD: <título>`) e push para o
    `main`. Se o push for recusado por haver commits novos, `git pull --rebase origin main` e
    push outra vez. Nunca toques em `planos/` (isso republica vídeos dos artigos), em `scripts/`,
-   `.github/` ou `remotion/`.
-9. Relatório curto em português: o dia, o tema, o hook, quem fala, e o endereço.
+   `.github/`, nem no resto de `remotion/` (as peças comuns servem todos os vídeos; o que
+   precisares de novo, desenha-o no ficheiro das tuas cenas).
+10. **Garante que o vídeo de hoje sai.** O agendamento do GitHub falha às vezes noites inteiras.
+    Se em Portugal são entre as 16:00 e as 23:30, há plano para hoje e ainda não saiu, lança tu o
+    fluxo, que espera pelas 21:30 e nunca publica o mesmo duas vezes:
+    - vê se já há uma execução a andar ou se o de hoje já saiu:
+      `gh api 'repos/mikecordiero/verdejar-videos/actions/workflows/educativos.yml/runs?per_page=5' --jq '.workflow_runs[]|[.created_at,.event,.status]|@tsv'`
+      e `gh api repos/mikecordiero/verdejar-videos/releases/tags/edu-<endereco> --jq .prerelease`
+      (`false` = publicado). Se há uma `schedule` ou `workflow_dispatch` `in_progress`, não faças nada;
+    - senão: `gh api -X POST repos/mikecordiero/verdejar-videos/actions/workflows/educativos.yml/dispatches -f ref=main -f 'inputs[esperar]=true'`.
+11. Relatório curto em português: o dia, o tema, o hook, quem fala, o endereço, e se lançaste o fluxo.
 
 ## Os temas da semana
 
@@ -91,13 +106,15 @@ Para segurar até ao fim:
 ## Quem fala (`"fala"`)
 
 - `"narrador"`: quando o assunto abrange várias plantas ou é um conceito (o verde e o stress, o
-  oxigénio, um mito). Voz: `"voz": "bm_george"` (narrador calmo, de documentário).
+  oxigénio, um mito).
 - `"planta"`: quando o assunto é uma planta concreta e ela pode contar a sua própria história
   («I'm rosemary. Smell me before your exam!»). Fala na 1.ª pessoa em pelo menos metade das
-  falas; ganha uma cara desenhada e fica num canto a falar nas cenas em que não aparece. Escolhe
-  uma voz que combine com ela: `"bf_emma"`, `"bf_isabella"`, `"af_bella"`, `"af_nicole"`,
-  `"bm_fable"`, `"am_puck"`, `"am_michael"`, ou uma mistura (`{"bf_emma": 0.6, "af_bella": 0.4}`).
-  Não uses a voz dos Reels dos artigos (`af_heart` com `af_bella`).
+  falas, e aparece desenhada como personagem, com a `Cara` do kit e a boca a mexer.
+
+**A voz é sempre a mesma: `"voz": "af_heart"`** (feminina, americana, suave e natural; decisão do
+Miguel, o validador exige-a). O ritmo e o tratamento do som são automáticos. Escreve em inglês
+simples e com pontuação normal: é ela que dá a entoação. Um nome que se leia mal corrige-se com
+`"pronuncia": {"Echeveria": "etch uh VEER ee uh"}`.
 
 ## O hook
 
@@ -129,8 +146,9 @@ Os dez padrões (`"padrao"`); não repitas o de ontem:
 ## A capa (`"capa"`)
 
 A capa é a imagem do Reel que fica no perfil e aparece antes de o vídeo arrancar: **é ela que
-decide se a pessoa carrega**. É gerada sozinha (fundo claro e quente, a planta inteira e colorida
-num círculo da cor da flor, e a frase em letra enorme), e enviada ao Instagram como capa.
+decide se a pessoa carrega**. É gerada sozinha a partir da **primeira cena**, no fim do hook, com a
+frase em letra enorme por cima. Por isso a primeira cena, nesse instante, tem de ser bonita, ter
+contraste e não ser toda da mesma cor (uma capa toda verde já saiu mal: não teve visualizações).
 
 - `"capa": {"texto": "...", "destaque": "..."}`: `texto` de 8 a 34 caracteres, `destaque` uma
   palavra do texto (sai a vermelho, em itálico).
@@ -155,7 +173,67 @@ num círculo da cor da flor, e a frase em letra enorme), e enviada ao Instagram 
   plant lesson a day.» (O botão «Follow» é tocado quando a voz diz «follow».)
 - Nunca «app», «Verdejar», links ou hashtags.
 
-## As cenas (`"cena"` de cada fala)
+## As cenas ilustradas
+
+Lê primeiro, inteiros, os dois exemplos feitos: `cenas/red-cabbage-microgreens-vitamin-c.tsx`
+(narrador) e `cenas/beetroot-relaxes-your-blood-vessels.tsx` (fala a planta). É esse o nível.
+O ficheiro exporta por omissão a lista das cenas, **uma por fala, pela mesma ordem**:
+
+```tsx
+const Hook: Cena = ({ b, t, w }) => (            // b: a fala; t: segundos do vídeo; w('sleep'): quando a palavra é dita
+  <Cam de={[540, 1130, 1.9]} a={[540, 1010, 1.05]} k={pr(t, 0.6, 2)} t={t}>   {/* [x, y, zoom] do ponto olhado */}
+    <Mesa modo="sol" t={t} cor={DAMASCO} parede="#D9805A" /><Raios t={t} />
+    <g transform="translate(540 1500)"><PlantaVaso forma="espiga" cor="roxo" t={t} s={1.5} /></g>
+    <Selo x={840} y={760} k={mo(t, w('sleep'))} tipo="sim" />
+  </Cam>
+);
+const cenas: Cena[] = [Hook, …];
+export default cenas;
+```
+
+**O kit** (importa, não copies):
+- `palco.tsx`: `Cam` (a câmara), `Fundo` (gradiente; o `id` tem de ser único), `Mesa` (janela
+  `sol`/`neve`/`tarde`, cortinas `DAMASCO`/`AMEIXA`, tampo), `Azulejo`, `Painel` (resumo em 3),
+  `Medalhao`, `Ficha` (composto: NO₃, Fe), `Guardar` (`guardar`/`enviar`), `Seguir`.
+- `plantas.tsx`: `PlantaVaso`, `Planta` (formas `folhas`, `erva`, `espiga`, `suculenta`, `flor`),
+  `Folha`, `Vaso`, `Cara` + `boca(b, t)` (a planta que fala), `Pessoa`.
+- `arte.tsx`: `Rebento`, `Campo`, `Tabuleiro`, `OrbeC`, `Janela`, `Cortina`, `Tampo`, `Raios`, `Po`,
+  `Selo`, `Etiqueta`, `MaoPinca`, `Tesoura`, `Jarro`, `Gata`, `Couve`; e o tempo: `pr(t, início,
+  duração)` 0→1 suave, `mo` com ressalto, `cl` (limita), `lerp`, `rng` (acaso fixo; nunca `Math.random`).
+
+**As regras do estilo:**
+- **Cada fala, um quadro novo que mostra literalmente o que se diz**, no momento em que se diz
+  (usa `w('palavra')`). Algo acontece sempre: cresce, cai, abre, enche, corta-se, muda de cor.
+- **A câmara nunca para**: abre a partir de um pormenor, aproxima, desliza.
+- Cenários completos e variados (cozinha, quarto, janela, dentro da terra, dentro do corpo, dia,
+  noite, neve). Muda a cor dominante de um quadro para o outro.
+- Desenho rico: gradientes com volume, contorno escuro fino da cor do objeto (nunca preto), um
+  brilho branco, sombra no chão (`url(#sombra)`), nervuras nas folhas, plantas densas. As plantas do
+  tema têm de se reconhecer: se o kit não a tem, desenha-a.
+- **As zonas**: legendas entre y=250 e y=450 (deixa livre); o importante entre x=80 e x=1000, y=520
+  e y=1650; abaixo disso fica a interface do Instagram.
+- Pouco texto no quadro: só etiquetas de 1 a 3 palavras. Um `Selo` certo/errado quando se compara.
+- O resumo usa três `Painel`; o fim usa `Mesa modo="tarde"`, a planta, a `Gata`, `Guardar` e `Seguir`.
+- Nada de marcas, app, ou imitar personagens conhecidas.
+
+**Ver e corrigir** (obrigatório):
+
+```bash
+(cd remotion && npm ci && npx tsc --noEmit)
+node scripts/previas-ilustra.mjs <endereco>            # dois fotogramas por fala + a capa
+node scripts/previas-ilustra.mjs <endereco> 3.2 14.5   # só estes segundos
+```
+
+Se faltar o Chrome, aponta `REMOTION_CHROME` para o `chrome-headless-shell` que está em
+`/opt/pw-browsers/`. Abre com o Read as folhas em `saida/<endereco>/previas/` e olha a sério: há
+algo cortado, sobreposto, a flutuar, com mau contraste ou que não se percebe? A planta parece a
+planta? A capa dá vontade de carregar? Corrige e volta a ver, até estar ao nível dos exemplos. A
+pasta `saida/` não vai para o repositório.
+
+## A cena de reserva (`"cena"` de cada fala)
+
+Cada fala leva também uma `"cena"` do estilo antigo: só é usada se as cenas ilustradas falharem, mas o
+validador exige-a.
 
 | Cena | O que mostra | Campos |
 |---|---|---|
@@ -199,7 +277,7 @@ prático. Sem hashtags, sem links, sem fontes, sem app.
   "titulo": "Basil: you're cooking it wrong",
   "capa": {"texto": "You're cooking basil WRONG", "destaque": "WRONG"},
   "padrao": "erro",
-  "voz": "bm_george",
+  "voz": "af_heart",
   "fala": "narrador",
   "planta": {"nome": "Basil", "forma": "folhas"},
   "legenda": "Basil's flavour lives in delicate oils in its leaves, and heat breaks them down fast. That's why basil cooked for twenty minutes tastes of almost nothing.\n\nTear it over your pasta after the heat is off, keep a bunch in a glass of water on the counter, and pinch the tips of your plant so it grows bushy.",

@@ -1,25 +1,11 @@
 // «Six times the vitamin C, from your own windowsill!»: um quadro por fala.
 import React from 'react';
-import { Campo, Cortina, Couve, Etiqueta, Folhinha, Gata, Janela, Jarro, MaoPinca, OrbeC, Po, Raios, Rebento, Selo, Tabuleiro, Tampo, Tesoura, cl, lerp, mo, pr, rng } from '../arte';
-import type { PropsCena } from '../Ilustra';
-
-type C = React.FC<PropsCena>;
-/* câmara: de (x,y,z) a (x,y,z), o ponto olhado fica no centro do quadro útil (540, 1010) */
-const Cam: React.FC<{ de: [number, number, number]; a: [number, number, number]; k: number; t: number; children: React.ReactNode }> = ({ de, a, k, t, children }) => {
-  const x = lerp(de[0], a[0], k) + Math.sin(t * 0.5) * 5, y = lerp(de[1], a[1], k) + Math.sin(t * 0.37) * 5, z = lerp(de[2], a[2], k);
-  return <g transform={`translate(540 1010) scale(${z}) translate(${-x} ${-y})`}>{children}</g>;
-};
-const Fundo: React.FC<{ id: string; c: [string, string, string]; cy?: number }> = ({ id, c, cy = 0.55 }) => (
-  <g><defs><radialGradient id={id} cx=".5" cy={cy} r=".75"><stop offset="0" stopColor={c[0]} /><stop offset=".55" stopColor={c[1]} /><stop offset="1" stopColor={c[2]} /></radialGradient></defs><rect x={-400} y={-400} width={1880} height={2720} fill={`url(#${id})`} /></g>
-);
-const Mesa: React.FC<{ modo: 'sol' | 'neve' | 'tarde'; t: number; cor: [string, string, string]; parede: string }> = ({ modo, t, cor, parede }) => (
-  <g><rect x={-400} y={-400} width={1880} height={2720} fill={parede} /><Janela modo={modo} t={t} /><Cortina lado={1} t={t} cor={cor} /><Cortina lado={-1} t={t + 2} cor={cor} />
-    <rect x={-300} y={1244} width={1680} height={90} fill="url(#caixilho)" stroke="#A78A66" strokeWidth={3} /><Tampo y={1326} /></g>
-);
-const DAMASCO: [string, string, string] = ['#F6B184', '#EC9A6C', '#B8623F'], AMEIXA: [string, string, string] = ['#7C3F7D', '#68316B', '#3E1845'];
+import { Campo, Couve, Etiqueta, Folhinha, Gata, Jarro, MaoPinca, OrbeC, Po, Raios, Rebento, Selo, Tabuleiro, Tampo, Tesoura, cl, lerp, mo, pr, rng } from '../arte';
+import { Pessoa } from '../plantas';
+import { AMEIXA, Azulejo, Cam, DAMASCO, Fundo, Guardar, Medalhao, Mesa, Painel, Seguir, type Cena } from '../palco';
 
 /* 0. o hook: o molho denso à luz da janela; a câmara abre e seis C saltam */
-const Hook: C = ({ t, w }) => {
+const Hook: Cena = ({ t, w }) => {
   const ca = w("from") + 0.75;
   return (
     <Cam de={[540, 1130, 1.95]} a={[540, 1010, 1.06]} k={pr(t, 0.7, 2.3)} t={t}>
@@ -33,7 +19,7 @@ const Hook: C = ({ t, w }) => {
 };
 
 /* 1. a couve adulta encolhe até ao bebé, com uma régua */
-const Bebe: C = ({ t, w }) => {
+const Bebe: Cena = ({ t, w }) => {
   const b = w('baby') - 0.25, k = pr(t, b, 0.8), r = mo(t, w('few') - 0.1, 0.5);
   return (
     <Cam de={[540, 1010, 1.12]} a={[540, 1010, 1.0]} k={pr(t, w("it's"), 5)} t={t}>
@@ -54,7 +40,7 @@ const Bebe: C = ({ t, w }) => {
 };
 
 /* 2. a balança: o mesmo peso dos dois lados; 1 C contra 6 C */
-const Balanca: C = ({ t, w }) => {
+const Balanca: Cena = ({ t, w }) => {
   const g0 = w('gram'), a = Math.sin((t - g0) * 3) * 7 * Math.exp(-(t - g0) * 0.9), six = w('six');
   const prato = (x: number, f: React.ReactNode) => { const y = Math.sin((a * Math.PI) / 180) * x; return (
     <g transform={`translate(${540 + x} ${960 + y})`}><path d="M0 0 L-150 330 M0 0 L150 330" stroke="#FFE19A" strokeWidth={5} />{f}
@@ -78,7 +64,7 @@ const Balanca: C = ({ t, w }) => {
 };
 
 /* 3. debaixo da terra: a semente acorda, enraíza, sobe, e os C aparecem */
-const Semente: C = ({ t, w }) => {
+const Semente: Cena = ({ t, w }) => {
   const ac = w('wakes') - 1.9, k = pr(t, ac, 1.2), sobe = pr(t, ac + 0.7, 2.2), r = rng(3);
   const pedras = Array.from({ length: 46 }, () => [r() * 1300 - 110, 1090 + r() * 900, 8 + r() * 30, r()]);
   const raiz = 400 * k, H = 520 * sobe, sy = 1330;
@@ -106,41 +92,27 @@ const Semente: C = ({ t, w }) => {
 };
 
 /* 4. a pessoa come; três medalhões: colagénio, defesas, ferro */
-const Corpo: C = ({ t, w }) => {
-  const m = (x: number, y: number, p: string, rot: string, cor: string, f: React.ReactNode) => { const k = mo(t, w(p) - 0.15, 0.55); return k > 0 && (
-    <g transform={`translate(${x} ${y + Math.sin(t * 1.8 + x) * 7}) scale(${k})`}><circle r={150} fill="url(#halo)" opacity={0.8} /><circle r={116} fill="#FFF7E6" /><circle r={102} fill={cor} />{f}<Etiqueta x={0} y={138} k={1} tam={36}>{rot}</Etiqueta></g>); };
+const Corpo: Cena = ({ t, w }) => {
   const come = Math.sin(t * 7) * 0.5 + 0.5;
   return (
     <Cam de={[540, 1100, 1.25]} a={[540, 1010, 1]} k={pr(t, w('your'), 2.4)} t={t}>
       <Fundo id="f4" c={['#F9A58B', '#DD5F73', '#6A1F55']} />
       {[560, 430].map((r, i) => <circle key={r} cx={540} cy={1130} r={r + Math.sin(t * 1.5 + i) * 10} fill="#FFD9A8" opacity={0.17} />)}
       <g transform="translate(540 1180)">
-        {/* cabelo por trás */}
-        {[[-190, -160, 110], [-215, -20, 105], [-175, 110, 95], [190, -160, 110], [215, -20, 105], [175, 110, 95], [-100, -260, 115], [100, -260, 115], [0, -295, 120]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y + Math.sin(t * 1.4 + i) * 3} r={r} fill={i % 2 ? '#3A1C2C' : '#2B1322'} stroke="#1B0A16" strokeWidth={4} />)}
-        <path d="M-420 760 C-410 420 -260 300 -80 280 H80 C260 300 410 420 420 760 Z" fill="#F2B33D" stroke="#8F4C10" strokeWidth={5} />
-        <path d="M-300 420 Q-320 560 -310 760 M300 420 Q320 560 310 760" stroke="#C97717" strokeWidth={7} fill="none" />
-        <path d="M-78 160 V286 Q0 350 78 286 V160 Z" fill="#9A5834" /><path d="M-104 286 Q0 390 104 286" fill="none" stroke="#C97717" strokeWidth={26} strokeLinecap="round" />
-        <path d="M-160 -80 C-164 -200 -90 -236 0 -236 C90 -236 164 -200 160 -80 C160 70 96 200 0 206 C-96 200 -160 70 -160 -80 Z" fill="url(#pele)" stroke="#6E3A22" strokeWidth={5} />
-        <path d="M-162 -90 C-150 -190 -40 -170 40 -214 C80 -176 140 -170 162 -90 C190 -230 90 -286 0 -286 C-90 -286 -190 -230 -162 -90 Z" fill="#2B1322" />
-        <path d="M-104 -20 Q-70 -56 -36 -20 M36 -20 Q70 -56 104 -20" fill="none" stroke="#2B1322" strokeWidth={10} strokeLinecap="round" />
-        <path d="M-108 -84 Q-70 -108 -34 -88 M34 -88 Q70 -108 108 -84" fill="none" stroke="#2B1322" strokeWidth={9} strokeLinecap="round" />
-        <circle cx={-98} cy={50} r={36} fill="#EE7C5E" opacity={0.45} /><circle cx={98} cy={50} r={36} fill="#EE7C5E" opacity={0.45} />
-        <path d="M0 -10 Q22 40 -8 48" fill="none" stroke="#7A4128" strokeWidth={8} strokeLinecap="round" />
-        <path d={`M-52 96 Q0 ${128 + come * 22} 52 96 Q0 ${112 - come * 6} -52 96 Z`} fill="#8C2F3D" stroke="#6E2430" strokeWidth={5} strokeLinejoin="round" />
-        <circle cx={-164} cy={30} r={15} fill="#FFC94D" stroke="#A8660F" strokeWidth={4} /><circle cx={164} cy={30} r={15} fill="#FFC94D" stroke="#A8660F" strokeWidth={4} />
+        <Pessoa t={t} abre={come * 0.55} />
         {/* o C desce até ao peito */}
         {[0, 1, 2].map((i) => { const q = ((t * 0.5 + i / 3) % 1); return <g key={i} opacity={Math.sin(q * Math.PI)}><OrbeC x={0} y={150 + q * 330} k={0.8} r={34} /></g>; })}
         <g transform="translate(0 470)"><Campo x0={-140} x1={140} y={60} prof={30} filas={3} n={8} h={150} s={0.72} t={t} leque={0.5} semente={11} /><path d="M-230 50 H230 Q190 220 0 224 Q-190 220 -230 50 Z" fill="url(#loica)" stroke="#123F47" strokeWidth={5} /><path d="M-190 78 Q-164 160 -90 186" stroke="#D3F4EE" strokeWidth={13} strokeLinecap="round" fill="none" opacity={0.6} />{[-90, 0, 90].map((x) => <circle key={x} cx={x} cy={128 - Math.abs(x) * 0.08} r={13} fill="#FFF3D6" />)}</g>
       </g>
-      {m(200, 800, 'collagen', 'Collagen', '#F6B79E', <g fill="none" strokeLinecap="round">{[-34, 0, 34].map((y) => <g key={y}><path d={`M-66 ${y} q16 -26 33 0 t33 0 t33 0 t33 0`} stroke="#fff" strokeWidth={13} /><path d={`M-66 ${y} q16 26 33 0 t33 0 t33 0 t33 0`} stroke="#D9576B" strokeWidth={9} /></g>)}</g>)}
-      {m(540, 670, 'defences', 'Defences', '#8AD0C3', <g><path d="M0 -68 L56 -46 V4 C56 40 28 60 0 72 C-28 60 -56 40 -56 4 V-46 Z" fill="#1F7C7F" stroke="#fff" strokeWidth={9} strokeLinejoin="round" /><path d="M-24 0 L-6 20 L28 -18" fill="none" stroke="#FFD25E" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></g>)}
-      {m(880, 800, 'iron', 'Iron', '#F3C7CF', <g><path d="M0 -76 C38 -26 56 0 56 24 C56 56 30 76 0 76 C-30 76 -56 56 -56 24 C-56 0 -38 -26 0 -76 Z" fill="#D0344B" stroke="#7E1730" strokeWidth={5} /><text textAnchor="middle" y={42} fontFamily="Jakarta" fontWeight={800} fontSize={52} fill="#fff">Fe</text><path d="M-34 14 Q-32 -4 -20 -20" stroke="#FFC4CC" strokeWidth={9} strokeLinecap="round" fill="none" /></g>)}
+      <Medalhao x={200} y={800} t={t} em={w('collagen')} rotulo='Collagen' cor='#F6B79E'><g fill="none" strokeLinecap="round">{[-34, 0, 34].map((y) => <g key={y}><path d={`M-66 ${y} q16 -26 33 0 t33 0 t33 0 t33 0`} stroke="#fff" strokeWidth={13} /><path d={`M-66 ${y} q16 26 33 0 t33 0 t33 0 t33 0`} stroke="#D9576B" strokeWidth={9} /></g>)}</g></Medalhao>
+      <Medalhao x={540} y={670} t={t} em={w('defences')} rotulo='Defences' cor='#8AD0C3'><g><path d="M0 -68 L56 -46 V4 C56 40 28 60 0 72 C-28 60 -56 40 -56 4 V-46 Z" fill="#1F7C7F" stroke="#fff" strokeWidth={9} strokeLinejoin="round" /><path d="M-24 0 L-6 20 L28 -18" fill="none" stroke="#FFD25E" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></g></Medalhao>
+      <Medalhao x={880} y={800} t={t} em={w('iron')} rotulo='Iron' cor='#F3C7CF'><g><path d="M0 -76 C38 -26 56 0 56 24 C56 56 30 76 0 76 C-30 76 -56 56 -56 24 C-56 0 -38 -26 0 -76 Z" fill="#D0344B" stroke="#7E1730" strokeWidth={5} /><text textAnchor="middle" y={42} fontFamily="Jakarta" fontWeight={800} fontSize={52} fill="#fff">Fe</text><path d="M-34 14 Q-32 -4 -20 -20" stroke="#FFC4CC" strokeWidth={9} strokeLinecap="round" fill="none" /></g></Medalhao>
     </Cam>
   );
 };
 
 /* 5. a taça de legumes continua; os rebentos são o bónus */
-const Bonus: C = ({ t, w }) => {
+const Bonus: Cena = ({ t, w }) => {
   const h = w('handful') - 0.5, sel = mo(t, w('bonus') - 0.1, 0.5);
   const brocolo = (x: number, y: number, s: number) => <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-26 0 L-34 110 H34 L26 0 Z" fill="#A8C978" stroke="#33602F" strokeWidth={5} />{[[-62, -10, 46], [62, -10, 46], [-34, -56, 50], [34, -56, 50], [0, -20, 56]].map(([a, b, r], i) => <g key={i}><circle cx={a} cy={b} r={r} fill={i % 2 ? '#3F8A46' : '#55A353'} stroke="#23522F" strokeWidth={5} />{[0, 1, 2, 3].map((q) => <circle key={q} cx={a - 16 + q * 11} cy={b - 18 + (q % 2) * 15} r={6} fill="#9AD380" opacity={0.7} />)}</g>)}</g>;
   return (
@@ -167,7 +139,7 @@ const Bonus: C = ({ t, w }) => {
 };
 
 /* 6. o inverno lá fora, o verde cá dentro */
-const Inverno: C = ({ t, w }) => (
+const Inverno: Cena = ({ t, w }) => (
   <Cam de={[540, 880, 1.0]} a={[540, 1130, 1.35]} k={pr(t, w('now'), 3.2)} t={t}>
     <Mesa modo="neve" t={t} cor={AMEIXA} parede="#43264F" />
     <circle cx={540} cy={1180} r={560} fill="url(#halo)" opacity={0.4} />
@@ -176,13 +148,8 @@ const Inverno: C = ({ t, w }) => (
   </Cam>
 );
 
-/* azulejo da bancada */
-const Azulejo: React.FC<{ a: string; b: string; junta: string }> = ({ a, b, junta }) => (
-  <g><rect x={-400} y={-400} width={1880} height={2720} fill={junta} />{Array.from({ length: 10 * 11 }, (_, i) => { const c = i % 10, l = Math.floor(i / 10); return <rect key={i} x={-270 + c * 162} y={-120 + l * 162} width={154} height={154} rx={9} fill={(c + l) % 2 ? a : b} />; })}<rect x={-400} y={-400} width={1880} height={2720} fill="url(#luz)" opacity={0.3} /></g>
-);
-
 /* 7. o tabuleiro: furos, terra, sementes juntas */
-const Semear: C = ({ t, w }) => {
+const Semear: Cena = ({ t, w }) => {
   const terra = pr(t, w('potting') - 0.3, 0.8), s0 = w('scatter') - 0.35, m = pr(t, s0 - 0.35, 0.6), mx = 540 + Math.sin((t - s0) * 3.1) * 190;
   return (
     <Cam de={[540, 1230, 1.0]} a={[540, 1190, 1.32]} k={pr(t, w('scatter') - 0.4, 1.6)} t={t}>
@@ -201,7 +168,7 @@ const Semear: C = ({ t, w }) => {
 };
 
 /* 8. luz, água por baixo; e porque não por cima */
-const Regar: C = ({ t, w }) => {
+const Regar: Cena = ({ t, w }) => {
   const ag = w('water') - 0.2, wet = w('wet') - 0.3, z = pr(t, wet, 0.4), j = pr(t, ag - 0.3, 0.6), bol = pr(t, w('go') - 0.1, 0.9);
   return (
     <g>
@@ -227,7 +194,7 @@ const Regar: C = ({ t, w }) => {
 };
 
 /* 9. o tempo passa, corta-se rente à terra, passa-se por água */
-const Cortar: C = ({ t, w }) => {
+const Cortar: Cena = ({ t, w }) => {
   const g0 = w('in'), cr = pr(t, g0 - 0.2, 1.35), cx = w('snip'), ap = pr(t, cx - 0.45, 0.45), f = cl((t - cx) / 1.35), sobe = pr(t, w('soil') + 0.05, 0.6), lava = w('rinse') - 0.25;
   const ang = 5 + 13 * Math.abs(Math.cos((t - cx) * 9)) * (f < 1 ? 1 : 0.4), sx = lerp(1250, lerp(900, 420, f), ap), dia = 0.5 + 0.5 * Math.cos((t - g0) * 9);
   return (
@@ -250,7 +217,7 @@ const Cortar: C = ({ t, w }) => {
 };
 
 /* 10. cru por cima de tudo; e o tacho que estraga */
-const Comer: C = ({ t, w }) => {
+const Comer: Cena = ({ t, w }) => {
   const eg = w('eggs') - 0.25, so = w('soup') - 0.25, sa = w('sandwich') - 0.3, lo = w('long') - 0.3, z = pr(t, lo, 0.4);
   const cai = (x: number, y: number, a: number, n: number, sp: number, sem: number) => Array.from({ length: n }, (_, i) => { const q = pr(t, a + i * 0.045, 0.45), px = x + (((i * 61 + sem) % 100) / 100 - 0.5) * sp, py = y + (((i * 37 + sem) % 100) / 100 - 0.5) * sp * 0.22; return q > 0 && <g key={i} transform={`translate(${px} ${lerp(py - 700, py, q)}) rotate(${(i * 71) % 140 - 70})`}><Rebento t={0} x={0} y={34} h={84} s={0.66} tom={i % 3} det={false} /></g>; });
   const v = w('wastes') - 0.3;
@@ -286,37 +253,30 @@ const Comer: C = ({ t, w }) => {
 };
 
 /* 11. o resumo em três painéis */
-const Resumo: C = ({ t, w }) => {
-  const P = ({ i, em, cor, txt, children }: { i: number; em: number; cor: string; txt: string; children: React.ReactNode }) => { const k = mo(t, em - 0.25, 0.5), y = 540 + i * 345; return (
-    <g transform={`translate(${(1 - cl(k, 0, 1.1)) * (i % 2 ? -1100 : 1100)} 0)`}><defs><clipPath id={`p${i}`}><rect x={70} y={y} width={940} height={318} rx={44} /></clipPath></defs>
-      <g clipPath={`url(#p${i})`}><rect x={70} y={y} width={940} height={318} fill={cor} /><circle cx={330} cy={y + 150} r={330} fill="url(#luz)" opacity={0.45} /><g transform={`translate(330 ${y + 200})`}>{children}</g></g>
-      <rect x={70} y={y} width={940} height={318} rx={44} fill="none" stroke="#FFF3D6" strokeWidth={8} />
-      <circle cx={130} cy={y + 60} r={42} fill="#FFC94D" /><text x={130} y={y + 77} textAnchor="middle" fontFamily="Jakarta" fontWeight={800} fontSize={48} fill="#3A1430">{i + 1}</text>
-      {txt.split('|').map((l, q, a) => <text key={q} x={625} y={y + 178 + (q - (a.length - 1) / 2) * 66} fontFamily="Jakarta" fontWeight={800} fontSize={58} letterSpacing={-1} fill="#fff">{l}</text>)}
-    </g>); };
+const Resumo: Cena = ({ t, w }) => {
   return (
     <Cam de={[540, 1010, 1.0]} a={[540, 1010, 1.03]} k={pr(t, w('sow'), 3.5)} t={t}>
       <Fundo id="f12" c={['#8E4A92', '#54246A', '#230E38']} /><Po t={t} />
-      <P i={0} em={w('sow')} cor="#D96C55" txt="Sow them|close"><g transform="scale(.62)"><Tabuleiro w={620} h={150} prato={false}>{Array.from({ length: 60 }, (_, i) => { const q = (i * 0.618) % 1, r = Math.sqrt((i * 0.377) % 1); return <ellipse key={i} cx={Math.cos(q * 6.283) * r * 260} cy={4 + Math.sin(q * 6.283) * r * 24} rx={10} ry={8} fill="#C77A52" stroke="#4A1D12" strokeWidth={2.5} />; })}</Tabuleiro></g></P>
-      <P i={1} em={w('water')} cor="#2A8C93" txt="Water from|below"><g transform="translate(0 6) scale(.6)"><Tabuleiro w={560} h={150} agua={1}><Campo x0={-240} x1={240} y={30} h={170} s={0.85} t={t} n={11} filas={4} semente={31} /></Tabuleiro>{[-150, 0, 150].map((x, i) => { const q = (t * 0.9 + i / 3) % 1; return <g key={x} transform={`translate(${x} ${134 - q * 90}) scale(1.4)`} opacity={Math.sin(q * Math.PI)}><path d="M0 -28 L26 4 H10 V30 H-10 V4 H-26 Z" fill="#7FDDF0" stroke="#fff" strokeWidth={5} strokeLinejoin="round" /></g>; })}</g></P>
-      <P i={2} em={w('snip')} cor="#7FA845" txt="Snip and|eat raw"><g transform="translate(-20 90) scale(.62)"><g transform="translate(-40 40) rotate(-8)"><Campo x0={-150} x1={150} y={0} prof={26} filas={4} n={9} h={290} s={1.1} t={t} leque={0.7} semente={51} /></g><g transform="translate(200 -10) rotate(12)"><Tesoura a={8 + 9 * Math.abs(Math.sin(t * 5))} /></g></g></P>
+      <Painel t={t} i={0} em={w('sow')} cor="#D96C55" txt="Sow them|close"><g transform="scale(.62)"><Tabuleiro w={620} h={150} prato={false}>{Array.from({ length: 60 }, (_, i) => { const q = (i * 0.618) % 1, r = Math.sqrt((i * 0.377) % 1); return <ellipse key={i} cx={Math.cos(q * 6.283) * r * 260} cy={4 + Math.sin(q * 6.283) * r * 24} rx={10} ry={8} fill="#C77A52" stroke="#4A1D12" strokeWidth={2.5} />; })}</Tabuleiro></g></Painel>
+      <Painel t={t} i={1} em={w('water')} cor="#2A8C93" txt="Water from|below"><g transform="translate(0 6) scale(.6)"><Tabuleiro w={560} h={150} agua={1}><Campo x0={-240} x1={240} y={30} h={170} s={0.85} t={t} n={11} filas={4} semente={31} /></Tabuleiro>{[-150, 0, 150].map((x, i) => { const q = (t * 0.9 + i / 3) % 1; return <g key={x} transform={`translate(${x} ${134 - q * 90}) scale(1.4)`} opacity={Math.sin(q * Math.PI)}><path d="M0 -28 L26 4 H10 V30 H-10 V4 H-26 Z" fill="#7FDDF0" stroke="#fff" strokeWidth={5} strokeLinejoin="round" /></g>; })}</g></Painel>
+      <Painel t={t} i={2} em={w('snip')} cor="#7FA845" txt="Snip and|eat raw"><g transform="translate(-20 90) scale(.62)"><g transform="translate(-40 40) rotate(-8)"><Campo x0={-150} x1={150} y={0} prof={26} filas={4} n={9} h={290} s={1.1} t={t} leque={0.7} semente={51} /></g><g transform="translate(200 -10) rotate(12)"><Tesoura a={8 + 9 * Math.abs(Math.sin(t * 5))} /></g></g></Painel>
     </Cam>
   );
 };
 
 /* 12. o fim: ao fim da tarde, a gata espreita, guarda e segue */
-const Fim: C = ({ t, w }) => {
-  const s = mo(t, w('save') - 0.1, 0.5), f = mo(t, w('follow') - 0.75, 0.5), toque = w('follow') + 0.25, seg = t > toque, ap = 1 - 0.1 * cl(1 - Math.abs(t - toque) * 7);
+const Fim: Cena = ({ t, w }) => {
   return (
     <Cam de={[540, 1120, 1.4]} a={[540, 1010, 1.03]} k={pr(t, w('save') - 0.2, 2.8)} t={t}>
       <Mesa modo="tarde" t={t} cor={['#4C8C8A', '#3F7A7B', '#1F4A52']} parede="#5B3A6B" /><Raios t={t} k={0.6} />
       <g transform="translate(330 1340)"><Tabuleiro w={520} h={140}><Campo x0={-225} x1={225} y={30} h={290} s={1} t={t} n={11} filas={5} semente={61} /></Tabuleiro></g>
       <g transform={`translate(${lerp(1250, 830, pr(t, w('next') - 0.7, 1))} 1500) scale(1.02)`}><ellipse cy={6} rx={190} ry={28} fill="url(#sombra)" /><Gata t={t} olha={-0.9 + 0.9 * pr(t, w('and') - 0.2, 0.5)} /></g>
-      <g transform={`translate(330 780) scale(${s})`}><circle r={150} fill="url(#halo)" /><path d="M-54 -78 H54 V82 L0 38 L-54 82 Z" fill="#FFC94D" stroke="#fff" strokeWidth={13} strokeLinejoin="round" /></g>
-      <g transform={`translate(540 1640) scale(${f * ap})`}><rect x={-240} y={-68} width={480} height={136} rx={68} fill={seg ? '#2F9A5B' : '#E2578F'} stroke="#fff" strokeWidth={9} /><text textAnchor="middle" y={22} fontFamily="Jakarta" fontWeight={800} fontSize={62} fill="#fff">{seg ? 'Following' : 'Follow'}</text></g>
+      <Guardar x={330} y={780} t={t} em={w('save')} />
+      <Seguir t={t} em={w('follow')} />
       <Po t={t} cor="#FFE0A8" />
     </Cam>
   );
 };
 
-export const CENAS_COUVE: C[] = [Hook, Bebe, Balanca, Semente, Corpo, Bonus, Inverno, Semear, Regar, Cortar, Comer, Resumo, Fim];
+const cenas: Cena[] = [Hook, Bebe, Balanca, Semente, Corpo, Bonus, Inverno, Semear, Regar, Cortar, Comer, Resumo, Fim];
+export default cenas;

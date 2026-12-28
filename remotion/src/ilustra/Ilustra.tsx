@@ -1,19 +1,21 @@
 // O estilo «ilustrado»: cada fala é um quadro desenhado de propósito para ela (cenário, luz,
 // planta, gesto), com a câmara sempre a mexer, e a legenda em cima, palavra a palavra.
-// As cenas de cada vídeo vivem num ficheiro próprio (cenas/<endereco>.tsx).
+// As cenas de cada vídeo vivem num ficheiro próprio, cenas/<endereco>.tsx, que exporta por omissão
+// a lista delas (uma por fala). Basta o ficheiro existir: é apanhado sozinho.
 import React, { useMemo } from 'react';
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Audio } from '@remotion/media';
 import { loadFont } from '@remotion/fonts';
 import type { BeatEdu, PropsEdu } from '../explica/tipos';
 import { Defs, cl, mo, pr } from './arte';
-import { CENAS_COUVE } from './cenas/red-cabbage-microgreens-vitamin-c';
+import type { Cena } from './palco';
 
 loadFont({ family: 'Jakarta', url: staticFile('fontes/plus-jakarta-sans-latin-500-normal.woff2'), weight: '500' });
 loadFont({ family: 'Jakarta', url: staticFile('fontes/plus-jakarta-sans-latin-800-normal.woff2'), weight: '800' });
 
-export type PropsCena = { b: BeatEdu; t: number; w: (palavra: string, n?: number) => number };
-export const CENAS: Record<string, React.FC<PropsCena>[]> = { 'red-cabbage-microgreens-vitamin-c': CENAS_COUVE };
+// @ts-expect-error require.context é do empacotador (webpack/rspack)
+const ficheiros = require.context('./cenas', false, /\.tsx$/) as { keys: () => string[]; (k: string): { default: Cena[] } };
+export const CENAS: Record<string, Cena[]> = Object.fromEntries(ficheiros.keys().map((k) => [k.replace(/^.*\/|\.tsx$/g, ''), ficheiros(k).default]));
 
 const limpa = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 const quando = (b: BeatEdu) => (p: string, n = 0) => b.palavras.filter(([x]) => limpa(x) === limpa(p))[n]?.[1] ?? b.t0;
@@ -65,6 +67,8 @@ export const Ilustra: React.FC<PropsEdu> = ({ plano, audio }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const t = frame / fps;
   const B = plano.beats; const gs = useMemo(() => blocos(B), [B]);
   const cenas = CENAS[plano.endereco ?? ''] ?? [];
+  // sem uma cena por fala o vídeo sairia com buracos: falha, e o fluxo usa o estilo de reserva
+  if (cenas.length !== B.length) throw new Error(`cenas/${plano.endereco}.tsx tem ${cenas.length} cenas e o plano tem ${B.length} falas`);
   // o corte cai a meio da pausa entre falas
   const ini = (i: number) => (i === 0 ? 0 : B[i].t0 - 0.38);
   let i = 0; B.forEach((_, k) => { if (t >= ini(k)) i = k; });
@@ -84,6 +88,26 @@ export const Ilustra: React.FC<PropsEdu> = ({ plano, audio }) => {
       </svg>
       <div style={{ position: 'absolute', inset: 0, isolation: 'isolate' }}>{g && <Legenda g={g} t={t} />}</div>
       {audio && <Audio src={staticFile(audio)} />}
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- a capa do Reel: o quadro do hook, já aberto, com a frase da capa em grande ----------
+   A grelha do perfil corta a 3:4 (de y=240 a y=1680): a frase fica lá dentro. */
+export const CapaIlustra: React.FC<PropsEdu> = ({ plano }) => {
+  const B = plano.beats, C = (CENAS[plano.endereco ?? ''] ?? [])[0];
+  const capa = plano.capa ?? { texto: plano.titulo };
+  const dest = new Set((capa.destaque ?? '').split(/\s+/).map(limpa).filter(Boolean));
+  const tam = capa.texto.length > 26 ? 122 : capa.texto.length > 18 ? 138 : 156;
+  return (
+    <AbsoluteFill style={{ background: '#1D0B26' }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute' }}>
+        <Defs />{C && <g transform="translate(0 120)"><C b={B[0]} t={B[0].t1} w={quando(B[0])} /></g>}
+        <rect width={1080} height={1250} fill="url(#escTopo)" />
+      </svg>
+      <div style={{ position: 'absolute', top: 290, left: 60, right: 60, textAlign: 'center', fontFamily: 'Jakarta', fontWeight: 800, fontSize: tam, lineHeight: 1.1, letterSpacing: -4, color: '#fff', textShadow: '0 6px 30px rgba(20,6,26,.6)' }}>
+        {capa.texto.split(/\s+/).map((p, i) => { const d = dest.has(limpa(p)); return <React.Fragment key={i}><span style={{ display: 'inline-block', color: d ? '#3A1430' : '#fff', background: d ? '#FFC94D' : 'none', textShadow: d ? 'none' : undefined, padding: d ? '0 26px 8px' : 0, borderRadius: 30, rotate: d ? '-1.5deg' : undefined }}>{p}</span>{' '}</React.Fragment>; })}
+      </div>
     </AbsoluteFill>
   );
 };

@@ -33,8 +33,9 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
    `claude/video-<endereco>`: o GitHub faz o vídeo na mesma. Não abras pull request.
 8. **Sempre** (mesmo que não tenha havido artigos novos no passo 3): segue o passo a passo de
    `docs/agente-educativo.md` (o Reel educativo diário, que não tem nada a ver com os artigos).
-   Escreve no máximo um plano educativo, se faltar algum para hoje ou os dois dias seguintes;
-   commit à parte e push para o `main`. Termina.
+   Faz no máximo um vídeo educativo (o plano **e as cenas ilustradas**), se faltar algum para hoje
+   ou os dois dias seguintes, e garante que o de hoje sai; commit à parte e push para o `main`. Termina.
+   (É a única altura em que escreves em `remotion/`: só o ficheiro das cenas desse vídeo.)
 
 Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrevas no Rega-WEB (só o lês).
 

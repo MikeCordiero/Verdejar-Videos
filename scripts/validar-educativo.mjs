@@ -1,7 +1,7 @@
 // Confere um plano de vídeo educativo (educativos/<endereco>.json) antes de se fazer o vídeo.
 // Uso: node scripts/validar-educativo.mjs educativos/<endereco>.json [...]
 // As regras estão em docs/agente-educativo.md. Sai com 1 se algum plano tiver erros.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { basename } from 'node:path';
 
 const TEMAS = ['mente', 'corpo', 'comida', 'pele', 'ambiente', 'mitos'];
@@ -28,6 +28,8 @@ export function validar(p, ficheiro) {
   if (p.capa?.destaque) ok(palavras(p.capa.texto).map(chave).includes(chave(p.capa.destaque)), 'capa.destaque tem de ser uma palavra de capa.texto');
   ok(['narrador', 'planta'].includes(p.fala), 'fala: "narrador" ou "planta"');
   ok(typeof p.voz === 'string' || (p.voz && typeof p.voz === 'object'), 'voz: uma voz do Kokoro (ex.: "bm_george" para o narrador)');
+  // a voz dos educativos é uma só (decisão do Miguel, dezembro de 2026): feminina, americana, suave
+  if ((p.data || '') >= '2026-12-29') ok(p.voz === 'af_heart', 'voz: tem de ser "af_heart"');
   ok(p.planta && typeof p.planta.nome === 'string', 'planta.nome em falta');
   const plantas = [p.planta, ...(p.beats || []).map((b) => b.planta).filter(Boolean)];
   plantas.forEach((x) => {
@@ -90,6 +92,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const f of process.argv.slice(2)) {
     let erros;
     try { erros = validar(JSON.parse(readFileSync(f, 'utf8')), f); } catch (err) { erros = [`não consegui ler: ${err.message}`]; }
+    const nome = basename(f, '.json');
+    if (!existsSync(new URL(`../remotion/src/ilustra/cenas/${nome}.tsx`, import.meta.url))) console.log(`${f}: AVISO: faltam as cenas ilustradas (remotion/src/ilustra/cenas/${nome}.tsx); sem elas o vídeo sai no estilo de reserva`);
     if (erros.length) { mal++; console.log(`${f}:\n${erros.map((x) => `  - ${x}`).join('\n')}`); } else console.log(`${f}: OK`);
   }
   process.exit(mal ? 1 : 0);

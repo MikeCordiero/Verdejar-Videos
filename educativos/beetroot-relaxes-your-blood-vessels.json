@@ -6,7 +6,7 @@
   "titulo": "Beetroot and your blood pressure",
   "capa": {"texto": "This root relaxes your arteries", "destaque": "relaxes"},
   "padrao": "contraintuitivo",
-  "voz": "bm_fable",
+  "voz": "af_heart",
   "fala": "planta",
   "planta": {"nome": "Beetroot", "forma": "folhas", "cor": "vermelho"},
   "legenda": "Beetroot is rich in natural nitrate. Friendly bacteria in your mouth start turning it into nitric oxide, which relaxes your blood vessels and can lower blood pressure a little.\n\nGrate it raw or steam it, because boiling washes some of the nitrate into the water. It's a helpful food, not a replacement for your medicine. And if your dentist prescribed a mouthwash, keep using it.",

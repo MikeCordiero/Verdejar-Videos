@@ -30,9 +30,15 @@ on:
   workflow_dispatch:
     inputs:
       endereco:
-        description: 'Endereço do vídeo (o nome do plano em educativos/, sem .json)'
-        required: true
+        description: 'Endereço do vídeo (o nome do plano em educativos/, sem .json). Vazio: o plano de hoje'
+        required: false
+        default: ''
         type: string
+      esperar:
+        description: 'Esperar pelas 21:30 de Portugal para publicar'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -108,6 +114,8 @@ jobs:
           npm ci
           (cd remotion && npm ci && npx remotion browser ensure)
           pip install -r requirements.txt
+          # a pronúncia mais natural; se falhar, a voz sai à mesma (com a do espeak)
+          (pip install -r requirements-voz.txt && pip install --no-deps misaki==0.9.4) || echo "::warning::Sem o misaki"
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
 
       - if: steps.quais.outputs.enderecos != ''
@@ -127,6 +135,7 @@ jobs:
         name: Fazer e publicar
         env:
           ENDERECOS: ${{ steps.quais.outputs.enderecos }}
+          ESPERAR: ${{ inputs.esperar }}
           GH_TOKEN: ${{ github.token }}
           KOKORO_DIR: kokoro
           MUSICA: nenhuma
@@ -145,9 +154,17 @@ jobs:
             if ! node scripts/validar-educativo.mjs "educativos/$e.json"; then falhou=1; echo "::endgroup::"; continue; fi
             mkdir -p "saida/$e"
             python -I scripts/voz.py "educativos/$e.json" "saida/$e"
-            node scripts/montar-cartoon.mjs "saida/$e" Explica
-            # A capa do Reel (o que fica no perfil): imagem própria, clara e com a frase em grande.
-            (cd remotion && npx remotion still CapaEdu "../saida/$e/capa.png" --props="../saida/$e/props.json" --log=error)
+            # O estilo ilustrado, se há cenas desenhadas para este vídeo; se não há (ou se falham), o
+            # explicativo de reserva: sai sempre um vídeo.
+            capa=CapaEdu
+            if [ -f "remotion/src/ilustra/cenas/$e.tsx" ] && node scripts/montar-cartoon.mjs "saida/$e" Ilustra; then
+              capa=CapaIlustra
+            else
+              echo "::warning::$e: sem cenas ilustradas utilizáveis; uso o estilo de reserva"
+              node scripts/montar-cartoon.mjs "saida/$e" Explica
+            fi
+            # A capa do Reel (o que fica no perfil): imagem própria, com a frase em grande.
+            (cd remotion && npx remotion still "$capa" "../saida/$e/capa.png" --props="../saida/$e/props.json" --log=error)
             ffmpeg -y -loglevel error -i "saida/$e/capa.png" -q:v 2 "saida/$e/$e-capa.jpg"
             cp "educativos/$e.json" "saida/$e/plano.json"
             cp "saida/$e/video.mp4" "saida/$e/$e.mp4"
@@ -158,7 +175,7 @@ jobs:
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
             # Agendado: o vídeo está pronto; espera pelas 21:30 de Portugal para o publicar.
-            if [ "${GITHUB_EVENT_NAME}" = schedule ]; then
+            if [ "${GITHUB_EVENT_NAME}" = schedule ] || [ "${ESPERAR:-}" = true ]; then
               falta=$(( $(TZ=Europe/Lisbon date -d '21:30' +%s) - $(date +%s) ))
               if [ "$falta" -gt 0 ]; then echo "À espera das 21:30 ($((falta / 60)) min)"; sleep "$falta"; fi
             fi

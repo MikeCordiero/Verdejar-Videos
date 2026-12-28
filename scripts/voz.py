@@ -37,7 +37,21 @@ if plano.get("voz"):
     voz = sum(k.get_voice_style(n) * w for n, w in pv.items())
     EXPRESSAO = {0: (voz, 1.03, 1.0), 1: (voz, 0.98, 1.0)}
 LINGUA = "en-gb" if all(n.startswith("b") for n in (plano.get("voz") if isinstance(plano.get("voz"), dict) else {plano.get("voz") or "a": 1})) else "en-us"
-velocidade = float(os.environ.get("VELOCIDADE", "1.0"))
+# Educativos: voz «limpa». A pronúncia vem do misaki (a escrita fonética com que o Kokoro foi
+# treinado: soa bem mais natural do que a do espeak), não se mexe no tom (a entoação é a do
+# modelo) e no fim há uma masterização de voz (ver «masterizar»). Os Reels dos artigos não mudam.
+LIMPA = plano.get("tipo") == "educativo"
+g2p = None
+if LIMPA:
+    EXPRESSAO = {}  # ritmo calmo e igual do princípio ao fim (o Miguel: «smooth e normal»)
+    try:
+        from misaki import en, espeak
+        brit = LINGUA == "en-gb"
+        g2p = en.G2P(trf=False, british=brit, fallback=espeak.EspeakFallback(british=brit))
+    except Exception as erro:  # sem o misaki o vídeo sai à mesma, com a pronúncia do espeak
+        print(f"::warning::misaki indisponível ({erro}); uso o espeak", file=sys.stderr)
+
+velocidade = float(os.environ.get("VELOCIDADE") or (0.96 if LIMPA else 1.0))
 
 def pronunciar(txt):
     txt = re.sub(r"\bAPP\b", "app", txt)  # em maiúsculas só na legenda; a voz diz a palavra, não as letras
@@ -99,7 +113,12 @@ def entoar(s, fim, expressivo):
     return out.values[0].astype(np.float32)
 
 def narrar(txt, vel, estilo=None, tom=1.0):
-    s, _ = k.create(pronunciar(txt), voice=voz if estilo is None else estilo, speed=vel, lang=LINGUA)
+    dito, fonemas = pronunciar(txt), False
+    if g2p:
+        fon = g2p(dito)[0]
+        if fon and "❓" not in fon:
+            dito, fonemas = fon, True
+    s, _ = k.create(dito, voice=voz if estilo is None else estilo, speed=vel, lang=LINGUA, is_phonemes=fonemas)
     s = s.astype(np.float32)
     if tom != 1.0:
         s = afinar(s, tom)
@@ -107,6 +126,11 @@ def narrar(txt, vel, estilo=None, tom=1.0):
     return s[max(0, nz[0] - 240): nz[-1] + 480] if len(nz) else s
 
 def pesos(ws):
+    if g2p:  # quanto dura cada palavra: pelos sons que tem, mais a respiração depois da vírgula
+        def sons(w):
+            f = re.sub(r"[ˈˌ\W_]", "", g2p(pronunciar(w))[0])
+            return len(f) + sum(f.count(c) for c in "AIOWYQɜɔɑuiː") * 0.6
+        return [max(1.5, sons(w)) + 0.4 + (4 if re.search(r"[,;:]$", w) else 0) for w in ws]
     return [max(2, len(re.sub(r"[^A-Za-z0-9]", "", w))) + 1.5 for w in ws]
 
 for i, b in enumerate(plano["beats"]):
@@ -119,7 +143,8 @@ for i, b in enumerate(plano["beats"]):
     for j, fr in enumerate(frases):
         s = narrar(fr, vel, estilo, tom)
         fim = "?" if "?" in fr[-3:] else ("!" if fr.endswith("!") else ".")
-        s = entoar(s, fim, expressivo=i in (0, 1))
+        if not LIMPA:
+            s = entoar(s, fim, expressivo=i in (0, 1))
         dur = len(s) / SR
         ws = fr.split(); ps = pesos(ws); tot, acc = sum(ps), 0.0
         for w, p in zip(ws, ps):
@@ -137,7 +162,24 @@ partes.append(np.zeros(int(CAUDA * SR), np.float32))
 t += CAUDA
 a = np.concatenate(partes)
 a = a / max(1e-6, np.abs(a).max()) * 0.89
-sf.write(os.path.join(saida, "voz.wav"), a, SR)
+destino = os.path.join(saida, "voz.wav")
+sf.write(destino, a, SR)
+
+def masterizar(f):
+    """Voz de estúdio: tira o ronco, aquece, dá presença, segura os picos e os «s», e deixa o
+    volume a -15 LUFS (o normal no Instagram). Duas passagens, para o ganho ser constante."""
+    cadeia = ("aresample=48000,highpass=f=75,equalizer=f=190:t=q:w=0.9:g=1.5,equalizer=f=420:t=q:w=1.1:g=-1.5,"
+              "equalizer=f=3400:t=q:w=0.9:g=0.8,highshelf=f=8500:g=0.8,deesser=i=0.35,"
+              "acompressor=threshold=-22dB:ratio=2:attack=12:release=160:makeup=2dB")
+    ln = "loudnorm=I=-15:TP=-1.5:LRA=9"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", f"{cadeia},{ln}:print_format=json", "-f", "null", "-"], check=True, capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex("{"): r.rindex("}") + 1])
+    medido = f"measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-af", f"{cadeia},{ln}:{medido}", "-ar", "48000", "-ac", "1", f + ".m.wav"], check=True)
+    os.replace(f + ".m.wav", f)
+
+if LIMPA:
+    masterizar(destino)
 plano["duracao"] = round(len(a) / SR, 2)
 json.dump(plano, open(os.path.join(saida, "tempos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"voz: {plano['duracao']} s, {len(plano['beats'])} falas")
