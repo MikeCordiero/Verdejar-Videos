@@ -90,7 +90,7 @@ const Semente: C = ({ t, w }) => {
       {pedras.map(([x, y, s, c], i) => <ellipse key={i} cx={x} cy={y + 40} rx={s * 1.3} ry={s * 0.8} fill={c > 0.7 ? '#9C7257' : c > 0.4 ? '#1C0D0A' : '#6A4233'} opacity={0.75} transform={`rotate(${c * 60} ${x} ${y})`} />)}
       <circle cx={540} cy={sy} r={330} fill="url(#halo)" opacity={0.25 + 0.55 * k} />
       <g fill="none" strokeLinecap="round">
-        {[[0, 1], [-1, 0.6], [1, 0.72], [-1.6, 0.42], [1.7, 0.36]].map(([q, L], i) => { const d = `M540 ${sy + 40} C${540 + q * 20} ${sy + 40 + raiz * L * 0.4} ${540 + q * 120} ${sy + 40 + raiz * L * 0.5} ${540 + q * 110 + 14} ${sy + 40 + raiz * L}`; return k > 0.05 && <g key={i}><path d={d} stroke="#8C6B52" strokeWidth={i ? 12 : 19} /><path d={d} stroke="#FFF1DC" strokeWidth={i ? 7 : 12} /></g>; })}
+        {[[0, 1], [-1, 0.6], [1, 0.72], [-1.6, 0.42], [1.7, 0.36]].map(([q, L], i) => { const d = `M540 ${sy + 40} C${540 + q * 20 * k} ${sy + 40 + raiz * L * 0.4} ${540 + q * 120 * k} ${sy + 40 + raiz * L * 0.5} ${540 + (q * 110 + 14) * k} ${sy + 40 + raiz * L}`; return k > 0.05 && <g key={i}><path d={d} stroke="#8C6B52" strokeWidth={i ? 12 : 19} /><path d={d} stroke="#FFF1DC" strokeWidth={i ? 7 : 12} /></g>; })}
       </g>
       <Rebento t={t} x={540} y={sy - 30} h={H} s={2.0} tom={0} abre={pr(t, ac + 1.9, 1)} />
       <g transform={`translate(540 ${sy}) scale(${1 + 0.02 * Math.sin(t * 5) * (k > 0 && k < 1 ? 4 : 1)})`}>
