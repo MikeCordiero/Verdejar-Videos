@@ -95,7 +95,7 @@
       "planos": [
         {
           "cena": "escritorio",
-          "camara": "lado",
+          "camara": "cima",
           "estado": "stress"
         },
         {
@@ -174,7 +174,7 @@
       "planos": [
         {
           "cena": "janela",
-          "camara": "afasta"
+          "camara": "frente"
         },
         {
           "cena": "janela",

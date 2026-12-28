@@ -33,10 +33,10 @@ export const pose = (d: Plano3D, k: number) => {
   const g = ((a[0] + (b[0] - a[0]) * e) * Math.PI) / 180, h = ((a[1] + (b[1] - a[1]) * e) * Math.PI) / 180, r = c.dist * (a[2] + (b[2] - a[2]) * e);
   return { pos: [c.foco[0] + Math.sin(g) * Math.cos(h) * r, c.foco[1] + Math.sin(h) * r, c.foco[2] + Math.cos(g) * Math.cos(h) * r] as V3, alvo: c.foco };
 };
-const Camara: React.FC<{ pos: V3; alvo: V3; treme: number }> = ({ pos, alvo, treme }) => {
+const Camara: React.FC<{ pos: V3; alvo: V3; treme: number; sobe: number }> = ({ pos, alvo, treme, sobe }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   // a cena sobe um pouco no ecrã, para as legendas não ficarem por cima das caras
-  camera.position.set(pos[0] + treme, pos[1], pos[2]); camera.lookAt(...alvo); camera.setViewOffset(1080, 1920, 0, 120, 1080, 1920); camera.updateMatrixWorld();
+  camera.position.set(pos[0] + treme, pos[1], pos[2]); camera.lookAt(...alvo); camera.setViewOffset(1080, 1920, 0, sobe, 1080, 1920); camera.updateMatrixWorld();
   return null;
 };
 
@@ -52,7 +52,7 @@ function cortes(p: PlanoMundo): Corte[] {
   return out;
 }
 
-const Palco: React.FC<{ plano: PlanoMundo; d: Plano3D; t: number; u: number; k: number; cam: { pos: V3; alvo: V3 }; treme?: number }> = ({ plano, d, t, u, k, cam, treme = 0 }) => {
+const Palco: React.FC<{ plano: PlanoMundo; d: Plano3D; t: number; u: number; k: number; cam: { pos: V3; alvo: V3 }; treme?: number; sobe?: number }> = ({ plano, d, t, u, k, cam, treme = 0, sobe = 120 }) => {
   const c = CENAS[d.cena], C = c.C, { width, height } = useVideoConfig();
   const a = { pele: '#F2C08E', cabelo: '#5A3420', camisola: '#E8573F', ...plano.pessoa };
   return (
@@ -61,7 +61,7 @@ const Palco: React.FC<{ plano: PlanoMundo; d: Plano3D; t: number; u: number; k: 
       <hemisphereLight args={[c.ceu[0], c.ceu[1], c.escuro ? 1.0 : 1.5]} />
       <directionalLight position={[5, 11, 9]} intensity={c.escuro ? 1.7 : 2.5} color="#FFF1DC" castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.0006} shadow-normalBias={0.03} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={8} shadow-camera-bottom={-6} shadow-camera-far={34} />
       <directionalLight position={[-7, 5, 3]} intensity={0.6} color="#BFD4FF" />
-      <Camara {...cam} treme={treme} />
+      <Camara {...cam} treme={treme} sobe={sobe} />
       <C key={d.cena} t={t} u={u} k={k} d={d} a={a} planta={d.planta ?? plano.planta} />
     </ThreeCanvas>
   );
@@ -127,7 +127,7 @@ export const CapaMundo: React.FC<PropsMundo> = ({ plano }) => {
   const cam = pose(d, 0.8), dest = new Set((plano.capa.destaque ?? '').split(/\s+/).map(chave));
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ translate: '0 330px', scale: '1.2' }}><Palco plano={plano} d={d} t={0.6} u={1.2} k={0.8} cam={cam} /></AbsoluteFill>
+      <AbsoluteFill><Palco plano={plano} d={d} t={0.6} u={1.2} k={0.8} cam={cam} sobe={-250} /></AbsoluteFill>
       <div style={{ position: 'absolute', top: 285, left: 50, right: 50, textAlign: 'center', fontFamily: 'Archivo', fontSize: plano.capa.texto.length > 22 ? 132 : 156, lineHeight: 1.02, letterSpacing: -3 }}>
         {plano.capa.texto.split(/\s+/).map((w, i) => <span key={i} style={{ display: 'inline-block', margin: '0 16px', color: dest.has(chave(w)) ? '#FFD83D' : '#fff', ...contorno(26) }}>{w}</span>)}
       </div>

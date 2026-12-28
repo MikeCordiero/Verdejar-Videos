@@ -13,6 +13,8 @@ próximo**. Uma lição que se prove errada corrige-se. Não é um diário.
 - 2026-12-28 · A câmara muito perto (`perto`) só serve para caras. No coração e na planta fica uma
   mancha de cor que não se percebe.
 - 2026-12-28 · Uma capa com 4 linhas tapa a cara. A frase tem de caber em 3.
+- 2026-12-28 · No escritório, a câmara `lado` põe o ecrã à frente da pessoa; `orbita`, `perto` e `cima`
+  mostram-lhe a cara.
 
 ## A comparar
 

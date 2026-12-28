@@ -8,7 +8,7 @@ const geos = new Map<string, THREE.BufferGeometry>();
 const caixa = (s: V3, r: number) => { const k = s.join() + r; let g = geos.get(k); if (!g) { g = new RoundedBoxGeometry(s[0], s[1], s[2], 3, Math.min(r, Math.min(...s) / 2.01)); geos.set(k, g); } return g; };
 
 export const Bl: React.FC<{ s: V3; p?: V3; c: string; r?: V3; raio?: number; brilho?: number; op?: number; rug?: number; children?: React.ReactNode }> = ({ s, p = [0, 0, 0], c, r = [0, 0, 0], raio = 0.06, brilho = 0, op = 1, rug = 0.55, children }) => (
-  <mesh geometry={caixa(s, raio)} position={p} rotation={r} castShadow={op === 1} receiveShadow>
+  <mesh geometry={caixa(s, raio)} position={p} rotation={r} castShadow={op === 1} receiveShadow={brilho === 0}>
     <meshStandardMaterial color={c} roughness={rug} emissive={c} emissiveIntensity={brilho} transparent={op < 1} opacity={op} depthWrite={op === 1} />
     {children}
   </mesh>

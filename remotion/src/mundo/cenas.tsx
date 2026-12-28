@@ -30,8 +30,8 @@ const Escritorio: React.FC<CtxCena> = ({ t, u, a, d }) => (
   <Quarto parede="#7388B8" chao="#8A93AD" risco="#7A839C">
     <group position={[0, 0.25, -0.35]}><Pessoa a={a} pose="teclado" humor={d.estado === 'calmo' ? 'calmo' : 'stress'} t={t} pernas={false} /></group>
     <Mesa c="#E9E4DA" /><Bl s={[1.7, 0.1, 0.55]} p={[0, 1.93, 1.0]} c="#3A4055" />
-    <group position={[1.75, 1.87, 1.0]} rotation={[0, -2.4, 0]}><Bl s={[1.0, 0.1, 0.7]} p={[0, 0.05, 0]} c="#3A4055" /><Bl s={[0.2, 0.7, 0.2]} p={[0, 0.35, 0]} c="#3A4055" /><Bl s={[2.2, 1.45, 0.16]} p={[0, 1.25, 0]} c="#262B3D" /><Bl s={[2.0, 1.25, 0.18]} p={[0, 1.25, 0.01]} c="#6FA8FF" brilho={0.7} /></group>
-    {Array.from({ length: 9 }, (_, i) => { const c = (((u + 1.2) * 0.45 + i / 9) % 1), x = mist(1.7, -3.2 + ((i * 1.9) % 6.4), c), y = 3.1 + Math.sin(c * Math.PI) * 2.7 - c * 0.4, z = mist(1.2, 2.2 - (i % 4) * 0.9, c); return (
+    <group position={[1.75, 1.87, 1.0]} rotation={[0, -2.4, 0]}><Bl s={[1.0, 0.1, 0.7]} p={[0, 0.05, 0]} c="#3A4055" /><Bl s={[0.2, 0.7, 0.2]} p={[0, 0.35, 0]} c="#3A4055" /><Bl s={[2.2, 1.45, 0.16]} p={[0, 1.25, 0]} c="#262B3D" /><Bl s={[2.0, 1.25, 0.1]} p={[0, 1.25, 0.04]} c="#6FA8FF" brilho={0.7} /></group>
+    {Array.from({ length: 9 }, (_, i) => { const c = (((u + 1.2) * 0.45 + i / 9) % 1), x = mist(1.7, -3.2 + ((i * 1.9) % 6.4), c), y = 3.1 + Math.sin(c * Math.PI) * 2.7 - c * 0.4, z = mist(1.0, -1.3 - (i % 3) * 0.7, Math.min(1, c * 2.2)); return (
       <group key={i} position={[x, y, z]} rotation={[0.1, Math.sin(i) * 0.4, Math.sin(t * 3 + i) * 0.2]} scale={0.5 + Math.min(1, c * 4) * 0.5}><Bl s={[1.0, 0.68, 0.1]} c="#FFFDF6" /><Bl s={[0.62, 0.07, 0.12]} p={[-0.2, 0.12, 0.01]} c="#D9D2C2" r={[0, 0, -0.55]} /><Bl s={[0.62, 0.07, 0.12]} p={[0.2, 0.12, 0.01]} c="#D9D2C2" r={[0, 0, 0.55]} /><Bl s={[0.3, 0.3, 0.16]} p={[0.46, 0.32, 0.03]} c="#E5322D" brilho={0.4} raio={0.1} /></group>); })}
   </Quarto>
 );
