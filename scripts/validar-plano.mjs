@@ -11,8 +11,9 @@ export const CORES = ['vermelho', 'rosa', 'branco', 'roxo', 'amarelo', 'laranja'
 export const LUGARES = ['classico', 'sala', 'cozinha', 'quarto', 'casa-de-banho', 'escritorio', 'janela', 'varanda'];
 export const PADROES = ['pergunta', 'erro', 'lista', 'ranking', 'antes-depois', 'mito', 'segredo', 'planta-fala'];
 
-// O vídeo clássico (narrador) é o mais longo, ~40 s; o cartoon (a planta fala) é curto e rápido.
-export const LIMITES = { classico: { falas: [8, 14], palavras: [85, 105] }, cartoon: { falas: [5, 12], palavras: [22, 80] } };
+// Margens largas (decisão do Miguel): o agente escolhe o tamanho conforme o tema dá. Os limites
+// só travam o absurdo: um vídeo vazio ou um que nunca mais acaba.
+export const LIMITES = { classico: { falas: [5, 18], palavras: [45, 140] }, cartoon: { falas: [4, 14], palavras: [20, 110] } };
 
 // PLANO_ANTIGO=1 (republicar à mão um plano de antes dos 40 s): o clássico com os limites do cartoon.
 export function validar(p, ficheiro = '', lim = process.env.PLANO_ANTIGO ? LIMITES.cartoon : LIMITES.classico) {
@@ -79,7 +80,7 @@ export function validar(p, ficheiro = '', lim = process.env.PLANO_ANTIGO ? LIMIT
     const nomes = new Set(beats.filter((b) => b.cena === 'item').map((b) => (b.item?.nome || '').toLowerCase()));
     ok(nomes.size >= 2 && nomes.size <= 4, 'uma lista mostra entre 2 e 4 plantas diferentes (cenas "item")');
   }
-  const seg = lim === LIMITES.classico ? 'cerca de 40 s' : '15–35 s';
+  const seg = lim === LIMITES.classico ? 'mais ou menos 20 a 65 s' : 'mais ou menos 10 a 50 s';
   ok(palavras >= lim.palavras[0] && palavras <= lim.palavras[1], `entre ${lim.palavras[0]} e ${lim.palavras[1]} palavras faladas (${seg}, com calma; tem ${palavras})`);
   if (p.pronuncia !== undefined) ok(typeof p.pronuncia === 'object', 'pronuncia é um objeto {"palavra": "como se diz"}');
   // O segundo vídeo (estilo cartoon): o mesmo artigo, mas é a planta que fala, na primeira pessoa.

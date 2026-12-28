@@ -60,8 +60,10 @@ execução escreve **no máximo um** plano.
 
 ## Longo, explicativo e prático
 
-Todos os vídeos são **longos e explicativos** (decisão do Miguel): 45–90 s, 9 a 22 falas, 100 a
-240 palavras. Mas **só com o essencial**: cada fala ensina uma coisa ou mostra-a na vida real; se
+Os vídeos são **explicativos**, e o tamanho é o que o tema pede: **não há um número fixo**. O
+validador só tem margens largas para travar o absurdo (6 a 28 falas, 60 a 320 palavras: mais ou
+menos de 30 s a 2 min). Um tema simples dá um vídeo curto; um com mais para explicar e mais
+exemplos, um longo. Mas **só com o essencial**: cada fala ensina uma coisa ou mostra-a na vida real; se
 não serve a lição, sai. Nada de fontes, nada de enchimento, nada de repetir o que já se disse.
 
 A estrutura, em três partes (`"secao"` na primeira fala de cada parte; aparece numa etiqueta
