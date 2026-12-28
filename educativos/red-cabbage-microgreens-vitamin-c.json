@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "red-cabbage-microgreens-vitamin-c",
+  "data": "2026-12-30",
+  "tema": "comida",
+  "titulo": "Red cabbage: eat it tiny",
+  "capa": {"texto": "Six times the vitamin C", "destaque": "Six"},
+  "padrao": "numero",
+  "voz": "bm_george",
+  "fala": "narrador",
+  "planta": {"nome": "Red cabbage", "forma": "folhas", "cor": "roxo"},
+  "legenda": "Red cabbage doesn't have to grow into a head to be worth eating. Picked as tiny seedlings, called microgreens, it holds about six times more vitamin C than the grown cabbage, gram for gram. You eat them by the handful, so think of them as a fresh extra on top of your usual vegetables.\n\nAll you need is a shallow tray with holes, a little potting mix and a bright windowsill. Water from below, snip just above the soil, rinse, and eat them raw.",
+  "beats": [
+    {"texto": "Six times the vitamin C, from your own windowsill!", "cena": "planta", "enfase": ["Six"], "choque": true},
+    {"texto": "It's red cabbage. You just eat it as a baby, only a few centimetres tall.", "cena": "frase", "frase": "Red cabbage, eaten as a baby", "enfase": ["baby,"]},
+    {"texto": "Gram for gram, those tiny leaves hold about six times more vitamin C than the grown cabbage.", "cena": "grafico", "barras": [{"rotulo": "Grown cabbage", "valor": 0.16}, {"rotulo": "Tiny leaves", "valor": 0.96}], "eixo": "Vitamin C, same weight", "enfase": ["tiny"], "secao": "Why it works"},
+    {"texto": "A dry seed has almost none. The vitamin C is made as the seed wakes up and sprouts.", "cena": "molecula", "rotulo": "Vitamin C", "enfase": ["sprouts."]},
+    {"texto": "Your body uses it to build collagen, to support your defences, and to absorb iron from plants.", "cena": "prato", "itens": ["Collagen", "Defences", "Iron absorption"], "enfase": ["collagen,"]},
+    {"texto": "They don't replace your vegetables, though. You eat a handful, so they're a bonus.", "cena": "mito", "mito": "Microgreens replace vegetables", "facto": "They're a fresh bonus", "enfase": ["bonus."]},
+    {"texto": "Now here's how to grow them, even in winter.", "cena": "frase", "frase": "How to grow them, even in winter", "enfase": ["winter."]},
+    {"texto": "Take a shallow tray with holes, add potting mix, and scatter the seeds close together.", "cena": "exemplo", "local": "cozinha", "rotulo": "Sowing day", "enfase": ["shallow"], "secao": "In real life"},
+    {"texto": "Keep it somewhere bright, and water from below. Wet leaves can go mouldy.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["below."]},
+    {"texto": "In one to three weeks, snip them just above the soil, and rinse.", "cena": "exemplo", "local": "janela", "rotulo": "Harvest time", "enfase": ["snip"]},
+    {"texto": "Then eat them raw, on eggs, soup or a sandwich. Long cooking wastes the vitamin C.", "cena": "exemplo", "local": "cozinha", "rotulo": "Lunch", "enfase": ["raw,"]},
+    {"texto": "Sow them close, water from below, snip and eat raw.", "cena": "lista", "itens": ["Sow them close together", "Water from below", "Snip, rinse, eat raw"], "enfase": ["raw."], "secao": "Try this"},
+    {"texto": "Save this for your next free windowsill. And follow for more!", "cena": "fim", "enfase": ["Save", "follow"]}
+  ]
+}
