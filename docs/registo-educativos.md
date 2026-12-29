@@ -24,3 +24,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-29 | beetroot-relaxes-your-blood-vessels | corpo | contraintuitivo | 159 | planta | Your mouthwash could be wasting my best trick! |
 | 2026-12-28 | red-cabbage-microgreens-vitamin-c | comida | numero | 177 | narrador | Six times the vitamin C, from your own windowsill! |
 | 2026-12-30 | tomatoes-cooked-with-olive-oil | comida | segredo | 195 | narrador | Your tomato sauce beats raw tomatoes at one thing! |
+| 2026-12-31 | chamomile-tea-with-a-lid | mente | pergunta | 156 | planta | Mind racing at bedtime? Put a lid on me! |

@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "chamomile-tea-with-a-lid",
+  "data": "2026-12-31",
+  "tema": "mente",
+  "titulo": "Chamomile and your sleep",
+  "capa": {"texto": "Can't sleep? Put a LID on it", "destaque": "LID"},
+  "padrao": "pergunta",
+  "voz": "af_heart",
+  "fala": "planta",
+  "planta": {"nome": "Chamomile", "forma": "flor", "cor": "branco"},
+  "pronuncia": {"apigenin": "AP ih JEN in", "chamomile": "KAM uh meel"},
+  "legenda": "Chamomile is a gentle helper for restless nights. It won't knock you out, but drunk regularly it can improve sleep a little, mostly by helping you wake up less.\n\nSteep the flowers for ten minutes with a saucer on top, so the fragrant oils stay in the cup. Skip it if you're allergic to ragweed or daisies, and check with your doctor first if you take blood thinners.",
+  "beats": [
+    {"texto": "Mind racing at bedtime? Put a lid on me!", "cena": "planta", "enfase": ["lid"], "choque": true},
+    {"texto": "I'm chamomile, and without a lid, part of me floats away.", "cena": "frase", "frase": "Without a lid, part of me floats away", "enfase": ["floats"]},
+    {"texto": "My flowers hold apigenin. It seems to nudge your brain's calming signals.", "cena": "molecula", "rotulo": "Apigenin", "enfase": ["calming"], "secao": "Why it works"},
+    {"texto": "Drink me regularly, and you may sleep a little better, with fewer wake-ups.", "cena": "antes-depois", "antes": "Waking often", "depois": "Fewer wake-ups", "enfase": ["fewer"]},
+    {"texto": "But I'm gentle, not a sleeping pill. Awake for weeks? Talk to a doctor.", "cena": "mito", "mito": "It works like a pill", "facto": "It's a gentle helper", "enfase": ["gentle,"]},
+    {"texto": "So why the lid? My scent is made of light oils, and they escape with the steam.", "cena": "molecula", "rotulo": "Fragrant oils", "enfase": ["escape"]},
+    {"texto": "An hour before bed, steep my flowers for ten minutes. A saucer makes a perfect lid.", "cena": "exemplo", "local": "cozinha", "rotulo": "An hour before bed", "enfase": ["saucer"], "secao": "In real life"},
+    {"texto": "Then put your phone away, dim the lights, and sip me slowly.", "cena": "exemplo", "local": "cama", "rotulo": "In your bedroom", "enfase": ["slowly."]},
+    {"texto": "Allergic to ragweed or daisies? Skip me. On blood thinners? Ask your doctor first.", "cena": "corpo", "orgao": "coracao", "enfase": ["Skip"]},
+    {"texto": "Want your own? In spring, press my seeds onto the soil. Don't bury them, they need light.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["light."]},
+    {"texto": "Lid on, lights low, and sip slowly.", "cena": "lista", "itens": ["Lid on", "Lights low", "Sip slowly"], "enfase": ["low,"], "secao": "Try this"},
+    {"texto": "Send this to someone who can't switch off at night. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
