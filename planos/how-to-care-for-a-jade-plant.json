@@ -1,0 +1,44 @@
+{
+  "artigo": {"endereco": "how-to-care-for-a-jade-plant", "titulo": "How to care for a jade plant", "planta": "Jade plant"},
+  "modelo": "erros",
+  "padrao": "ranking",
+  "titulo": "Jade plant: fine, risky, deadly",
+  "capa": {"texto": "Is your jade habit DEADLY?", "destaque": "DEADLY"},
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {"forma": "folhagem", "vaso": "verde"},
+  "legenda": "A jade plant stores water in its thick leaves, so it forgives a forgotten watering much more easily than soggy soil. Give it your brightest window, a pot with holes, and water only when the soil has dried.",
+  "beats": [
+    {"texto": "Your jade plant habits ranked: fine, risky or deadly!", "cena": "triste", "lugar": "classico", "enfase": ["deadly!"], "choque": true},
+    {"texto": "Relax! Jade is easy once you know which is which.", "cena": "calma", "lugar": "cozinha", "enfase": ["easy"]},
+    {"texto": "Forgot to water it?! Usually fine.", "cena": "secura", "enfase": ["fine."]},
+    {"texto": "Those thick leaves are little water tanks.", "cena": "feliz", "enfase": ["tanks."]},
+    {"texto": "A dark corner?! Risky.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["Risky."]},
+    {"texto": "It stretches for light and grows long, pale stems.", "cena": "pouca-luz", "enfase": ["stretches"]},
+    {"texto": "So give it your sunniest window, but move it there gradually.", "cena": "feliz", "lugar": "janela", "enfase": ["gradually."]},
+    {"texto": "A freezing night outside?! Very risky. It can't take frost.", "cena": "frio", "lugar": "varanda", "enfase": ["frost."]},
+    {"texto": "Know someone with a jade plant? Send them this!", "cena": "frio", "enfase": ["Send"]},
+    {"texto": "And the deadly one?! Soil that never dries.", "cena": "afogar", "lugar": "cozinha", "enfase": ["deadly", "never"], "choque": true},
+    {"texto": "The roots rot, and the stem turns soft.", "cena": "afogar", "enfase": ["rot,"]},
+    {"texto": "So push a finger in first. Dry?! Water deeply and let it drain.", "cena": "dedo", "seco": true, "enfase": ["finger"]},
+    {"texto": "In winter it rests, so it drinks much less.", "cena": "calma", "lugar": "janela", "enfase": ["less."]},
+    {"texto": "Not sure when it's time?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Jade plant care: my rules",
+    "capa": {"texto": "Put the watering can DOWN", "destaque": "DOWN"},
+    "beats": [
+      {"texto": "Put that watering can down, or I'm mush!", "cena": "afogar", "lugar": "cozinha", "enfase": ["mush!"], "choque": true},
+      {"texto": "Relax! I'm a jade plant. I carry my own water.", "cena": "calma", "enfase": ["own"], "etiqueta": "Water in my leaves"},
+      {"texto": "Rule one: give me your sunniest window!", "cena": "feliz", "lugar": "janela", "secao": "Rule 1", "enfase": ["sunniest"], "etiqueta": "Lots of light", "carimbo": "Sun lover"},
+      {"texto": "In the dark, I go all long and wobbly.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["wobbly."], "etiqueta": "No dark corners"},
+      {"texto": "Rule two: no frost! My leaves are full of water!", "cena": "frio", "lugar": "varanda", "secao": "Rule 2", "enfase": ["frost!"], "etiqueta": "Keep me frost-free", "carimbo": "Brrr!"},
+      {"texto": "Send this to my friend who overwaters! Last rule?", "cena": "frio", "enfase": ["Send"]},
+      {"texto": "Touch my soil first. Still damp? Walk away.", "cena": "dedo", "lugar": "cozinha", "seco": false, "secao": "Rule 3", "enfase": ["Walk"], "etiqueta": "Check the soil"},
+      {"texto": "Dry? Give me a deep drink, and let it drain!", "cena": "regar", "enfase": ["drain!"], "etiqueta": "Pot with holes", "carimbo": "Ahhh!"},
+      {"texto": "Not sure when I'm thirsty?! There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
