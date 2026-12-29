@@ -118,6 +118,8 @@ simples e com pontuação normal: é ela que dá a entoação. Um nome que se le
 
 ## Os efeitos sonoros
 
+**Ainda desligados** (o Miguel está a avaliá-los): por agora não uses o campo `som`.
+
 São automáticos: uma passagem suave entre cenas, um impacto na palavra forte do hook, o som do
 que se diz (água, tesoura, terra, coração…), um «pop» nas palavras em ênfase, uma nota por passo na `lista` e sons próprios no «save», «send» e «follow». Não tens de fazer nada, mas podes
 mandar no som de uma fala com `som`, quando o automático não serve ou a cena pede outro:

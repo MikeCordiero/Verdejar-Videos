@@ -5,7 +5,7 @@
 //  - o som do que se está a dizer («water» → água, «cut» → tesoura, «heart» → coração…);
 //  - um «pop» nas palavras em ênfase, notas a subir nas listas, sons próprios no fim.
 // Cada fala pode mandar: "som": "tesoura" · "som": [{"som": "gota", "em": "water"}] · "som": [] (nenhum).
-// À mão: SONS=nenhuns tira os efeitos; MUSICA=<ficheiro> escolhe a faixa; MUSICA=nenhuma tira-a.
+// À mão: SONS=sim põe os efeitos, SONS=nenhuns tira-os; MUSICA=<ficheiro> escolhe a faixa; MUSICA=nenhuma tira-a.
 // Só para ver a lista: node scripts/audio.mjs <pasta com tempos.json>
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, resolve, basename } from 'node:path';
@@ -46,6 +46,9 @@ const PALAVRAS = [
   [/^(perfect|right|secret|trick|yes|relax|happy|safe|good)$/, 'certo'],
   [/^(sun|sunny|sunniest|sunlight|sunshine|light|bright|brighter|glow|glows|shine|shiny)$/, 'brilho'],
 ];
+// Os efeitos entram nos vídeos publicados? Desligados até o Miguel ver um exemplo e aprovar.
+// (SONS=sim liga-os à mão, para fazer exemplos.)
+const LIGADOS = false;
 // O volume de todos os efeitos de uma vez (dB): mais alto ou mais baixo em relação à voz.
 const VOLUME = 3;
 // As cenas do vídeo clássico e do cartoon que têm um som próprio (se a fala não o disser).
@@ -133,7 +136,7 @@ export function misturar(plano, pasta) {
   const d = plano.duracao, voz = join(pasta, 'voz.wav'), m4a = join(pasta, 'voz.m4a');
   let sons = [];
   // Um problema nos efeitos nunca tira o vídeo do ar: sai só com a voz.
-  if (process.env.SONS !== 'nenhuns') try { sons = efeitos(plano).filter((s) => s.t < d - 0.1); } catch (erro) { console.log(`::warning::Sem efeitos sonoros: ${erro.message}`); }
+  if (process.env.SONS ? process.env.SONS !== 'nenhuns' : LIGADOS) try { sons = efeitos(plano).filter((s) => s.t < d - 0.1); } catch (erro) { console.log(`::warning::Sem efeitos sonoros: ${erro.message}`); }
 
   // A música: uma faixa por artigo (a mesma dá sempre a mesma), igualada e bem por baixo da voz,
   // a baixar ainda mais quando a voz fala; entra e sai em fade. Sem faixas, não há.

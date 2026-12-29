@@ -74,6 +74,8 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 
 ## Os efeitos sonoros
 
+**Ainda desligados** (o Miguel está a avaliá-los): por agora não uses o campo `som`.
+
 São automáticos: uma passagem suave entre cenas, um impacto na palavra forte do hook, o som do
 que se diz (água, tesoura, terra, coração…), um «pop» nas palavras em ênfase e uma nota por cada item de um top. Não tens de fazer nada, mas podes
 mandar no som de uma fala com `som`, quando o automático não serve ou a cena pede outro:
