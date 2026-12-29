@@ -1,0 +1,41 @@
+{
+  "artigo": {"endereco": "houseplant-not-growing", "titulo": "Why is my houseplant not growing?", "planta": "Monstera"},
+  "modelo": "sintoma",
+  "padrao": "lista",
+  "titulo": "Your plant stopped growing?",
+  "capa": {"texto": "Your plant is STUCK. Here's why", "destaque": "STUCK"},
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "No new leaves for weeks? It may just be resting for the winter. If it stands still in spring and summer too, check the light first, then the roots and the watering.",
+  "beats": [
+    {"texto": "4 reasons your monstera stopped growing!", "cena": "triste", "enfase": ["stopped"], "choque": true},
+    {"texto": "Relax! The first one isn't even a problem.", "cena": "calma", "enfase": ["first"]},
+    {"texto": "One. It's winter. Short days and weak light slow your plant down.", "cena": "frio", "lugar": "janela", "enfase": ["winter."]},
+    {"texto": "Are the leaves firm and green? Then it's only resting. Water less, and wait.", "cena": "feliz", "enfase": ["resting."]},
+    {"texto": "Two. The roots ran out of room. Look for them poking out of the pot.", "cena": "secura", "lugar": "varanda", "enfase": ["room."]},
+    {"texto": "In spring, give it a pot just a little bigger.", "cena": "calma", "enfase": ["little"]},
+    {"texto": "Three. Too much water. Drowned roots can't feed the plant.", "cena": "afogar", "lugar": "cozinha", "enfase": ["Drowned"]},
+    {"texto": "So check the soil first. Still damp? Don't water.", "cena": "dedo", "seco": false, "enfase": ["damp?"]},
+    {"texto": "Send this to a friend with a stuck plant! And the last one?", "cena": "dedo", "seco": false, "enfase": ["last"]},
+    {"texto": "It's the most common of all. Your room is too dark.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["dark."], "choque": true},
+    {"texto": "New leaves come out small and pale. Move it closer to the window, step by step.", "cena": "pouca-luz", "enfase": ["closer"]},
+    {"texto": "Every plant has its own pace. There's an app that helps you follow it.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Why I stopped growing",
+    "capa": {"texto": "I'm NOT growing in this corner", "destaque": "NOT"},
+    "beats": [
+      {"texto": "I refuse to grow, and you know why!", "cena": "pouca-luz", "enfase": ["refuse"], "choque": true},
+      {"texto": "Relax! I'm not dying. Look at my leaves first.", "cena": "calma", "enfase": ["leaves"], "etiqueta": "Look at the leaves"},
+      {"texto": "Firm and green in winter? Shh. I'm napping.", "cena": "frio", "lugar": "janela", "secao": "Just resting", "enfase": ["napping."], "etiqueta": "Winter rest", "carimbo": "Do not disturb"},
+      {"texto": "But please don't drown me to wake me up! My roots can't take it.", "cena": "afogar", "lugar": "cozinha", "secao": "Really stuck", "enfase": ["drown"], "etiqueta": "Too much water", "carimbo": "Glug glug!"},
+      {"texto": "Are my roots poking out? Then I need a slightly bigger pot in spring.", "cena": "secura", "lugar": "varanda", "enfase": ["bigger"], "etiqueta": "Roots need room"},
+      {"texto": "And my biggest complaint? This corner is too dark!", "cena": "pouca-luz", "lugar": "quarto", "secao": "The usual reason", "enfase": ["dark!"], "etiqueta": "Too little light"},
+      {"texto": "Move me closer to the window, a little at a time.", "cena": "feliz", "lugar": "janela", "enfase": ["closer"], "etiqueta": "Closer to the window", "carimbo": "Growing again!"},
+      {"texto": "I grow at my own pace. There's an app that helps you follow it.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
