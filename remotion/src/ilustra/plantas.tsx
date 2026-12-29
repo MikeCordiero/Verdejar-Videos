@@ -35,7 +35,7 @@ export const Cara: React.FC<{ t: number; abre?: number; olha?: [number, number];
 };
 
 /* ---------- vaso de barro vidrado ---------- */
-export const Vaso: React.FC<{ w?: number; h?: number; cor?: [string, string, string]; id?: string }> = ({ w = 300, h = 240, cor = ['#8E3B2E', '#E58A63', '#A94B38'], id = 'vz' }) => {
+export const Vaso: React.FC<{ w?: number; h?: number; cor?: [string, string, string]; id?: string; liso?: boolean }> = ({ w = 300, h = 240, cor = ['#8E3B2E', '#E58A63', '#A94B38'], id = 'vz', liso }) => {
   const a = w / 2, b = a * 0.72;
   return (
     <g><defs><linearGradient id={id} x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor={cor[0]} /><stop offset=".28" stopColor={cor[1]} /><stop offset="1" stopColor={cor[2]} /></linearGradient></defs>
@@ -43,7 +43,7 @@ export const Vaso: React.FC<{ w?: number; h?: number; cor?: [string, string, str
       <ellipse cy={-h} rx={a - 8} ry={26} fill="#2B1712" />
       <path d={`M${-a + 14} ${-h + 30} L${-b} -14 Q0 14 ${b} -14 L${a - 14} ${-h + 30} Z`} fill={`url(#${id})`} stroke="#4A1D16" strokeWidth={4} strokeLinejoin="round" />
       <path d={`M${-a} ${-h} Q0 ${-h + 46} ${a} ${-h} L${a - 6} ${-h + 40} Q0 ${-h + 88} ${-a + 6} ${-h + 40} Z`} fill={`url(#${id})`} stroke="#4A1D16" strokeWidth={4} strokeLinejoin="round" />
-      <path d={Array.from({ length: 21 }, (_, i) => { const q = (i - 10) / 10; return `${i ? 'L' : 'M'}${q * a * 0.8} ${-h * 0.42 + (1 - q * q) * 14 + (i % 2 ? 12 : -12)}`; }).join(' ')} fill="none" stroke="#FFF1D6" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" opacity={0.9} />
+      {!liso && <path d={Array.from({ length: 21 }, (_, i) => { const q = (i - 10) / 10; return `${i ? 'L' : 'M'}${q * a * 0.8} ${-h * 0.42 + (1 - q * q) * 14 + (i % 2 ? 12 : -12)}`; }).join(' ')} fill="none" stroke="#FFF1D6" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" opacity={0.9} />}
       <path d={`M${-a + 34} ${-h + 66} L${-b + 14} -40`} stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.4} />
     </g>
   );

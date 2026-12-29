@@ -1,7 +1,7 @@
 # Vídeos da Verdejar
 
 Cada artigo novo do Caderno (verdejarapp.com/journal) ganha um vídeo vertical de 15–45 s,
-no estilo mostarda e pincel da marca, com a voz feminina de sempre e legendas palavra a
+no mesmo estilo ilustrado dos educativos, com a voz feminina de sempre e legendas palavra a
 palavra, publicado como Reel no Instagram (desde dezembro de 2026, já não no Facebook).
 
 ```
@@ -21,16 +21,16 @@ tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →
   uma fala pode escolher o seu com `som`. Um som novo: `scripts/som-novo.mjs`; as experiências: `docs/registo-de-sons.md`.
 - **A música de fundo** são faixas da Meta Sound Collection em `assets/musica/` (ver o
   `LEIA-ME.md` de lá): uma por vídeo, baixinha e a baixar quando a voz fala. Sem faixas, só a voz.
-- **A animação** é `motor/modelo.html`: seis formas de planta, dezasseis cenas, três palcos.
-  O fundo muda com o `lugar` do plano (sala, cozinha, quarto, casa de banho, escritório,
-  janela, varanda ou o mostarda clássico), também fala a fala.
-  Tudo é função do tempo da timeline (o mesmo fotograma sai sempre igual).
-- **O segundo Reel (estilo cartoon)** é `remotion/src/cartoon/` (Remotion): o mesmo artigo, mas
-  a planta fala na primeira pessoa, com o guião próprio em `"cartoon"` no plano. Sai logo a
-  seguir ao de sempre, com a mesma legenda. Ver `docs/ferramentas-de-video.md`.
+- **O desenho** é o estilo ilustrado (`remotion/src/ilustra/`, Remotion), o mesmo dos educativos: as cenas
+  feitas à medida pelo agente (`cenas/artigo-<endereco>.tsx` e `…-planta.tsx`) e, onde não as há, os quadros
+  automáticos de cada `cena` e `lugar` do plano (`artigo.tsx`, com as plantas de `flora.tsx`). Para ver antes
+  de publicar: `node scripts/previas-ilustra.mjs <endereco> --narrador` (ou `--planta`).
+- **O segundo Reel** é o mesmo artigo contado pela planta, na primeira pessoa, com o guião próprio em
+  `"cartoon"` no plano. Sai logo a seguir ao do narrador, com a mesma legenda.
+- **De reserva**, se o estilo ilustrado falhar: `motor/modelo.html` (narrador) e `remotion/src/cartoon/` (a planta).
 - **Vídeos educativos** (`educativos/*.json`): todos os dias às 20:00, um Reel sobre o que as
-  plantas fazem pela saúde, comida, mente, pele e ambiente, no estilo explicativo animado
-  (`remotion/src/explica/`), sem app nem marca. O agente segue `docs/agente-educativo.md`;
+  plantas fazem pela saúde, comida, mente, pele e ambiente, no estilo ilustrado
+  (`remotion/src/ilustra/`; `explica/` é a reserva), sem app nem marca. O agente segue `docs/agente-educativo.md`;
   o fluxo `educativos` faz e publica.
 - **A publicação** usa os mesmos Secrets da página que o Rega-WEB (`FB_PAGE_ID`,
   `FB_PAGE_TOKEN`) e sobe o vídeo direto para a Meta.

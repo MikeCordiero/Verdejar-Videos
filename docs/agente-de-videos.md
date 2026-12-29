@@ -2,7 +2,7 @@
 
 És o agente que transforma cada artigo novo do Caderno da Verdejar num vídeo curto para o
 Instagram (o Facebook deixou de receber os vídeos em dezembro de 2026). **Não fazes o vídeo**: escreves o *plano* (um ficheiro JSON com as
-falas e as cenas) e fazes commit. O GitHub faz a voz, a animação e publica sozinho no
+falas e as cenas), desenhas as cenas que o artigo pede (ver «O desenho») e fazes commit. O GitHub faz a voz, a animação e publica sozinho no
 Instagram (sem revisão: o plano tem de sair bem à primeira).
 
 Responde e escreve os commits em português de Portugal. As falas do vídeo são em **inglês**.
@@ -25,18 +25,19 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
    O plano leva **dois guiões**: as falas de sempre (`beats`, com narrador) e o guião do
    segundo vídeo, em que **a planta fala** (`cartoon`; ver «O segundo vídeo: a planta fala»).
 5. Corre `node scripts/validar-plano.mjs planos/<endereco>.json`. Corrige até dizer `OK`.
+   Depois **desenha as cenas à medida** dos dois vídeos e vê-as (ver «O desenho: o estilo ilustrado»).
 6. Acrescenta uma linha a `docs/registo-de-videos.md` (data, endereço, modelo, padrão, hook; põe o lugar entre parênteses a seguir ao modelo, ex.: `erros (sala)`).
    Antes de escolher o padrão do hook, lê as últimas linhas do registo: **não repitas o padrão
    do vídeo anterior** (e evita o mesmo padrão três vezes nos últimos cinco).
-7. Faz commit (`Plano de vídeo: <título do artigo>`) e push para o `main`. Se o push para o
+7. Faz commit (`Plano de vídeo: <título do artigo>`) do plano, das cenas `cenas/artigo-<endereco>*.tsx` e do registo, **tudo no mesmo push** (é o plano que arranca o vídeo: cenas que cheguem depois já não entram), e push para o `main`. Se o push para o
    `main` for recusado (a tarefa só pode empurrar para ramos `claude/`), empurra para um ramo
    `claude/video-<endereco>`: o GitHub faz o vídeo na mesma. Não abras pull request.
 8. **Sempre** (mesmo que não tenha havido artigos novos no passo 3): segue o passo a passo de
    `docs/agente-educativo.md` (o Reel educativo diário, que não tem nada a ver com os artigos).
    Faz no máximo um vídeo educativo (o plano **e as cenas ilustradas**), se faltar algum para hoje
    ou os dois dias seguintes, e garante que o de hoje sai; commit à parte e push para o `main`. Termina.
-   (É a única altura em que escreves em `remotion/`, só o ficheiro das cenas desse vídeo, e em
-   `assets/sons/`, só pelo `scripts/som-novo.mjs`.)
+   (Em `remotion/` só escreves os ficheiros das cenas dos vídeos que fizeres, em `src/ilustra/cenas/`, e em
+   `assets/sons/` só pelo `scripts/som-novo.mjs`.)
 
 Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrevas no Rega-WEB (só o lês).
 
@@ -68,10 +69,50 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 - **Perguntas escrevem-se com `?!`** no guião («Why is your plant dying?!», «Dry?!»): a voz lê uma pergunta normal; na legenda aparece só `?`. Afirmações e respostas acabam em `.` (a voz desce no fim, soa a resposta) e exclamações em `!`. Evita a mesma fala com pergunta e resposta sem as separar em frases.
 - **Pontuação**: escreve as falas com pontuação normal (ajuda a voz). As legendas tiram os
   pontos finais sozinhas; `?` e `!` ficam.
-- Palavras em `enfase` (no máximo 2 por fala) aparecem em manuscrito laranja; com
-  `"choque": true` tremem — usa no hook e em momentos fortes, não em todas as falas.
+- Palavras em `enfase` (no máximo 2 por fala) aparecem numa faixa amarela, na legenda;
+  `"choque": true` marca a fala forte (e o som do impacto) — usa no hook e em momentos fortes, não em todas as falas.
 - Se um nome de planta for difícil de ler pela voz, acrescenta-o a `pronuncia`
   (`{"Cyclamen": "SIK-luh-men"}`): sílabas à inglesa separadas por hífen, a forte em maiúsculas.
+
+## O desenho: o estilo ilustrado
+
+Os dois vídeos de cada artigo têm **o mesmo estilo de desenho dos educativos** (pedido do Miguel, a partir
+do que lhe disseram no Instagram). Há duas camadas:
+
+1. **Os quadros automáticos** (`remotion/src/ilustra/artigo.tsx`): cada `cena`, `lugar` e `planta` do plano já
+   tem um desenho neste estilo. Um vídeo só com eles sai bem, mas parecido com os outros.
+2. **As cenas à medida, que são o teu trabalho**: um quadro que mostra literalmente o que a fala diz.
+   - `remotion/src/ilustra/cenas/artigo-<endereco>.tsx`: o vídeo do narrador (`beats`);
+   - `remotion/src/ilustra/cenas/artigo-<endereco>-planta.tsx`: o da planta que fala (`cartoon.beats`).
+   Cada ficheiro exporta por omissão uma lista com **uma entrada por fala, pela mesma ordem**; `null` fica com o
+   quadro automático. Pode também exportar `planta` (`export const planta: PlantaPropria = ({ t, murcha, cresce }) => …`,
+   raiz em 0,0, ~450 de alto, sem vaso): é ela que entra nos quadros automáticos dos dois vídeos.
+
+**Lê primeiro o exemplo**, `cenas/artigo-houseplant-not-growing.tsx`, e em `docs/agente-educativo.md` a secção
+«As cenas ilustradas» (o kit, as regras do estilo e as zonas do ecrã são as mesmas). Aqui há mais para usar:
+`Lugar` e `VASOS`, `Dedo`, `Telemovel` (`artigo.tsx`) e `Flora`, `FolhaGrande`, `Poinsetia` (`flora.tsx`).
+
+- **Sempre à medida, nos dois vídeos: o hook** (é a primeira imagem e também a capa) **e as falas que
+  ensinam** (a causa, o erro, o gesto certo). Deixa `null` onde o quadro automático já diz tudo
+  (`app` e `link` ficam sempre `null`). Conta com pelo menos metade das falas à medida.
+- Em cenas seguidas com a mesma `cena`, desenha pelo menos uma: o automático só muda a câmara.
+- **A planta do artigo tem de se reconhecer.** Se o kit não a tem parecida (vê a pré-visualização), desenha-a em `planta`.
+- No vídeo da planta, ela tem cara no vaso (`Vaso … liso` + `Cara` com `abre={boca(b, t)}`), sempre à vista enquanto fala.
+  Nas cenas à medida, a `etiqueta` e o `carimbo` do plano não aparecem sozinhos: desenha-os com `Etiqueta` se fizerem falta.
+- O título fixo, as legendas e a capa são automáticos. Nada de marcas, nem «Verdejar».
+
+**Ver e corrigir** (obrigatório, para os dois):
+
+```bash
+(cd remotion && npm ci)          # só se ainda não houver remotion/node_modules
+(cd remotion && npx tsc --noEmit)
+node scripts/previas-ilustra.mjs <endereco> --narrador
+node scripts/previas-ilustra.mjs <endereco> --planta
+```
+
+Abre as folhas e a `capa.png` de `saida/<endereco>/previas-narrador/` e `previas-planta/` e corrige o que estiver
+cortado, tapado, vazio ou repetido; repete até estar ao nível dos educativos. Para afinar um movimento, dá os segundos
+no fim do comando. Se não conseguires pré-visualizar, não envies cenas às cegas: manda só o plano (saem os quadros automáticos).
 
 ## Os efeitos sonoros
 
@@ -151,16 +192,15 @@ Regras de sempre:
 **A capa** (`"capa"`): a imagem do Reel que fica no perfil e aparece antes de o vídeo arrancar.
 **É ela que decide se a pessoa carrega**, por isso cada plano tem a sua (é gerada sozinha e
 enviada ao Instagram como capa). `"capa": {"texto": "...", "destaque": "..."}`: `texto` de 8 a
-34 caracteres, em letra enorme; `destaque` é uma palavra do texto, que sai a vermelho. É uma
+34 caracteres, em letra enorme; `destaque` é uma palavra do texto, que sai numa faixa amarela. É uma
 promessa forte, curta, que se lê na grelha do perfil em miniatura: «Your bedroom is NOT too
 dark», «Stop drowning your monstera», «3 plants that love no sun». Pode ser o hook encurtado,
-mas não um rótulo frio («Snake plant care»). O cartoon tem capa própria (a divisão da casa, a
-frase em fitas amarelas e a planta-personagem): põe `"capa"` também dentro de `"cartoon"`,
+mas não um rótulo frio («Snake plant care»). O fundo da capa é a primeira cena, no fim da fala. O cartoon tem capa própria (com a planta-personagem): põe `"capa"` também dentro de `"cartoon"`,
 com uma frase na voz da planta («I'm NOT dying, I'm thirsty»); sem ela, usa a do plano.
 
 **O título fixo** (`"titulo"`): o hook em versão curta, **até 6 palavras e 34 caracteres**,
-em manuscrito laranja no topo do ecrã, do primeiro frame até à fala da `app`. Diz a quem chega
-a meio do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant mistakes»,
+numa etiqueta rosa no topo do ecrã, desde o primeiro frame e durante a primeira fala. Diz logo
+do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant mistakes»,
 «Fine / Risky / Deadly», «Thirsty, not dying». Diz o mesmo que o hook, nunca outra coisa.
 
 **Segurar até ao fim** (depois do hook):
@@ -205,6 +245,8 @@ cena mostra o problema · o vídeo cumpre a promessa · o `cartoon` está escrit
 
 ## As cenas
 
+Cada fala leva a sua `cena`, mesmo quando tem um desenho à medida (escolhe também os sons e é a rede de segurança).
+
 | cena | o que se vê |
 |---|---|
 | `triste` | a planta murcha e amarelada, em grande plano; cai uma folha (bom para o hook) |
@@ -226,7 +268,7 @@ cena mostra o problema · o vídeo cumpre a promessa · o `cartoon` está escrit
 
 ## Os lugares (o fundo)
 
-O fundo já não é sempre o mostarda: a planta aparece **numa divisão da casa** que combine com
+A planta aparece **numa divisão da casa** que combine com
 o que se está a dizer. `"lugar"` no plano é o fundo do vídeo todo; `"lugar"` numa fala muda o
 fundo só a partir dessa fala (a câmara faz um corte rápido para a nova divisão). Traço simples,
 cada lugar com as suas cores:
@@ -255,10 +297,8 @@ cada lugar com as suas cores:
 ## O segundo vídeo: a planta fala (`cartoon`)
 
 Cada artigo dá **dois Reels**, publicados um a seguir ao outro com a mesma legenda: o de
-sempre (narrador, `beats`) e um em estilo cartoon (`remotion/src/cartoon/`): ilustração plana,
-a planta-personagem com cara no vaso, uma divisão por secção, uma faixa amarela de fita no topo
-com o título da secção, fitas coloridas com as ideias-chave a empilharem-se por baixo, carimbos,
-e legendas grandes no fundo. **No cartoon não há narrador: é a planta que fala, na primeira
+sempre (narrador, `beats`) e um em que a planta é a personagem, com cara no vaso: o mesmo estilo ilustrado, com a etiqueta da
+ideia-chave por baixo e um carimbo vermelho nos momentos fortes. **No cartoon não há narrador: é a planta que fala, na primeira
 pessoa** («I'm Aloe vera. Give me your sunniest window!»). Numa lista, cada planta fala na sua
 vez (a cena `item` dela). A boca mexe-se enquanto fala.
 
@@ -277,22 +317,19 @@ the link!») e as mesmas cenas e lugares, mas:
   mornos («Let me tell you about me»). Marca-o com `"choque": true`. Continua a valer o
   resto de «O hook» (até 9 palavras, `?` ou `!`, promete o que o vídeo cumpre, nada
   inventado: se a planta «morre», é por um erro que o artigo descreve).
-- **O tema aparece logo no início**: a faixa amarela da primeira fala mostra sempre o
-  `titulo` (o tema do vídeo, em grande), para quem chega perceber do que se trata. Por isso o
+- **O tema aparece logo no início**: a etiqueta rosa da primeira fala mostra sempre o
+  `titulo` (o tema do vídeo, em grande), para quem chega perceber do que se trata (nos dois vídeos). Por isso o
   `titulo` diz o tema em palavras claras («Strawberry tree: no fruit?», «Plants for a dark
-  bedroom»), e a `secao` da primeira fala é ignorada.
+  bedroom»).
 - A segunda fala acalma, também na voz da planta («Relax! I'm not dying. I'm just
   thirsty.»).
 - **Não é uma cópia das falas de sempre na 1.ª pessoa**: escreve como uma personagem, com
   graça e calor, mas os mesmos factos do artigo (nada inventado).
-- **`etiqueta`** em quase todas as falas: a ideia-chave numa fita (até 4 palavras e 26
-  caracteres, em inglês: «Loves humid air», «No direct sun», «Check the soil»). As fitas
-  empilham-se (máximo 3) até mudar a secção.
+- **`etiqueta`** em quase todas as falas: a ideia-chave numa etiqueta (até 4 palavras e 26
+  caracteres, em inglês: «Loves humid air», «No direct sun», «Check the soil»).
 - **`carimbo`** em 2 ou 3 momentos fortes (até 3 palavras e 20 caracteres: «Steam lover»,
   «Natural repellent», «Drowning!»). Não em todas as falas.
-- **`secao`** (opcional): o título da faixa amarela a partir dessa fala. Por omissão é o nome
-  da planta da cena `item`, ou o `titulo` do plano. Usa-a para dividir um vídeo que não é
-  lista («Mistake 1», «The fix»).
+- `secao` já não aparece no vídeo: não a uses.
 - `cartoon` pode ter o seu próprio `titulo` e `lugar`; se não tiver, usa os do plano.
 
 ## As plantas

@@ -45,7 +45,7 @@ concurrency:
 jobs:
   fazer:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     outputs:
       enderecos: ${{ steps.quais.outputs.enderecos }}
     steps:
@@ -102,8 +102,8 @@ jobs:
         name: Instalar
         run: |
           npm ci
-          # O Remotion é só para o vídeo cartoon: se falhar, o de sempre segue na mesma.
-          (cd remotion && npm ci && npx remotion browser ensure) || echo "::warning::Remotion não instalou; não há vídeo cartoon."
+          # O Remotion faz o estilo ilustrado dos dois vídeos: se não instalar, sai o narrador no estilo antigo.
+          (cd remotion && npm ci && npx remotion browser ensure) || echo "::warning::Remotion não instalou; sai só o narrador, no estilo antigo."
           pip install -r requirements.txt
           # a pronúncia mais natural; se falhar, a voz sai à mesma (com a do espeak)
           (pip install -r requirements-voz.txt && pip install --no-deps misaki==0.9.4) || echo "::warning::Sem o misaki"
@@ -131,6 +131,27 @@ jobs:
           SO_CARTOON: ${{ inputs.so_cartoon && '1' || '' }}
         run: |
           set -euo pipefail
+          # Os dois vídeos de cada artigo saem no estilo ilustrado, o dos educativos (pedido do Miguel, 29 de
+          # dezembro de 2026): as cenas feitas à medida (remotion/src/ilustra/cenas/artigo-<endereco>[-planta].tsx)
+          # e, onde não as há, os quadros automáticos (artigo.tsx). Se falhar, sai no estilo antigo.
+          ilustra() { # <pasta> <capa.jpg>
+            if ! node scripts/montar-cartoon.mjs "$1" Ilustra; then
+              # Um erro numa cena à medida estraga tudo: tira-as (só aqui) e tenta com os quadros automáticos.
+              [ -f "remotion/src/ilustra/cenas/artigo-$e.tsx" ] || [ -f "remotion/src/ilustra/cenas/artigo-$e-planta.tsx" ] || return 1
+              echo "::warning::$1: as cenas à medida falharam; uso os quadros automáticos."
+              rm -f "remotion/src/ilustra/cenas/artigo-$e.tsx" "remotion/src/ilustra/cenas/artigo-$e-planta.tsx"
+              node scripts/montar-cartoon.mjs "$1" Ilustra || return 1
+            fi
+            node scripts/capa.mjs "$1/tempos.json" CapaIlustra "$2" || echo "::warning::$1: sem capa."
+          }
+          a_planta() { # <endereco>: o vídeo em que a planta fala
+            local d="saida/$1/cartoon" c="saida/$1/$1-cartoon-capa.jpg"
+            python -I scripts/voz.py "$d/plano.json" "$d" || return 1
+            ilustra "$d" "$c" && return 0
+            echo "::warning::$1: o estilo ilustrado falhou no vídeo da planta; uso o cartoon antigo."
+            node scripts/montar-cartoon.mjs "$d" || return 1
+            node scripts/capa.mjs "$d/plano.json" CapaCartoon "$c" || echo "::warning::$1: sem capa no vídeo da planta."
+          }
           for e in $ENDERECOS; do
             echo "::group::$e"
             # À mão pode ser um plano novo ou um antigo (de antes dos 40 s no clássico): vale com as
@@ -145,10 +166,8 @@ jobs:
             if [ -n "$SO_CARTOON" ]; then
               # Só o cartoon, para um artigo cujo vídeo de sempre já saiu: junta-o à release que existe.
               node scripts/plano-cartoon.mjs "planos/$e.json" "saida/$e/cartoon/plano.json"
-              python -I scripts/voz.py "saida/$e/cartoon/plano.json" "saida/$e/cartoon"
-              node scripts/montar-cartoon.mjs "saida/$e/cartoon"
+              a_planta "$e" || exit 1
               cp "saida/$e/cartoon/video.mp4" "saida/$e/$e-cartoon.mp4"
-              node scripts/capa.mjs "saida/$e/cartoon/plano.json" CapaCartoon "saida/$e/$e-cartoon-capa.jpg" || echo "::warning::$e: sem capa no cartoon."
               gh release view "video-$e" >/dev/null 2>&1 || gh release create "video-$e" --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" --notes "Cartoon." --target "${GITHUB_SHA}"
               gh release upload "video-$e" "saida/$e/$e-cartoon.mp4" --clobber
               [ -f "saida/$e/$e-cartoon-capa.jpg" ] && gh release upload "video-$e" "saida/$e/$e-cartoon-capa.jpg" --clobber
@@ -158,30 +177,30 @@ jobs:
               continue
             fi
             python -I scripts/voz.py "planos/$e.json" "saida/$e"
-            node scripts/montar.mjs "saida/$e"
+            if ! ilustra "saida/$e" "saida/$e/$e-capa.jpg"; then
+              echo "::warning::$e: o estilo ilustrado falhou; uso o estilo antigo."
+              node scripts/montar.mjs "saida/$e"
+              node scripts/capa.mjs "planos/$e.json" CapaClassico "saida/$e/$e-capa.jpg" || echo "::warning::$e: sem capa."
+            fi
             cp "planos/$e.json" "saida/$e/plano.json"
             gh release delete "video-$e" --yes --cleanup-tag 2>/dev/null || true
             # O ficheiro da release tem de se chamar <endereco>.mp4: é esse o endereço que o
             # «publicar» dá ao Instagram (VIDEO_URL). Com «video.mp4#$e.mp4» o «#» só mudava o
             # rótulo, o ficheiro ficava «video.mp4» e o endereço dava 404.
             cp "saida/$e/video.mp4" "saida/$e/$e.mp4"
-            # A capa do Reel (a imagem do perfil): se falhar, o Instagram usa o primeiro fotograma.
-            node scripts/capa.mjs "planos/$e.json" CapaClassico "saida/$e/$e-capa.jpg" || echo "::warning::$e: sem capa."
             gh release create "video-$e" "saida/$e/$e.mp4" $( [ -f "saida/$e/$e-capa.jpg" ] && echo "saida/$e/$e-capa.jpg" ) --prerelease \
               --title "Vídeo: $(node -p "require('./planos/$e.json').artigo.titulo")" \
               --notes "Feito; a publicar no Instagram." \
               --target "${GITHUB_SHA}"
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
-            # O segundo vídeo, no estilo cartoon (a planta fala): só se o plano tiver "cartoon".
+            # O segundo vídeo (a planta fala): só se o plano tiver "cartoon".
             # Se falhar, o vídeo de sempre segue na mesma (fica um aviso).
             if node scripts/plano-cartoon.mjs "planos/$e.json" "saida/$e/cartoon/plano.json"; then
-              if python -I scripts/voz.py "saida/$e/cartoon/plano.json" "saida/$e/cartoon" && node scripts/montar-cartoon.mjs "saida/$e/cartoon"; then
+              if a_planta "$e"; then
                 cp "saida/$e/cartoon/video.mp4" "saida/$e/$e-cartoon.mp4"
                 gh release upload "video-$e" "saida/$e/$e-cartoon.mp4" --clobber
-                if node scripts/capa.mjs "saida/$e/cartoon/plano.json" CapaCartoon "saida/$e/$e-cartoon-capa.jpg"; then
-                  gh release upload "video-$e" "saida/$e/$e-cartoon-capa.jpg" --clobber
-                else echo "::warning::$e: sem capa no cartoon."; fi
+                [ -f "saida/$e/$e-cartoon-capa.jpg" ] && gh release upload "video-$e" "saida/$e/$e-cartoon-capa.jpg" --clobber
                 echo "[Ver o vídeo cartoon](https://github.com/${GITHUB_REPOSITORY}/releases/download/video-$e/$e-cartoon.mp4)" >> "$GITHUB_STEP_SUMMARY"
               else
                 echo "::warning::$e: o vídeo cartoon falhou; sai só o de sempre."

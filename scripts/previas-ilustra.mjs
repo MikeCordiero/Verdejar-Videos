@@ -1,7 +1,9 @@
 // Pré-visualização dos vídeos do estilo «ilustrado», para ver as cenas antes de publicar o plano.
-// Uso: node scripts/previas-ilustra.mjs <endereco> [segundos…]
+// Uso: node scripts/previas-ilustra.mjs <endereco> [segundos…]            um educativo
+//      node scripts/previas-ilustra.mjs <endereco> --narrador [segundos…]  um artigo, o vídeo do narrador
+//      node scripts/previas-ilustra.mjs <endereco> --planta [segundos…]    um artigo, o da planta que fala
 //   sem segundos: dois fotogramas por fala (a meio e no fim) em folhas de 8, mais a capa.
-// Escreve em saida/<endereco>/previas/ (folha-1.png, folha-2.png…, capa.png). Os tempos vêm de
+// Escreve em saida/<endereco>/previas/ (nos artigos, previas-narrador/ e previas-planta/) (folha-1.png, folha-2.png…, capa.png). Os tempos vêm de
 // saida/<endereco>/tempos.json, se a voz já foi feita; senão são estimados pelo texto.
 // REMOTION_CHROME (opcional): um Chrome já instalado.
 import { readFileSync, existsSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
@@ -9,13 +11,15 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 
-const [endereco, ...pedidos] = process.argv.slice(2);
+const args = process.argv.slice(2), modo = args.includes('--planta') ? 'planta' : args.includes('--narrador') ? 'narrador' : null;
+const [endereco, ...pedidos] = args.filter((x) => !x.startsWith('--'));
 if (!/^[a-z0-9-]+$/.test(endereco || '')) { console.error('Uso: node scripts/previas-ilustra.mjs <endereco> [segundos…]'); process.exit(1); }
 const raiz = join(import.meta.dirname, '..'), rem = join(raiz, 'remotion'), req = createRequire(join(rem, 'package.json'));
 const { bundle } = req('@remotion/bundler'), R = req('@remotion/renderer');
-if (!existsSync(join(rem, `src/ilustra/cenas/${endereco}.tsx`))) { console.error(`Falta remotion/src/ilustra/cenas/${endereco}.tsx`); process.exit(1); }
-const plano = JSON.parse(readFileSync(join(raiz, `educativos/${endereco}.json`), 'utf8'));
-const voz = join(raiz, `saida/${endereco}/tempos.json`);
+if (!modo && !existsSync(join(rem, `src/ilustra/cenas/${endereco}.tsx`))) { console.error(`Falta remotion/src/ilustra/cenas/${endereco}.tsx`); process.exit(1); }
+let plano = JSON.parse(readFileSync(join(raiz, `${modo ? 'planos' : 'educativos'}/${endereco}.json`), 'utf8'));
+if (modo === 'planta') plano = { ...plano, ...plano.cartoon, estilo: 'cartoon' }; // como scripts/plano-cartoon.mjs
+const voz = join(raiz, `saida/${endereco}/${modo === 'planta' ? 'cartoon/' : ''}tempos.json`);
 const feito = existsSync(voz) ? JSON.parse(readFileSync(voz, 'utf8')) : null;
 if (feito && feito.beats.every((b, i) => b.texto === plano.beats[i]?.texto) && feito.beats.length === plano.beats.length) {
   plano.duracao = feito.duracao;
@@ -29,7 +33,7 @@ if (feito && feito.beats.every((b, i) => b.texto === plano.beats[i]?.texto) && f
   });
   plano.duracao = +(t + 1.6).toFixed(2);
 }
-const saida = join(raiz, `saida/${endereco}/previas`);
+const saida = join(raiz, `saida/${endereco}/previas${modo ? `-${modo}` : ''}`);
 rmSync(saida, { recursive: true, force: true }); mkdirSync(saida, { recursive: true });
 const inputProps = { plano, audio: null };
 const tempos = pedidos.length ? pedidos.map(Number) : plano.beats.flatMap((b) => [(b.t0 + b.t1) / 2, b.t1 - 0.05]);

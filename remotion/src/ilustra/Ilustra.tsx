@@ -6,26 +6,42 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Audio } from '@remotion/media';
 import { loadFont } from '@remotion/fonts';
-import type { BeatEdu, PropsEdu } from '../explica/tipos';
-import { Defs, cl, mo, pr } from './arte';
+import type { BeatEdu, PlanoEdu, PropsEdu } from '../explica/tipos';
+import { Defs, Etiqueta, cl, mo, pr } from './arte';
+import { cenaAuto, type PlanoArtigo, type PlantaPropria } from './artigo';
 import type { Cena } from './palco';
 
 loadFont({ family: 'Jakarta', url: staticFile('fontes/plus-jakarta-sans-latin-500-normal.woff2'), weight: '500' });
 loadFont({ family: 'Jakarta', url: staticFile('fontes/plus-jakarta-sans-latin-800-normal.woff2'), weight: '800' });
 
 // @ts-expect-error require.context é do empacotador (webpack/rspack)
-const ficheiros = require.context('./cenas', false, /\.tsx$/) as { keys: () => string[]; (k: string): { default: Cena[] } };
-export const CENAS: Record<string, Cena[]> = Object.fromEntries(ficheiros.keys().map((k) => [k.replace(/^.*\/|\.tsx$/g, ''), ficheiros(k).default]));
+const ficheiros = require.context('./cenas', false, /\.tsx$/) as { keys: () => string[]; (k: string): { default: (Cena | null)[]; planta?: PlantaPropria } };
+export const CENAS = Object.fromEntries(ficheiros.keys().map((k) => [k.replace(/^.*\/|\.tsx$/g, ''), ficheiros(k)]));
+
+/* as cenas de um plano: as do seu ficheiro. Nos vídeos dos artigos, onde não houver (null) entra o
+   quadro automático da "cena" do plano, com a planta desenhada no ficheiro, se a exportar («planta») */
+const cenasDe = (plano: PlanoEdu): Cena[] => {
+  const a = plano as unknown as PlanoArtigo, B = plano.beats;
+  if (!a.artigo) {
+    const cenas = CENAS[plano.endereco ?? '']?.default ?? [];
+    // sem uma cena por fala o vídeo sairia com buracos: falha, e o fluxo usa o estilo de reserva
+    if (cenas.length !== B.length || cenas.some((c) => !c)) throw new Error(`cenas/${plano.endereco}.tsx tem ${cenas.length} cenas e o plano tem ${B.length} falas`);
+    return cenas as Cena[];
+  }
+  const nome = `artigo-${a.artigo.endereco}`, m = CENAS[a.estilo === 'cartoon' ? `${nome}-planta` : nome], planta = m?.planta ?? CENAS[nome]?.planta;
+  if (m && m.default.length !== B.length) throw new Error(`cenas/${nome}: ${m.default.length} cenas para ${B.length} falas`);
+  return B.map((_, i) => m?.default[i] ?? cenaAuto(a, i, planta));
+};
 
 const limpa = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, '');
 const quando = (b: BeatEdu) => (p: string, n = 0) => b.palavras.filter(([x]) => limpa(x) === limpa(p))[n]?.[1] ?? b.t0;
 
 /* ---------- legenda: blocos de até 6 palavras; a dita a branco, as já ditas esbatidas ---------- */
 type Bloco = { ws: { p: string; t: number; en: boolean }[]; t: number; fim: number };
-const blocos = (B: BeatEdu[]): Bloco[] => {
+const blocos = (B: BeatEdu[], artigo = false): Bloco[] => {
   const out: Bloco[] = [];
   B.forEach((b) => {
-    const en = new Set((b.enfase ?? []).map(limpa));
+    const en = new Set([...(b.enfase ?? []).flatMap((x) => x.split(/\s+/)), ...(b.cena === 'link' ? ['app'] : [])].map(limpa));
     let frase: Bloco['ws'] = [];
     // cada frase parte-se em blocos equilibrados: de preferência numa vírgula ou antes de uma
     // palavra de ligação, nunca a seguir a um artigo nem no meio de «vitamin C»
@@ -45,6 +61,8 @@ const blocos = (B: BeatEdu[]): Bloco[] => {
     out[out.length - 1].fim = b.t1 + 0.35;
   });
   out.forEach((g, i) => { if (!g.fim) g.fim = out[i + 1].t; });
+  // nos artigos: «?!» do guião lê-se «?», e as legendas não levam ponto final (regra do Miguel)
+  if (artigo) out.forEach((g) => g.ws.forEach((w) => { w.p = w.p.replace(/[?!]*\?[?!]*$/, '?').replace(/\.+$/, ''); }));
   return out;
 };
 const Legenda: React.FC<{ g: Bloco; t: number }> = ({ g, t }) => (
@@ -65,10 +83,8 @@ const Legenda: React.FC<{ g: Bloco; t: number }> = ({ g, t }) => (
 
 export const Ilustra: React.FC<PropsEdu> = ({ plano, audio }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig(); const t = frame / fps;
-  const B = plano.beats; const gs = useMemo(() => blocos(B), [B]);
-  const cenas = CENAS[plano.endereco ?? ''] ?? [];
-  // sem uma cena por fala o vídeo sairia com buracos: falha, e o fluxo usa o estilo de reserva
-  if (cenas.length !== B.length) throw new Error(`cenas/${plano.endereco}.tsx tem ${cenas.length} cenas e o plano tem ${B.length} falas`);
+  const B = plano.beats; const gs = useMemo(() => blocos(B, 'artigo' in plano), [B, plano]);
+  const cenas = useMemo(() => cenasDe(plano), [plano]), artigo = 'artigo' in plano;
   // o corte cai a meio da pausa entre falas
   const ini = (i: number) => (i === 0 ? 0 : B[i].t0 - 0.38);
   let i = 0; B.forEach((_, k) => { if (t >= ini(k)) i = k; });
@@ -85,6 +101,8 @@ export const Ilustra: React.FC<PropsEdu> = ({ plano, audio }) => {
         {k < 1 && quadro(i - 1, `scale(${1 + 0.35 * k})`, 1)}
         {quadro(i, `scale(${0.86 + 0.14 * k})`, k)}
         <rect width={1080} height={760} fill="url(#escTopo)" />
+        {/* nos artigos, o tema do vídeo aparece logo no princípio */}
+        {artigo && plano.titulo && t < (B[1]?.t0 ?? 9) && <Etiqueta x={540} y={208} k={Math.min(mo(t, 0.05), cl(((B[1]?.t0 ?? 9) - t) * 5))} tam={46} cor="#E2578F">{plano.titulo.replace(/[?!]*\?[?!]*$/, '?')}</Etiqueta>}
       </svg>
       <div style={{ position: 'absolute', inset: 0, isolation: 'isolate' }}>{g && <Legenda g={g} t={t} />}</div>
       {audio && <Audio src={staticFile(audio)} />}
@@ -95,7 +113,7 @@ export const Ilustra: React.FC<PropsEdu> = ({ plano, audio }) => {
 /* ---------- a capa do Reel: o quadro do hook, já aberto, com a frase da capa em grande ----------
    A grelha do perfil corta a 3:4 (de y=240 a y=1680): a frase fica lá dentro. */
 export const CapaIlustra: React.FC<PropsEdu> = ({ plano }) => {
-  const B = plano.beats, C = (CENAS[plano.endereco ?? ''] ?? [])[0];
+  const B = plano.beats, C = cenasDe(plano)[0];
   const capa = plano.capa ?? { texto: plano.titulo };
   const dest = new Set((capa.destaque ?? '').split(/\s+/).map(limpa).filter(Boolean));
   const tam = capa.texto.length > 26 ? 122 : capa.texto.length > 18 ? 138 : 156;
