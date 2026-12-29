@@ -1,7 +1,7 @@
 # Vídeos da Verdejar
 
 Cada artigo novo do Caderno (verdejarapp.com/journal) ganha um vídeo vertical de 15–45 s,
-no mesmo estilo ilustrado dos educativos, com a voz feminina de sempre e legendas palavra a
+no mesmo estilo ilustrado dos educativos, com voz americana e legendas palavra a
 palavra, publicado como Reel no Instagram (desde dezembro de 2026, já não no Facebook).
 
 ```
@@ -13,8 +13,8 @@ tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →
 - **O guião** é escrito por uma tarefa agendada do Claude, que segue `docs/agente-de-videos.md`
   (as regras: hook, dois tons, sem «Verdejar», «Comment APP and I'll send you the link!»…). Para mudar o estilo dos
   guiões, muda-se esse manual.
-- **A voz** é o Kokoro (modelo aberto, Apache 2.0): `af_heart`, feminina, americana, a mesma
-  em todos os vídeos, com a pronúncia do misaki e uma masterização no fim.
+- **A voz** é o Kokoro (modelo aberto, Apache 2.0): americano, com duas vozes: `af_heart`, feminina,
+  nos educativos e na planta que fala, e um homem jovem (`am_puck` + `am_fenrir`) no narrador dos artigos, com a pronúncia do misaki e uma masterização no fim.
   Corre no runner; não há serviço pago nem chave.
 - **Os efeitos sonoros** (`assets/sons/`, todos CC0) entram sozinhos em todos os vídeos, pelos
   tempos da voz (`scripts/audio.mjs`); poucos, no máximo um a cada 5 s em média;

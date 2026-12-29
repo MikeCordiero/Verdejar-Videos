@@ -2,8 +2,8 @@
 
 Uso: python -I scripts/voz.py plano.json saida_dir
 
-A voz é a mesma em todos os vídeos (decisão do Miguel, dezembro de 2026): Kokoro `af_heart`,
-feminina, americana, suave e natural. Ritmo calmo e igual do princípio ao fim, a entoação é a do
+As vozes (decisão do Miguel, dezembro de 2026), do Kokoro e americanas: `af_heart`, feminina e suave, nos
+educativos e na planta que fala; um homem jovem (`am_puck` + `am_fenrir`) no narrador dos artigos. Ritmo calmo e igual do princípio ao fim, a entoação é a do
 modelo (não se mexe no tom), a pronúncia vem do misaki e no fim há uma masterização de voz.
 Cada fala é gerada à parte, para se saber exatamente onde começa e acaba; as palavras são
 distribuídas dentro da fala pelos sons que têm (o Kokoro não dá tempos por palavra).
@@ -26,7 +26,8 @@ plano = json.load(open(plano_path, encoding="utf-8"))
 kdir = os.environ.get("KOKORO_DIR", "kokoro")
 k = Kokoro(os.path.join(kdir, "kokoro.onnx"), os.path.join(kdir, "voices.bin"))
 # O plano pode pedir outra voz em "voz": um nome do Kokoro ou uma mistura ({"af_heart": 0.7, …}).
-pv = plano.get("voz") or "af_heart"
+NARRADOR = "artigo" in plano and plano.get("estilo") != "cartoon"
+pv = plano.get("voz") or ({"am_puck": 0.5, "am_fenrir": 0.5} if NARRADOR else "af_heart")
 pv = pv if isinstance(pv, dict) else {pv: 1.0}
 voz = sum(k.get_voice_style(n) * w for n, w in pv.items())
 BRIT = all(n.startswith("b") for n in pv)
@@ -39,7 +40,7 @@ try:
 except Exception as erro:  # sem o misaki o vídeo sai à mesma, com a pronúncia do espeak
     print(f"::warning::misaki indisponível ({erro}); uso o espeak", file=sys.stderr)
 
-velocidade = float(os.environ.get("VELOCIDADE") or 0.96)
+velocidade = float(os.environ.get("VELOCIDADE") or (1.02 if NARRADOR else 0.96))
 
 # "pronuncia" do plano: «SIK-luh-men» (sílabas; a forte em maiúsculas). Dada assim ao modelo, a
 # sílaba em maiúsculas saía soletrada («ésse-ai-quei»); aqui passa a escrita fonética.

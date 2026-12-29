@@ -45,7 +45,7 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 
 - **O hook é o mais importante.** Os 2 primeiros segundos decidem se a pessoa fica: é aí que
   se perde a maior parte de quem vê. Segue a secção «O hook», abaixo, à letra.
-- **O hook e a fala seguinte são os que mais prendem** (a voz é sempre a mesma, calma e natural: a energia vem do texto): o hook acaba em `?` ou `!`, e a segunda fala entra logo no assunto, numa frase normal, sem interjeição.
+- **O hook e a fala seguinte são os que mais prendem** (as vozes são calmas e naturais: a energia vem do texto): o hook acaba em `?` ou `!`, e a segunda fala entra logo no assunto, numa frase normal, sem interjeição.
 - **Proibido «Relax!», «Don't panic!», «Calm down» e parecidos** (o Miguel detesta; o validador recusa), nos dois vídeos.
 - **Frases como as dos educativos: completas e com fluidez**, a maioria entre 8 e 16 palavras, ligadas com «and», «so», «because»,
   «but». Nada de frases de uma ou duas palavras («One.», «Two.», «Too much water.»): soam aos solavancos e a voz fica mais aguda
@@ -62,7 +62,8 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
     na planta) e para um **exemplo prático** de casa. Um artigo simples dá um vídeo mais curto;
     um com mais para explicar, mais longo.
   - **O cartoon (a planta fala) é normalmente o curto e rápido.**
-  A voz (a mesma em todos os vídeos: feminina, americana, suave) fala com calma, com pausas entre falas; uma ideia por fala, dita numa frase inteira.
+  As vozes são americanas e escolhidas sozinhas (não ponhas `voz` no plano): no narrador, um homem jovem; na planta que fala,
+  a feminina dos educativos. Falam com calma, com pausas entre falas; uma ideia por fala, dita numa frase inteira.
 - **Inglês simples**, tom calmo e acolhedor. Sem superlativos («the best»), sem urgência
   («Download now»).
 - **Nunca dizer «Verdejar»** nem mostrar endereços. O fecho é sempre: uma fala com a cena
