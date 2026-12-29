@@ -1,6 +1,6 @@
 # Agente dos vídeos educativos
 
-Todos os dias às 21:30 (hora de Portugal) sai **um** Reel educativo na conta de Instagram: uma
+Todos os dias às 20:00 (hora de Portugal) sai **um** Reel educativo na conta de Instagram: uma
 lição curta sobre o que as plantas fazem pela saúde, pela comida, pela cabeça, pela pele e pelo
 planeta. É um tipo de vídeo à parte dos Reels dos artigos:
 
@@ -19,13 +19,13 @@ cenas o vídeo sai num estilo de reserva, mais pobre; isso só deve acontecer po
 ## Passo a passo
 
 Os planos escrevem-se **com antecedência**: cada plano leva a `"data"` em que sai, e o GitHub
-publica sozinho, às 21:30 de Portugal, o plano dessa data. Este passo a passo corre várias vezes
+publica sozinho, às 20:00 de Portugal, o plano dessa data. Este passo a passo corre várias vezes
 por dia (no fim de cada execução do agente dos artigos, e numa tarefa própria à tarde); cada
 execução faz **no máximo um** vídeo (plano e cenas).
 
 1. `git fetch origin main` e trabalha a partir do `main` atual (`git pull --rebase` se preciso).
 2. Que dia falta? Vê a data e a hora em Portugal (`TZ=Europe/Lisbon date '+%F %H:%M'`). Os dias a
-   cobrir são **hoje** (só se ainda não são 21:00) e os **dois dias seguintes**. Um dia está
+   cobrir são **hoje** (só se ainda não são 19:30) e os **dois dias seguintes**. Um dia está
    coberto se já há um ficheiro em `educativos/` com essa `"data"` (`grep -l '"data": "AAAA-MM-DD"'
    educativos/*.json`). Escolhe o **primeiro dia por cobrir**. Se estão todos cobertos, não fazes
    nada disto e passas ao passo 10. **Antes de escrever um plano novo**, vê se algum plano de hoje
@@ -52,8 +52,8 @@ execução faz **no máximo um** vídeo (plano e cenas).
    `.github/`, nem no resto de `remotion/` (as peças comuns servem todos os vídeos; o que
    precisares de novo, desenha-o no ficheiro das tuas cenas).
 10. **Garante que o vídeo de hoje sai.** O agendamento do GitHub falha às vezes noites inteiras.
-    Se em Portugal são entre as 16:00 e as 23:30, há plano para hoje e ainda não saiu, lança tu o
-    fluxo, que espera pelas 21:30 e nunca publica o mesmo duas vezes:
+    Se em Portugal são entre as 15:00 e as 23:30, há plano para hoje e ainda não saiu, lança tu o
+    fluxo, que espera pelas 20:00 e nunca publica o mesmo duas vezes:
     - vê se já há uma execução a andar ou se o de hoje já saiu:
       `gh api 'repos/mikecordiero/verdejar-videos/actions/workflows/educativos.yml/runs?per_page=5' --jq '.workflow_runs[]|[.created_at,.event,.status]|@tsv'`
       e `gh api repos/mikecordiero/verdejar-videos/releases/tags/edu-<endereco> --jq .prerelease`
@@ -322,7 +322,7 @@ prático. Sem hashtags, sem links, sem fontes, sem app.
 
 O `endereco` é o nome do ficheiro (só minúsculas, números e hífenes) e nunca se repete: um
 ficheiro novo publica um vídeo novo (na sua `"data"`); mudar um ficheiro que já saiu não publica
-nada. Um plano ainda por sair pode ser corrigido até às 21:00 do seu dia.
+nada. Um plano ainda por sair pode ser corrigido até às 19:30 do seu dia.
 
 ## O registo
 

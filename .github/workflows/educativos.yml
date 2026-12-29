@@ -2,7 +2,7 @@
 #
 # Os planos (educativos/<endereco>.json) são escritos com antecedência pelos agentes (ver
 # docs/agente-educativo.md); cada um tem a "data" em que sai. Um push só valida os planos novos.
-# Todos os dias às 21:30 de Portugal este fluxo pega no plano dessa data (scripts/escolher-educativo.mjs) (ou, se um dia falhou, no
+# Todos os dias às 20:00 de Portugal este fluxo pega no plano dessa data (scripts/escolher-educativo.mjs) (ou, se um dia falhou, no
 # mais antigo por publicar), gera a voz, renderiza o MP4, põe-no numa release «edu-<endereco>» e
 # publica o Reel no Instagram com a legenda do plano (sem app nem hashtags). Um por execução.
 #
@@ -15,17 +15,18 @@ on:
     paths: ['educativos/*.json']
   schedule:
     # Vários disparos ao fim da tarde (UTC), porque o GitHub atrasa ou salta agendamentos: o
-    # primeiro que chega faz o vídeo e espera pelas 21:30 de Portugal para o publicar; os
+    # primeiro que chega faz o vídeo e espera pelas 20:00 de Portugal para o publicar; os
     # seguintes veem que já saiu e não fazem nada.
-    # Começa cedo (o GitHub chegou a atrasar 4 a 6 horas) e o vídeo fica à espera das 21:30.
-    - cron: '7 16 * * *'
-    - cron: '37 16 * * *'
+    # Começa cedo (o GitHub chegou a atrasar 4 a 6 horas) e o vídeo fica à espera das 20:00.
+    - cron: '7 15 * * *'
+    - cron: '37 15 * * *'
+    - cron: '23 16 * * *'
     - cron: '23 17 * * *'
     - cron: '23 18 * * *'
+    - cron: '53 18 * * *'
     - cron: '23 19 * * *'
     - cron: '53 19 * * *'
     - cron: '23 20 * * *'
-    - cron: '53 20 * * *'
     - cron: '23 21 * * *'
   workflow_dispatch:
     inputs:
@@ -35,7 +36,7 @@ on:
         default: ''
         type: string
       esperar:
-        description: 'Esperar pelas 21:30 de Portugal para publicar'
+        description: 'Esperar pelas 20:00 de Portugal para publicar'
         required: false
         default: false
         type: boolean
@@ -174,10 +175,10 @@ jobs:
               --notes "Feito; a publicar no Instagram." --target "$alvo"
             echo "### $e" >> "$GITHUB_STEP_SUMMARY"
             echo "[Ver o vídeo](https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4)" >> "$GITHUB_STEP_SUMMARY"
-            # Agendado: o vídeo está pronto; espera pelas 21:30 de Portugal para o publicar.
+            # Agendado: o vídeo está pronto; espera pelas 20:00 de Portugal para o publicar.
             if [ "${GITHUB_EVENT_NAME}" = schedule ] || [ "${ESPERAR:-}" = true ]; then
-              falta=$(( $(TZ=Europe/Lisbon date -d '21:30' +%s) - $(date +%s) ))
-              if [ "$falta" -gt 0 ]; then echo "À espera das 21:30 ($((falta / 60)) min)"; sleep "$falta"; fi
+              falta=$(( $(TZ=Europe/Lisbon date -d '20:00' +%s) - $(date +%s) ))
+              if [ "$falta" -gt 0 ]; then echo "À espera das 20:00 ($((falta / 60)) min)"; sleep "$falta"; fi
             fi
             if VIDEO_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e.mp4" \
                 COVER_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/edu-$e/$e-capa.jpg" \
