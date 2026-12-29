@@ -1,0 +1,40 @@
+{
+  "artigo": {"endereco": "why-does-a-poinsettia-turn-red", "titulo": "Why does a poinsettia turn red?", "planta": "Poinsettia"},
+  "modelo": "erros",
+  "padrao": "segredo",
+  "titulo": "Poinsettia won't turn red?",
+  "capa": {"texto": "Your lamp keeps it GREEN", "destaque": "GREEN"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "flor", "vaso": "creme", "corFlor": "vermelho", "bracteas": true},
+  "legenda": "A poinsettia turns red because of long nights, not cold weather. And those red petals? They're leaves. The real flowers are the tiny yellow buds in the middle.",
+  "beats": [
+    {"texto": "Your poinsettia stays green for one sneaky reason!", "cena": "pouca-luz", "enfase": ["green", "sneaky"], "choque": true},
+    {"texto": "Relax! It isn't sick. It's waiting for a signal.", "cena": "calma", "enfase": ["signal."]},
+    {"texto": "First, a surprise. Those red petals are actually leaves.", "cena": "feliz", "enfase": ["leaves."]},
+    {"texto": "The real flowers are the tiny yellow buds in the middle.", "cena": "feliz", "lugar": "janela", "enfase": ["tiny"]},
+    {"texto": "So what turns the leaves red? Not the cold.", "cena": "frio", "enfase": ["Not"]},
+    {"texto": "It's the long nights. Your plant counts the hours of darkness.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["counts", "darkness."]},
+    {"texto": "After many long nights, the green fades and the red takes over.", "cena": "feliz", "enfase": ["red"]},
+    {"texto": "And the sneaky reason? Your lamp!", "cena": "triste", "lugar": "sala", "enfase": ["lamp!"], "choque": true},
+    {"texto": "Light in the middle of the night, and the count starts again.", "cena": "pouca-luz", "enfase": ["again."]},
+    {"texto": "Already red? Then it just needs a bright window, away from the heater.", "cena": "calma", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "Want it red next year? From early October, keep its nights dark.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["dark."]},
+    {"texto": "Every plant follows the seasons. There's an app that helps you keep up.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Poinsettia: why so green?",
+    "capa": {"texto": "Turn OFF that lamp", "destaque": "OFF"},
+    "beats": [
+      {"texto": "Turn off that lamp or I'll never blush again!", "cena": "pouca-luz", "enfase": ["lamp", "never"], "choque": true},
+      {"texto": "Relax! I'm not sick. I'm just counting.", "cena": "calma", "enfase": ["counting."], "etiqueta": "Green, not sick"},
+      {"texto": "I count the hours of darkness. Long nights turn me red.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["darkness."], "etiqueta": "Long nights = red", "carimbo": "Night counter"},
+      {"texto": "You switch on a light, and I have to start again!", "cena": "triste", "lugar": "sala", "enfase": ["again!"], "etiqueta": "Light resets it", "carimbo": "Back to zero!"},
+      {"texto": "Oh, and my red petals? They're leaves. My flowers are the tiny yellow bits.", "cena": "feliz", "lugar": "janela", "secao": "My other secret", "enfase": ["leaves."], "etiqueta": "Leaves, not petals"},
+      {"texto": "So from early October, give me properly dark nights.", "cena": "pouca-luz", "lugar": "quarto", "secao": "The fix", "enfase": ["dark"], "etiqueta": "No lamps at night", "carimbo": "Red again!"},
+      {"texto": "I change with the seasons. There's an app that helps you keep up.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
