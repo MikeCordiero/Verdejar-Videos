@@ -2,14 +2,14 @@
 
 Uso: python -I scripts/voz.py plano.json saida_dir
 
-A voz é sempre a mesma (decisão do Miguel): Kokoro, 70% af_heart + 30% af_bella,
-inglês americano. Cada fala é gerada à parte, para se saber exatamente onde começa e
-acaba; as palavras são distribuídas dentro da fala pelo comprimento (o Kokoro não dá
-tempos por palavra). Escreve voz.wav e tempos.json.
+A voz é a mesma em todos os vídeos (decisão do Miguel, dezembro de 2026): Kokoro `af_heart`,
+feminina, americana, suave e natural. Ritmo calmo e igual do princípio ao fim, a entoação é a do
+modelo (não se mexe no tom), a pronúncia vem do misaki e no fim há uma masterização de voz.
+Cada fala é gerada à parte, para se saber exatamente onde começa e acaba; as palavras são
+distribuídas dentro da fala pelos sons que têm (o Kokoro não dá tempos por palavra).
+Escreve voz.wav e tempos.json.
 """
-import json, os, re, subprocess, sys, tempfile
-import parselmouth
-from parselmouth.praat import call
+import json, os, re, subprocess, sys
 import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
@@ -25,103 +25,74 @@ os.makedirs(saida, exist_ok=True)
 plano = json.load(open(plano_path, encoding="utf-8"))
 kdir = os.environ.get("KOKORO_DIR", "kokoro")
 k = Kokoro(os.path.join(kdir, "kokoro.onnx"), os.path.join(kdir, "voices.bin"))
-heart, bella = k.get_voice_style("af_heart"), k.get_voice_style("af_bella")
-voz = heart * 0.7 + bella * 0.3
-# Mais expressão no hook e na fala seguinte (o Miguel): a mesma voz, com mais af_bella (mais viva),
-# o hook um pouco mais rápido e agudo, a resposta calma um pouco mais lenta e quente.
-EXPRESSAO = {0: (heart * 0.4 + bella * 0.6, 1.04, 1.0), 1: (heart * 0.5 + bella * 0.5, 0.97, 1.0)}
-# Estilo explicativo (educativos): o plano pode pedir outra voz em "voz" — um nome do Kokoro
-# («bm_george») ou uma mistura ({"bm_george": 0.7, "bm_lewis": 0.3}). Sem "voz", fica a de sempre.
-if plano.get("voz"):
-    pv = plano["voz"] if isinstance(plano["voz"], dict) else {plano["voz"]: 1.0}
-    voz = sum(k.get_voice_style(n) * w for n, w in pv.items())
-    EXPRESSAO = {0: (voz, 1.03, 1.0), 1: (voz, 0.98, 1.0)}
-LINGUA = "en-gb" if all(n.startswith("b") for n in (plano.get("voz") if isinstance(plano.get("voz"), dict) else {plano.get("voz") or "a": 1})) else "en-us"
-# Educativos: voz «limpa». A pronúncia vem do misaki (a escrita fonética com que o Kokoro foi
-# treinado: soa bem mais natural do que a do espeak), não se mexe no tom (a entoação é a do
-# modelo) e no fim há uma masterização de voz (ver «masterizar»). Os Reels dos artigos não mudam.
-LIMPA = plano.get("tipo") == "educativo"
+# O plano pode pedir outra voz em "voz": um nome do Kokoro ou uma mistura ({"af_heart": 0.7, …}).
+pv = plano.get("voz") or "af_heart"
+pv = pv if isinstance(pv, dict) else {pv: 1.0}
+voz = sum(k.get_voice_style(n) * w for n, w in pv.items())
+BRIT = all(n.startswith("b") for n in pv)
+LINGUA = "en-gb" if BRIT else "en-us"
+# A escrita fonética do misaki é a do treino do Kokoro: soa bem mais natural do que a do espeak.
 g2p = None
-if LIMPA:
-    EXPRESSAO = {}  # ritmo calmo e igual do princípio ao fim (o Miguel: «smooth e normal»)
-    try:
-        from misaki import en, espeak
-        brit = LINGUA == "en-gb"
-        g2p = en.G2P(trf=False, british=brit, fallback=espeak.EspeakFallback(british=brit))
-    except Exception as erro:  # sem o misaki o vídeo sai à mesma, com a pronúncia do espeak
-        print(f"::warning::misaki indisponível ({erro}); uso o espeak", file=sys.stderr)
+try:
+    from misaki import en, espeak
+    g2p = en.G2P(trf=False, british=BRIT, fallback=espeak.EspeakFallback(british=BRIT))
+except Exception as erro:  # sem o misaki o vídeo sai à mesma, com a pronúncia do espeak
+    print(f"::warning::misaki indisponível ({erro}); uso o espeak", file=sys.stderr)
 
-velocidade = float(os.environ.get("VELOCIDADE") or (0.96 if LIMPA else 1.0))
+velocidade = float(os.environ.get("VELOCIDADE") or 0.96)
+
+# "pronuncia" do plano: «SIK-luh-men» (sílabas; a forte em maiúsculas). Dada assim ao modelo, a
+# sílaba em maiúsculas saía soletrada («ésse-ai-quei»); aqui passa a escrita fonética.
+VOGAIS = [("air", "ɛɹ"), ("eer", "ɪɹ"), ("oor", "ʊɹ"), ("yoo", "ju"), ("igh", "I"), ("eye", "I"), ("ar", "ɑɹ"), ("or", "ɔɹ"), ("er", "əɹ"),
+          ("ur", "əɹ"), ("ee", "i"), ("ie", "I"), ("ay", "A"), ("oh", "O"), ("oe", "O"), ("oo", "u"), ("uh", "ə"), ("ih", "ɪ"), ("eh", "ɛ"),
+          ("ah", "ɑ"), ("aw", "ɔ"), ("ow", "W"), ("oy", "Y"), ("a", "æ"), ("e", "ɛ"), ("i", "ɪ"), ("o", "ɑ"), ("u", "ə"), ("y", "I")]
+CONSOANTES = [("tch", "ʧ"), ("sh", "ʃ"), ("ch", "ʧ"), ("th", "θ"), ("zh", "ʒ"), ("ng", "ŋ"), ("nk", "ŋk"), ("ph", "f"), ("ck", "k"), ("j", "ʤ"),
+              ("r", "ɹ"), ("g", "ɡ"), ("c", "k"), ("x", "ks"), ("y", "j"), ("q", "k")] + [(c, c) for c in "bdfhklmnpstvwz"]
+
+def silabas(grafia):
+    """«SIK-luh-men» → «sˈɪkləmɛn»; None se não se conseguir ler (usa-se a grafia em minúsculas)."""
+    out, sil = [], [x for x in re.split(r"[-\s]+", grafia.strip()) if x]
+    forte = next((i for i, x in enumerate(sil) if x.isupper()), 0)
+    for i, x in enumerate(sil):
+        x, f, vogal = x.lower(), "", False
+        while x:
+            tab = CONSOANTES if vogal else ([c for c in CONSOANTES if not (c[0] == "y" and len(x) == 1)] + VOGAIS)
+            if not vogal and x.startswith("yoo"):
+                tab = VOGAIS
+            a, b = next(((a, b) for a, b in tab if x.startswith(a)), (None, None))
+            if a is None:
+                return None
+            if not vogal and (a, b) in VOGAIS:
+                vogal = True
+                if a == "o" and x == "o":
+                    b = "O"                                    # «SAY-go»
+                if i == forte:
+                    b = "ˈ" + b.replace("əɹ", "ɜɹ").replace("ə", "ʌ")
+            f += b
+            x = x[len(a):]
+        if not vogal:
+            return None
+        out.append(f)
+    return "".join(out) or None
 
 def pronunciar(txt):
     txt = re.sub(r"\bAPP\b", "app", txt)  # em maiúsculas só na legenda; a voz diz a palavra, não as letras
+    txt = re.sub(r"[?!]*\?[?!]*", "?", txt)  # "?!" do guião: para a voz é uma pergunta normal
     # Nomes que o modelo lê mal entram aqui (o que se ouve: o que se escreve para a voz).
     for a, b in (plano.get("pronuncia") or {}).items():
-        txt = re.sub(rf"\b{re.escape(a)}\b", b, txt, flags=re.I)
+        fon = silabas(b) if g2p else None
+        txt = re.sub(rf"\b{re.escape(a)}\b", lambda _: f"[{a}](/{fon}/)" if fon else b.lower(), txt, flags=re.I)
     return txt
 
 partes, t = [np.zeros(int(0.12 * SR), np.float32)], 0.12
-def afinar(s, f):
-    # sobe o tom sem mudar a duração (ffmpeg: asetrate + atempo)
-    with tempfile.TemporaryDirectory() as d:
-        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
-        sf.write(a, s, SR)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a, "-af", f"asetrate={int(SR * f)},aresample={SR},atempo={1 / f:.5f}", b], check=True)
-        return sf.read(b, dtype="float32")[0]
-
-def entoar(s, fim, expressivo):
-    """Desenha a melodia da frase (o Kokoro, sozinho, quase não sobe nas perguntas).
-
-    Praat (overlap-add, a mesma técnica dos laboratórios de fonética): muda só o tom, não a voz
-    nem a duração. Pergunta: sobe bem no fim. Exclamação: mais variação e um pouco mais aguda.
-    Afirmação: desce no fim. Hook e resposta: mais amplitude de tom (mais expressão).
-    """
-    snd = parselmouth.Sound(s.astype(np.float64), SR)
-    dur = snd.get_total_duration()
-    if dur < 0.25:
-        return s
-    manip = call(snd, "To Manipulation", 0.01, 75, 450)
-    pt = call(manip, "Extract pitch tier")
-    n = call(pt, "Get number of points")
-    if n < 3:
-        return s
-    pts = [(call(pt, "Get time from index", i), call(pt, "Get value at index", i)) for i in range(1, n + 1)]
-    med = float(np.median([f for _, f in pts]))
-    amp = 1.7 if expressivo else (1.35 if fim == "!" else 1.1)
-    novos = []
-    for t, f in pts:
-        u = t / dur
-        g = med * (f / med) ** amp
-        if fim == "?":
-            if u > 0.5:                                         # puxa o fim para cima (~6 meios-tons
-                w = ((u - 0.5) / 0.5) ** 1.1                    # acima da média), mesmo que o modelo desça
-                g = g * (1 - w) + med * 1.5 * w
-        elif fim == "!":
-            g *= 1.05
-            if u > 0.82:
-                g *= 1 - 0.07 * (u - 0.82) / 0.18
-        else:
-            if u > 0.65:                                        # desce: soa a resposta, a ponto final
-                w = (u - 0.65) / 0.35
-                g = g * (1 - w) + med * 0.84 * w
-        novos.append((t, max(70.0, min(520.0, g))))
-    call(pt, "Remove points between", 0, dur)
-    for t, f in novos:
-        call(pt, "Add point", t, f)
-    call([pt, manip], "Replace pitch tier")
-    out = call(manip, "Get resynthesis (overlap-add)")
-    return out.values[0].astype(np.float32)
-
-def narrar(txt, vel, estilo=None, tom=1.0):
+def narrar(txt, vel):
     dito, fonemas = pronunciar(txt), False
     if g2p:
         fon = g2p(dito)[0]
         if fon and "❓" not in fon:
             dito, fonemas = fon, True
-    s, _ = k.create(dito, voice=voz if estilo is None else estilo, speed=vel, lang=LINGUA, is_phonemes=fonemas)
+    s, _ = k.create(dito, voice=voz, speed=vel, lang=LINGUA, is_phonemes=fonemas)
     s = s.astype(np.float32)
-    if tom != 1.0:
-        s = afinar(s, tom)
     nz = np.where(np.abs(s) > 0.01)[0]   # aparar o silêncio das pontas
     return s[max(0, nz[0] - 240): nz[-1] + 480] if len(nz) else s
 
@@ -134,17 +105,13 @@ def pesos(ws):
     return [max(2, len(re.sub(r"[^A-Za-z0-9]", "", w))) + 1.5 for w in ws]
 
 for i, b in enumerate(plano["beats"]):
-    estilo, vmul, tom = EXPRESSAO.get(i, (None, 1.0, 1.0))
-    vel = velocidade * vmul * float(b.get("velocidade", 1.0))
+    vel = velocidade * float(b.get("velocidade", 1.0))
     # Cada frase da fala é narrada à parte, com uma pausa curta entre elas: dá o ritmo calmo
     # e sabe-se onde começa cada frase (as palavras ficam mais certas com a voz).
     frases = [f for f in re.split(r"(?<=[.!?])\s+", b["texto"].strip()) if f]
     b["t0"], b["palavras"] = round(t, 3), []
     for j, fr in enumerate(frases):
-        s = narrar(fr, vel, estilo, tom)
-        fim = "?" if "?" in fr[-3:] else ("!" if fr.endswith("!") else ".")
-        if not LIMPA:
-            s = entoar(s, fim, expressivo=i in (0, 1))
+        s = narrar(fr, vel)
         dur = len(s) / SR
         ws = fr.split(); ps = pesos(ws); tot, acc = sum(ps), 0.0
         for w, p in zip(ws, ps):
@@ -178,8 +145,7 @@ def masterizar(f):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-af", f"{cadeia},{ln}:{medido}", "-ar", "48000", "-ac", "1", f + ".m.wav"], check=True)
     os.replace(f + ".m.wav", f)
 
-if LIMPA:
-    masterizar(destino)
+masterizar(destino)
 plano["duracao"] = round(len(a) / SR, 2)
 json.dump(plano, open(os.path.join(saida, "tempos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"voz: {plano['duracao']} s, {len(plano['beats'])} falas")

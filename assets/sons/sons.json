@@ -1,0 +1,317 @@
+{
+ "passagem-1": {
+  "para": "mudança de cena",
+  "ganho": -9,
+  "sinc": 0.229,
+  "dura": 0.54,
+  "origem": "SFX Kit by Wyzowl: whoosh-medium-soft"
+ },
+ "passagem-2": {
+  "para": "mudança de cena",
+  "ganho": -9,
+  "sinc": 0,
+  "dura": 0.29,
+  "origem": "SFX Kit by Wyzowl: swipe-medium-soft"
+ },
+ "passagem-3": {
+  "para": "mudança de cena",
+  "ganho": -9,
+  "sinc": 0.099,
+  "dura": 0.25,
+  "origem": "SFX Kit by Wyzowl: whoosh-fast-soft"
+ },
+ "impacto": {
+  "para": "a palavra forte do hook",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 0.3,
+  "origem": "SFX Kit by Wyzowl: impact-heavy-firm"
+ },
+ "suspense": {
+  "para": "antes de uma revelação (acaba na palavra)",
+  "ganho": -6,
+  "sinc": 0.982,
+  "dura": 1.19,
+  "origem": "SFX Kit by Wyzowl: riser-1s-soft"
+ },
+ "pop-1": {
+  "para": "aparece uma coisa",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.06,
+  "origem": "SFX Kit by Wyzowl: pop-medium-in"
+ },
+ "pop-2": {
+  "para": "aparece uma coisa",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.13,
+  "origem": "SFX Kit by Wyzowl: pop-medium-bubble"
+ },
+ "pop-3": {
+  "para": "aparece uma coisa maior",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.21,
+  "origem": "SFX Kit by Wyzowl: pop-large-bubble"
+ },
+ "nota-1": {
+  "para": "primeiro de uma lista",
+  "ganho": -7,
+  "sinc": 0,
+  "dura": 0.51,
+  "origem": "SFX Kit by Wyzowl: tone-step-1"
+ },
+ "nota-2": {
+  "para": "segundo",
+  "ganho": -7,
+  "sinc": 0,
+  "dura": 0.45,
+  "origem": "SFX Kit by Wyzowl: tone-step-2"
+ },
+ "nota-3": {
+  "para": "terceiro",
+  "ganho": -7,
+  "sinc": 0,
+  "dura": 0.4,
+  "origem": "SFX Kit by Wyzowl: tone-step-3"
+ },
+ "nota-4": {
+  "para": "quarto",
+  "ganho": -7,
+  "sinc": 0,
+  "dura": 0.37,
+  "origem": "SFX Kit by Wyzowl: tone-step-4"
+ },
+ "brilho": {
+  "para": "sol, luz, magia",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.48,
+  "origem": "SFX Kit by Wyzowl: shimmer-short-soft"
+ },
+ "certo": {
+  "para": "boa notícia, o gesto certo",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.53,
+  "origem": "SFX Kit by Wyzowl: notification-success-soft"
+ },
+ "errado": {
+  "para": "erro, perigo, mito",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.32,
+  "origem": "SFX Kit by Wyzowl: notification-failure-pluck"
+ },
+ "ding": {
+  "para": "uma ideia, um número",
+  "ganho": -7,
+  "sinc": 0,
+  "dura": 1.06,
+  "origem": "SFX Kit by Wyzowl: tone-ding-mid"
+ },
+ "murchar": {
+  "para": "planta a murchar, algo que falha",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.54,
+  "origem": "SFX Kit by Wyzowl: notification-failure-deflate"
+ },
+ "crescer": {
+  "para": "planta a crescer",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.69,
+  "origem": "SFX Kit by Wyzowl: transform-grow"
+ },
+ "toque": {
+  "para": "dedo no telemóvel",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.02,
+  "origem": "SFX Kit by Wyzowl: click-tap-medium"
+ },
+ "mensagem": {
+  "para": "chega uma mensagem",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.42,
+  "origem": "SFX Kit by Wyzowl: notification-message-in-soft"
+ },
+ "enviar": {
+  "para": "partilhar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.28,
+  "origem": "SFX Kit by Wyzowl: notification-message-out-soft"
+ },
+ "guardar": {
+  "para": "guardar o vídeo",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.13,
+  "origem": "SFX Kit by Wyzowl: click-snap-medium"
+ },
+ "seguir": {
+  "para": "seguir a conta",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.63,
+  "origem": "SFX Kit by Wyzowl: notification-success-sparkle"
+ },
+ "gota": {
+  "para": "gotas",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 1.42,
+  "origem": "SFX Kit by Wyzowl: props-drip"
+ },
+ "chape": {
+  "para": "água a mais",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.67,
+  "origem": "SFX Kit by Wyzowl: props-splash"
+ },
+ "agua": {
+  "para": "regar, deitar água, chá ou azeite",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: pour-2"
+ },
+ "bolhas": {
+  "para": "ferver, chá, sopa",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.6,
+  "origem": "game-sound-effects: bubbles-1"
+ },
+ "fritar": {
+  "para": "frigideira",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: frying_sizzle-1"
+ },
+ "tesoura": {
+  "para": "cortar, podar",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 0.19,
+  "origem": "SFX Kit by Wyzowl: props-scissors"
+ },
+ "folhas": {
+  "para": "folhas, ervas, salada",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.67,
+  "origem": "game-sound-effects: footstep_grass_001"
+ },
+ "terra": {
+  "para": "terra, vaso, raízes",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.74,
+  "origem": "game-sound-effects: dig-1"
+ },
+ "coracao": {
+  "para": "coração, sangue",
+  "ganho": -2,
+  "sinc": 0,
+  "dura": 0.97,
+  "origem": "game-sound-effects: heartbeat-1"
+ },
+ "vento": {
+  "para": "frio, corrente de ar, respirar",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1.55,
+  "origem": "game-sound-effects: wind-3"
+ },
+ "passaros": {
+  "para": "manhã, primavera, rua",
+  "ganho": -9,
+  "sinc": 0,
+  "dura": 2.2,
+  "origem": "game-sound-effects: bird-1"
+ },
+ "abelha": {
+  "para": "abelhas",
+  "ganho": -8,
+  "sinc": 0,
+  "dura": 1.4,
+  "origem": "game-sound-effects: bee-1"
+ },
+ "gato": {
+  "para": "gato",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.89,
+  "origem": "game-sound-effects: cat-1"
+ },
+ "gelo": {
+  "para": "gelo, frigorífico",
+  "ganho": -8,
+  "sinc": 0,
+  "dura": 0.51,
+  "origem": "SFX Kit by Wyzowl: shimmer-short-bright"
+ },
+ "vidro": {
+  "para": "copo, frasco, tampa",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.47,
+  "origem": "SFX Kit by Wyzowl: foley-glass-touch"
+ },
+ "pagina": {
+  "para": "calendário, livro",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.54,
+  "origem": "SFX Kit by Wyzowl: props-page-turn"
+ },
+ "relogio": {
+  "para": "minutos, esperar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.6,
+  "origem": "SFX Kit by Wyzowl: time-clock"
+ },
+ "interruptor": {
+  "para": "candeeiro, desligar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.1,
+  "origem": "SFX Kit by Wyzowl: mechanical-switch-heavy"
+ },
+ "cadeado": {
+  "para": "preso, fechado",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.29,
+  "origem": "SFX Kit by Wyzowl: mechanical-lock-light"
+ },
+ "moeda": {
+  "para": "dinheiro, poupar",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.68,
+  "origem": "SFX Kit by Wyzowl: money-coin-drop"
+ },
+ "lapis": {
+  "para": "escrever, lista",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.19,
+  "origem": "SFX Kit by Wyzowl: writing-pencil-write"
+ },
+ "foto": {
+  "para": "fotografia",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.11,
+  "origem": "SFX Kit by Wyzowl: mechanical-shutter-light"
+ }
+}

@@ -116,6 +116,17 @@ Miguel, o validador exige-a). O ritmo e o tratamento do som são automáticos. E
 simples e com pontuação normal: é ela que dá a entoação. Um nome que se leia mal corrige-se com
 `"pronuncia": {"Echeveria": "etch uh VEER ee uh"}`.
 
+## Os efeitos sonoros
+
+São automáticos: uma passagem suave entre cenas, um impacto na palavra forte do hook, o som do
+que se diz (água, tesoura, terra, coração…), um «pop» nas palavras em ênfase, uma nota por passo na `lista` e sons próprios no «save», «send» e «follow». Não tens de fazer nada, mas podes
+mandar no som de uma fala com `som`, quando o automático não serve ou a cena pede outro:
+
+- `"som": "tesoura"` toca no princípio da fala; `"som": {"som": "gota", "em": "water"}` toca quando
+  se diz essa palavra (tem de estar no texto); uma lista `[…]` põe vários; `[]` deixa a fala só com a voz.
+- Usa pouco (1 ou 2 por fala, só onde se vê acontecer) e só o que combina com a imagem.
+- Sons: `impacto` (a palavra forte do hook) · `suspense` (antes de uma revelação (acaba na palavra)) · `brilho` (sol, luz, magia) · `certo` (boa notícia, o gesto certo) · `errado` (erro, perigo, mito) · `ding` (uma ideia, um número) · `murchar` (planta a murchar, algo que falha) · `crescer` (planta a crescer) · `toque` (dedo no telemóvel) · `mensagem` (chega uma mensagem) · `enviar` (partilhar) · `guardar` (guardar o vídeo) · `seguir` (seguir a conta) · `gota` (gotas) · `chape` (água a mais) · `agua` (regar, deitar água, chá ou azeite) · `bolhas` (ferver, chá, sopa) · `fritar` (frigideira) · `tesoura` (cortar, podar) · `folhas` (folhas, ervas, salada) · `terra` (terra, vaso, raízes) · `coracao` (coração, sangue) · `vento` (frio, corrente de ar, respirar) · `passaros` (manhã, primavera, rua) · `abelha` (abelhas) · `gato` (gato) · `gelo` (gelo, frigorífico) · `vidro` (copo, frasco, tampa) · `pagina` (calendário, livro) · `relogio` (minutos, esperar) · `interruptor` (candeeiro, desligar) · `cadeado` (preso, fechado) · `moeda` (dinheiro, poupar) · `lapis` (escrever, lista) · `foto` (fotografia).
+
 ## O hook
 
 O hook é a primeira fala e é **o mais importante do vídeo**: os 2 primeiros segundos decidem se a

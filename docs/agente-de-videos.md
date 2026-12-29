@@ -43,7 +43,7 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 
 - **O hook é o mais importante.** Os 2 primeiros segundos decidem se a pessoa fica: é aí que
   se perde a maior parte de quem vê. Segue a secção «O hook», abaixo, à letra.
-- **O hook e a fala seguinte são os mais expressivos** (a voz dá-lhes mais energia sozinha): o hook acaba em `?` ou `!`, e a segunda fala começa por uma interjeição com `!` («Relax!», «Don't panic!», «Good news!»; nos tops pode ser «Number one!» ou «First up!»). A pontuação é o que dá a entoação à voz.
+- **O hook e a fala seguinte são os que mais prendem** (a voz é sempre a mesma, calma e natural: a energia vem do texto): o hook acaba em `?` ou `!`, e a segunda fala começa por uma interjeição com `!` («Relax!», «Don't panic!», «Good news!»; nos tops pode ser «Number one!» ou «First up!»). A pontuação é o que dá a entoação à voz.
 - **Dois tons, um a seguir ao outro.** Depois do hook, a segunda fala acalma e acolhe
   («Relax! It's probably just the watering»). O choque prende; a calma é a marca.
   (Nos tops não há choque a acalmar: o hook anuncia a lista e o vídeo segue direto.)
@@ -55,7 +55,7 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
     na planta) e para um **exemplo prático** de casa. Um artigo simples dá um vídeo mais curto;
     um com mais para explicar, mais longo.
   - **O cartoon (a planta fala) é normalmente o curto e rápido.**
-  A voz fala ao ritmo normal, com pausas grandes entre frases e entre falas; frases curtas, uma
+  A voz (a mesma em todos os vídeos: feminina, americana, suave) fala com calma, com pausas grandes entre frases e entre falas; frases curtas, uma
   ideia por fala.
 - **Inglês simples**, tom calmo e acolhedor. Sem superlativos («the best»), sem urgência
   («Download now»).
@@ -64,13 +64,24 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
   that tells you when»), e a última fala exatamente `"Comment APP and I'll send you the link!"` (com APP em maiúsculas) com a cena `link`.
 - **Sem números de rega** («every 7 days»): cada casa é diferente. O gesto certo é «check
   the soil first». Só factos que estejam no artigo; nada inventado.
-- **Perguntas escrevem-se com `?!`** no guião («Why is your plant dying?!», «Dry?!»): dá à voz a entoação de pergunta (sobe no fim) e mais energia; na legenda aparece só `?`. Afirmações e respostas acabam em `.` (a voz desce no fim, soa a resposta) e exclamações em `!`. Evita a mesma fala com pergunta e resposta sem as separar em frases.
+- **Perguntas escrevem-se com `?!`** no guião («Why is your plant dying?!», «Dry?!»): a voz lê uma pergunta normal; na legenda aparece só `?`. Afirmações e respostas acabam em `.` (a voz desce no fim, soa a resposta) e exclamações em `!`. Evita a mesma fala com pergunta e resposta sem as separar em frases.
 - **Pontuação**: escreve as falas com pontuação normal (ajuda a voz). As legendas tiram os
   pontos finais sozinhas; `?` e `!` ficam.
 - Palavras em `enfase` (no máximo 2 por fala) aparecem em manuscrito laranja; com
   `"choque": true` tremem — usa no hook e em momentos fortes, não em todas as falas.
 - Se um nome de planta for difícil de ler pela voz, acrescenta-o a `pronuncia`
-  (`{"Cyclamen": "SIK-luh-men"}`).
+  (`{"Cyclamen": "SIK-luh-men"}`): sílabas à inglesa separadas por hífen, a forte em maiúsculas.
+
+## Os efeitos sonoros
+
+São automáticos: uma passagem suave entre cenas, um impacto na palavra forte do hook, o som do
+que se diz (água, tesoura, terra, coração…), um «pop» nas palavras em ênfase e uma nota por cada item de um top. Não tens de fazer nada, mas podes
+mandar no som de uma fala com `som`, quando o automático não serve ou a cena pede outro:
+
+- `"som": "tesoura"` toca no princípio da fala; `"som": {"som": "gota", "em": "water"}` toca quando
+  se diz essa palavra (tem de estar no texto); uma lista `[…]` põe vários; `[]` deixa a fala só com a voz.
+- Usa pouco (1 ou 2 por fala, só onde se vê acontecer) e só o que combina com a imagem.
+- Sons: `impacto` (a palavra forte do hook) · `suspense` (antes de uma revelação (acaba na palavra)) · `brilho` (sol, luz, magia) · `certo` (boa notícia, o gesto certo) · `errado` (erro, perigo, mito) · `ding` (uma ideia, um número) · `murchar` (planta a murchar, algo que falha) · `crescer` (planta a crescer) · `toque` (dedo no telemóvel) · `mensagem` (chega uma mensagem) · `enviar` (partilhar) · `guardar` (guardar o vídeo) · `seguir` (seguir a conta) · `gota` (gotas) · `chape` (água a mais) · `agua` (regar, deitar água, chá ou azeite) · `bolhas` (ferver, chá, sopa) · `fritar` (frigideira) · `tesoura` (cortar, podar) · `folhas` (folhas, ervas, salada) · `terra` (terra, vaso, raízes) · `coracao` (coração, sangue) · `vento` (frio, corrente de ar, respirar) · `passaros` (manhã, primavera, rua) · `abelha` (abelhas) · `gato` (gato) · `gelo` (gelo, frigorífico) · `vidro` (copo, frasco, tampa) · `pagina` (calendário, livro) · `relogio` (minutos, esperar) · `interruptor` (candeeiro, desligar) · `cadeado` (preso, fechado) · `moeda` (dinheiro, poupar) · `lapis` (escrever, lista) · `foto` (fotografia).
 
 ## O hook
 

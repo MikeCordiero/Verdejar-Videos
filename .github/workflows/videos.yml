@@ -105,6 +105,8 @@ jobs:
           # O Remotion é só para o vídeo cartoon: se falhar, o de sempre segue na mesma.
           (cd remotion && npm ci && npx remotion browser ensure) || echo "::warning::Remotion não instalou; não há vídeo cartoon."
           pip install -r requirements.txt
+          # a pronúncia mais natural; se falhar, a voz sai à mesma (com a do espeak)
+          (pip install -r requirements-voz.txt && pip install --no-deps misaki==0.9.4) || echo "::warning::Sem o misaki"
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
 
       - if: steps.quais.outputs.enderecos != ''

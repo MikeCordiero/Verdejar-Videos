@@ -1,6 +1,7 @@
 // Confere um plano de vídeo educativo (educativos/<endereco>.json) antes de se fazer o vídeo.
 // Uso: node scripts/validar-educativo.mjs educativos/<endereco>.json [...]
 // As regras estão em docs/agente-educativo.md. Sai com 1 se algum plano tiver erros.
+import { validarSons } from './audio.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { basename } from 'node:path';
 
@@ -52,6 +53,7 @@ export function validar(p, ficheiro) {
     ok(palavras(B[0].texto).length <= 9, 'o hook tem no máximo 9 palavras');
     ok(/[?!]$/.test(B[0].texto.trim()), 'o hook acaba em ? ou !');
   }
+  validarSons(B).forEach((m) => ok(false, m));
   const ult = B[B.length - 1];
   if (ult) {
     ok(ult.cena === 'fim', 'a última fala tem a cena "fim"');

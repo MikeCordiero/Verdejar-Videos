@@ -3,6 +3,7 @@
 // Sai com 1 e diz porquê, se alguma regra falhar. Usado pelo agente (antes do commit) e pelo GitHub.
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
+import { validarSons } from './audio.mjs';
 
 export const CENAS = ['triste', 'calma', 'copo', 'afogar', 'secura', 'calendario', 'dedo', 'regar', 'pouca-luz', 'sol-forte', 'frio', 'ar-seco', 'feliz', 'item', 'app', 'link'];
 export const FORMAS = ['folhagem', 'flor', 'cato', 'espada', 'palmeira', 'arvore'];
@@ -55,6 +56,7 @@ export function validar(p, ficheiro = '', lim = process.env.PLANO_ANTIGO ? LIMIT
     if (b.cena === 'item') { ok(b.item && typeof b.item === 'object', `${onde}: a cena "item" precisa de "item"`); if (b.item) { cfg(b.item, `${onde}.item`); ok(typeof b.item.nome === 'string' && b.item.nome.length > 1 && b.item.nome.length <= 22, `${onde}.item.nome (até 22 caracteres) em falta`); } }
     if (b.cena !== 'link') palavras += (b.texto || '').split(/\s+/).filter(Boolean).length;
   });
+  e.push(...validarSons(beats));
   const ult = beats.at(-1), pen = beats.at(-2);
   ok(ult && ult.cena === 'link' && /^Comment APP and I'll send you the link!?$/.test((ult.texto || '').trim()), 'a última fala é exatamente "Comment APP and I\'ll send you the link!" (APP em maiúsculas) com a cena "link"');
   ok(pen && pen.cena === 'app' && /\bapp\b/i.test(pen.texto || ''), 'a penúltima fala tem a cena "app" e fala de uma app');

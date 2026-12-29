@@ -13,8 +13,11 @@ tarefa agendada do Claude  →  planos/<endereco>.json  →  GitHub Actions  →
 - **O guião** é escrito por uma tarefa agendada do Claude, que segue `docs/agente-de-videos.md`
   (as regras: hook, dois tons, sem «Verdejar», «Comment APP and I'll send you the link!»…). Para mudar o estilo dos
   guiões, muda-se esse manual.
-- **A voz** é o Kokoro (modelo aberto, Apache 2.0): 70% `af_heart` + 30% `af_bella`, inglês.
+- **A voz** é o Kokoro (modelo aberto, Apache 2.0): `af_heart`, feminina, americana, a mesma
+  em todos os vídeos, com a pronúncia do misaki e uma masterização no fim.
   Corre no runner; não há serviço pago nem chave.
+- **Os efeitos sonoros** (`assets/sons/`, todos CC0) entram sozinhos em todos os vídeos, pelos
+  tempos da voz (`scripts/audio.mjs`); uma fala pode escolher o seu com `som`.
 - **A música de fundo** são faixas da Meta Sound Collection em `assets/musica/` (ver o
   `LEIA-ME.md` de lá): uma por vídeo, baixinha e a baixar quando a voz fala. Sem faixas, só a voz.
 - **A animação** é `motor/modelo.html`: seis formas de planta, dezasseis cenas, três palcos.
