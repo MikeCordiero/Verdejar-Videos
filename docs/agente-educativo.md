@@ -111,6 +111,8 @@ Para segurar até ao fim:
   («I'm rosemary. Smell me before your exam!»). Fala na 1.ª pessoa em pelo menos metade das
   falas, e aparece desenhada como personagem, com a `Cara` do kit e a boca a mexer.
 
+**Proibido «Relax!», «Don't panic!» e parecidos** (o Miguel detesta; o validador recusa).
+
 **A voz é sempre a mesma: `"voz": "af_heart"`** (feminina, americana, suave e natural; decisão do
 Miguel, o validador exige-a). O ritmo e o tratamento do som são automáticos. Escreve em inglês
 simples e com pontuação normal: é ela que dá a entoação. Um nome que se leia mal corrige-se com

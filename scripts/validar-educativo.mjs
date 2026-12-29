@@ -51,6 +51,7 @@ export function validar(p, ficheiro) {
   ok(!/\b(stud(y|ies)|scientists?|researchers?|universit(y|ies)|journal|according to|published|experiment)\b/i.test(tudo), 'sem fontes: não se fala de estudos, cientistas, universidades nem experiências; diz-se o facto');
   if (B[0]) {
     ok(palavras(B[0].texto).length <= 9, 'o hook tem no máximo 9 palavras');
+    B.forEach((b, i) => ok(!/(^|[.!?,]\s+)(relax|don['’]?t panic|calm down|chill)\b/i.test(b.texto || ''), `fala ${i + 1}: nada de «Relax!», «Don't panic!» nem parecidos (o Miguel não gosta)`));
     ok(/[?!]$/.test(B[0].texto.trim()), 'o hook acaba em ? ou !');
   }
   validarSons(B).forEach((m) => ok(false, m));

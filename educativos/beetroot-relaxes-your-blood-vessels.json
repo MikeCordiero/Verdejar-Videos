@@ -21,7 +21,7 @@
     {"texto": "Making a salad? Grate me in raw, with a squeeze of lemon.", "cena": "exemplo", "local": "cozinha", "rotulo": "Quick lunch", "enfase": ["raw,"], "secao": "In real life"},
     {"texto": "Want me warm? Steam me. Boiling washes some of my nitrate into the water.", "cena": "exemplo", "local": "cozinha", "rotulo": "Warm dinner", "enfase": ["Steam"]},
     {"texto": "Antibacterial mouthwash kills my little helpers too. Keep it only if your dentist prescribed it.", "cena": "exemplo", "local": "banho", "rotulo": "Brushing your teeth", "enfase": ["helpers"]},
-    {"texto": "Pink pee the next morning? Relax, that's usually just my colour.", "cena": "exemplo", "local": "banho", "rotulo": "The next morning", "enfase": ["Pink"]},
+    {"texto": "Pink pee the next morning? That's usually just my colour.", "cena": "exemplo", "local": "banho", "rotulo": "The next morning", "enfase": ["Pink"]},
     {"texto": "So grate me raw, steam me gently, and look after your friendly bacteria.", "cena": "lista", "itens": ["Grate it raw", "Steam, don't boil", "Keep friendly bacteria"], "enfase": ["friendly"], "secao": "Try this"},
     {"texto": "Send this to someone who loves beetroot. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
   ]

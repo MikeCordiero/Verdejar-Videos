@@ -45,9 +45,14 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 
 - **O hook é o mais importante.** Os 2 primeiros segundos decidem se a pessoa fica: é aí que
   se perde a maior parte de quem vê. Segue a secção «O hook», abaixo, à letra.
-- **O hook e a fala seguinte são os que mais prendem** (a voz é sempre a mesma, calma e natural: a energia vem do texto): o hook acaba em `?` ou `!`, e a segunda fala começa por uma interjeição com `!` («Relax!», «Don't panic!», «Good news!»; nos tops pode ser «Number one!» ou «First up!»). A pontuação é o que dá a entoação à voz.
+- **O hook e a fala seguinte são os que mais prendem** (a voz é sempre a mesma, calma e natural: a energia vem do texto): o hook acaba em `?` ou `!`, e a segunda fala entra logo no assunto, numa frase normal, sem interjeição.
+- **Proibido «Relax!», «Don't panic!», «Calm down» e parecidos** (o Miguel detesta; o validador recusa), nos dois vídeos.
+- **Frases como as dos educativos: completas e com fluidez**, a maioria entre 8 e 16 palavras, ligadas com «and», «so», «because»,
+  «but». Nada de frases de uma ou duas palavras («One.», «Two.», «Too much water.»): soam aos solavancos e a voz fica mais aguda
+  e áspera, parece outra pessoa. Diz «The second is that the roots ran out of room», não «Two. No room.». Fora do hook,
+  da fala de partilha e da última, quase nada acaba em `!`. Lê `educativos/red-cabbage-microgreens-vitamin-c.json`: é esse o tom.
 - **Dois tons, um a seguir ao outro.** Depois do hook, a segunda fala acalma e acolhe
-  («Relax! It's probably just the watering»). O choque prende; a calma é a marca.
+  («It's probably just the watering, and that's easy to fix.»). O choque prende; a calma é a marca.
   (Nos tops não há choque a acalmar: o hook anuncia a lista e o vídeo segue direto.)
 - **O tamanho é o que o tema pede: não há um número fixo.** O validador só tem margens largas
   para travar o absurdo (o clássico entre 45 e 140 palavras faladas, sem contar a última, e 5 a
@@ -57,8 +62,7 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
     na planta) e para um **exemplo prático** de casa. Um artigo simples dá um vídeo mais curto;
     um com mais para explicar, mais longo.
   - **O cartoon (a planta fala) é normalmente o curto e rápido.**
-  A voz (a mesma em todos os vídeos: feminina, americana, suave) fala com calma, com pausas grandes entre frases e entre falas; frases curtas, uma
-  ideia por fala.
+  A voz (a mesma em todos os vídeos: feminina, americana, suave) fala com calma, com pausas entre falas; uma ideia por fala, dita numa frase inteira.
 - **Inglês simples**, tom calmo e acolhedor. Sem superlativos («the best»), sem urgência
   («Download now»).
 - **Nunca dizer «Verdejar»** nem mostrar endereços. O fecho é sempre: uma fala com a cena
@@ -206,7 +210,7 @@ do que se trata. Exemplos: «Drowning your monstera?», «3 snake plant mistakes
 **Segurar até ao fim** (depois do hook):
 
 - A segunda fala aprofunda a tensão com a mesma energia («Most people do it every
-  Sunday… and that's the problem!» ou, no tom calmo, «Relax! It's telling you something.»).
+  Sunday… and that's the problem!» ou, no tom calmo, «It's only telling you something, and it's easy to read.»).
 - Uma ideia e uma reação nova da planta por fala; a cena muda a cada 2 a 4 segundos.
 - Pontes que reabrem a curiosidade a meio: «But here's the thing…», «And the worst one?».
 - Guarda o melhor ou o mais surpreendente para o fim da lista.
@@ -321,8 +325,8 @@ the link!») e as mesmas cenas e lugares, mas:
   `titulo` (o tema do vídeo, em grande), para quem chega perceber do que se trata (nos dois vídeos). Por isso o
   `titulo` diz o tema em palavras claras («Strawberry tree: no fruit?», «Plants for a dark
   bedroom»).
-- A segunda fala acalma, também na voz da planta («Relax! I'm not dying. I'm just
-  thirsty.»).
+- A segunda fala acalma, também na voz da planta («I'm not dying, I'm just really
+  thirsty.»), sem «Relax!».
 - **Não é uma cópia das falas de sempre na 1.ª pessoa**: escreve como uma personagem, com
   graça e calor, mas os mesmos factos do artigo (nada inventado).
 - **`etiqueta`** em quase todas as falas: a ideia-chave numa etiqueta (até 4 palavras e 26
@@ -357,7 +361,7 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
   "legenda": "Brown tips on an areca palm are a message, not a death sentence. Dry air and thirsty soil are the usual suspects.",
   "beats": [
     {"texto": "Brown tips on your palm?!", "cena": "ar-seco", "enfase": ["Brown"], "choque": true},
-    {"texto": "Don't panic! It's telling you something.", "cena": "calma", "enfase": ["telling"]},
+    {"texto": "It's not dying, it's only telling you something.", "cena": "calma", "enfase": ["telling"]},
     {"texto": "Dry air from the heater pulls water from the leaves.", "cena": "ar-seco", "enfase": ["heater"]},
     {"texto": "Or the soil dried out completely.", "cena": "secura", "lugar": "janela", "enfase": ["completely."]},
     {"texto": "Check the soil, water deeply, and move it away from heat.", "cena": "regar", "enfase": ["heat."]},
@@ -366,7 +370,7 @@ espada-de-são-jorge, ZZ → `espada`; areca, kentia → `palmeira`; abeto, alec
   ],
   "cartoon": {"capa": {"texto": "That heater is killing me", "destaque": "killing"}, "beats": [
     {"texto": "That heater is slowly killing me!", "cena": "ar-seco", "enfase": ["killing"], "choque": true},
-    {"texto": "Don't panic! I'm just telling you something.", "cena": "calma", "enfase": ["telling"], "etiqueta": "Not dying"},
+    {"texto": "I'm not dying, I'm only telling you something.", "cena": "calma", "enfase": ["telling"], "etiqueta": "Not dying"},
     {"texto": "It pulls the water from my leaves. Brown tips!", "cena": "ar-seco", "enfase": ["brown"], "etiqueta": "Dry air", "carimbo": "Too hot!"},
     {"texto": "And my soil dried out completely.", "cena": "secura", "enfase": ["completely."], "etiqueta": "Thirsty soil"},
     {"texto": "Check my soil, water me deeply, and move me away from heat.", "cena": "regar", "enfase": ["heat."], "etiqueta": "Check the soil", "carimbo": "Saved!"},

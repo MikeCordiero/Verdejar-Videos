@@ -45,7 +45,8 @@ export function validar(p, ficheiro = '', lim = process.env.PLANO_ANTIGO ? LIMIT
   let palavras = 0;
   beats.forEach((b, i) => {
     const onde = `fala ${i + 1}`;
-    ok(typeof b.texto === 'string' && b.texto.trim().length > 0 && b.texto.length <= 95, `${onde}: texto vazio ou com mais de 95 caracteres`);
+    ok(typeof b.texto === 'string' && b.texto.trim().length > 0 && b.texto.length <= 130, `${onde}: texto vazio ou com mais de 130 caracteres`);
+    if (!process.env.PLANO_ANTIGO) ok(!/(^|[.!?,]\s+)(relax|don['’]?t panic|calm down|chill)\b/i.test(b.texto || ''), `${onde}: nada de «Relax!», «Don't panic!» nem parecidos (o Miguel não gosta): entra logo no assunto`);
     ok(CENAS.includes(b.cena), `${onde}: cena "${b.cena}" não existe (cenas: ${CENAS.join(', ')})`);
     ok(!/verdejar/i.test(b.texto || ''), `${onde}: o vídeo não diz "Verdejar" (regra do Miguel)`);
     ok(!/https?:|www\.|\.com\b/i.test(b.texto || ''), `${onde}: sem endereços na fala`);

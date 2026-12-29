@@ -104,14 +104,45 @@ def pesos(ws):
         return [max(1.5, sons(w)) + 0.4 + (4 if re.search(r"[,;:]$", w) else 0) for w in ws]
     return [max(2, len(re.sub(r"[^A-Za-z0-9]", "", w))) + 1.5 for w in ws]
 
+# O Kokoro escolhe o timbre pelo tamanho do texto: numa frase muito curta («One.») a mesma voz sai mais
+# aguda e áspera do que nas frases longas dos educativos, e os artigos soavam a outra pessoa (o Miguel
+# notou, 29 de dezembro de 2026). Nos artigos, cada fala é narrada inteira e cortada depois nos
+# silêncios entre frases; um texto curto usa o timbre de uma frase de tamanho normal.
+ARTIGO, NORMAL = "artigo" in plano, 45
+if ARTIGO:
+    voz = np.array(voz)
+    voz[:NORMAL] = voz[NORMAL]
+
+def cortar(s, frases):
+    """Corta a fala nas pausas entre as frases; None se não houver uma pausa clara em cada sítio."""
+    passo = 120                                            # 5 ms
+    e = np.array([np.sqrt(np.mean(s[i:i + passo] ** 2)) for i in range(0, len(s) - passo, passo)])
+    mudo = np.concatenate([[0], (e < 0.012).astype(int), [0]])
+    ini, fim = np.where(np.diff(mudo) == 1)[0], np.where(np.diff(mudo) == -1)[0]
+    pausas = [(a, b) for a, b in zip(ini, fim) if b - a >= 24 and a > 0 and b < len(e)]   # 120 ms ou mais
+    ps = [sum(pesos(f.split())) for f in frases]
+    cortes, ant = [], 0
+    for j in range(len(frases) - 1):
+        alvo = len(e) * sum(ps[:j + 1]) / sum(ps)
+        perto = [(a, b) for a, b in pausas if a > ant and abs((a + b) / 2 - alvo) < max(80, len(e) * 0.16)]
+        if not perto:
+            return None
+        a, b = max(perto, key=lambda x: (x[1] - x[0]) - abs((x[0] + x[1]) / 2 - alvo) * 0.15)
+        cortes.append((a, b)); ant = b
+    lim = [0] + [x for a, b in cortes for x in (a * passo + 480, b * passo - 240)] + [len(s)]
+    return [s[lim[2 * j]: lim[2 * j + 1]] for j in range(len(frases))]
+
 for i, b in enumerate(plano["beats"]):
     vel = velocidade * float(b.get("velocidade", 1.0))
     # Cada frase da fala é narrada à parte, com uma pausa curta entre elas: dá o ritmo calmo
     # e sabe-se onde começa cada frase (as palavras ficam mais certas com a voz).
     frases = [f for f in re.split(r"(?<=[.!?])\s+", b["texto"].strip()) if f]
     b["t0"], b["palavras"] = round(t, 3), []
+    juntas = cortar(narrar(" ".join(frases), vel), frases) if ARTIGO and len(frases) > 1 else None
+    if ARTIGO and len(frases) > 1 and not juntas:
+        print(f"fala {i + 1}: sem pausas claras, narrada frase a frase", file=sys.stderr)
     for j, fr in enumerate(frases):
-        s = narrar(fr, vel)
+        s = juntas[j] if juntas else narrar(fr, vel)
         dur = len(s) / SR
         ws = fr.split(); ps = pesos(ws); tot, acc = sum(ps), 0.0
         for w, p in zip(ws, ps):
