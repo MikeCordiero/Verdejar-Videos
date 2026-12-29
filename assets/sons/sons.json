@@ -313,5 +313,362 @@
   "sinc": 0,
   "dura": 0.11,
   "origem": "SFX Kit by Wyzowl: mechanical-shutter-light"
+ },
+ "agua-2": {
+  "para": "regar, deitar água, chá ou azeite",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 1.28,
+  "origem": "game-sound-effects: pour-1"
+ },
+ "agua-3": {
+  "para": "regar, torneira",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 1.6,
+  "origem": "game-sound-effects: water_flow-1"
+ },
+ "gota-2": {
+  "para": "gotas",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 1.4,
+  "origem": "game-sound-effects: drip-1"
+ },
+ "gota-3": {
+  "para": "gotas",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 1.4,
+  "origem": "game-sound-effects: drip-3"
+ },
+ "chape-2": {
+  "para": "água a mais",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.67,
+  "origem": "game-sound-effects: splash-1"
+ },
+ "tesoura-2": {
+  "para": "cortar, podar",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 0.3,
+  "origem": "game-sound-effects: scissors-1"
+ },
+ "tesoura-3": {
+  "para": "cortar, podar",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 0.22,
+  "origem": "game-sound-effects: scissors-3"
+ },
+ "folhas-2": {
+  "para": "folhas, ervas, salada",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.84,
+  "origem": "game-sound-effects: leaves-1"
+ },
+ "folhas-3": {
+  "para": "folhas, ervas, salada",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.83,
+  "origem": "game-sound-effects: leaves-3"
+ },
+ "bolhas-2": {
+  "para": "ferver, chá, sopa",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.5,
+  "origem": "game-sound-effects: bubbles-4"
+ },
+ "fritar-2": {
+  "para": "frigideira, cozinhar",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: cooking-1"
+ },
+ "passaros-2": {
+  "para": "manhã, primavera, rua",
+  "ganho": -9,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: bird-3"
+ },
+ "passaros-3": {
+  "para": "manhã, primavera, rua",
+  "ganho": -9,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: bird-5"
+ },
+ "vento-2": {
+  "para": "frio, corrente de ar",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1.6,
+  "origem": "game-sound-effects: wind-4"
+ },
+ "gelo-2": {
+  "para": "gelo, frigorífico",
+  "ganho": -8,
+  "sinc": 0,
+  "dura": 1,
+  "origem": "game-sound-effects: ice-1"
+ },
+ "vidro-2": {
+  "para": "copo, frasco, tampa",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.13,
+  "origem": "game-sound-effects: impactGlass_light_001"
+ },
+ "pagina-2": {
+  "para": "calendário, livro",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.51,
+  "origem": "game-sound-effects: page_turn-1"
+ },
+ "pagina-3": {
+  "para": "calendário, livro",
+  "ganho": -4,
+  "sinc": 0,
+  "dura": 0.35,
+  "origem": "game-sound-effects: bookFlip2"
+ },
+ "relogio-2": {
+  "para": "minutos, esperar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.5,
+  "origem": "game-sound-effects: clock_tick-1"
+ },
+ "gato-2": {
+  "para": "gato",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1.2,
+  "origem": "game-sound-effects: cat-2"
+ },
+ "brilho-2": {
+  "para": "sol, luz, magia",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.51,
+  "origem": "SFX Kit by Wyzowl: shimmer-short-sparkle"
+ },
+ "brilho-3": {
+  "para": "sol, luz, magia",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1.2,
+  "origem": "game-sound-effects: chime-1"
+ },
+ "certo-2": {
+  "para": "boa notícia, o gesto certo",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 1,
+  "origem": "SFX Kit by Wyzowl: notification-success-pluck"
+ },
+ "certo-3": {
+  "para": "boa notícia, o gesto certo",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.61,
+  "origem": "SFX Kit by Wyzowl: notification-success-bubble"
+ },
+ "errado-2": {
+  "para": "erro, perigo, mito",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.29,
+  "origem": "SFX Kit by Wyzowl: notification-failure-knock"
+ },
+ "errado-3": {
+  "para": "erro, perigo, mito",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.51,
+  "origem": "SFX Kit by Wyzowl: notification-failure-wobble"
+ },
+ "crescer-2": {
+  "para": "planta a crescer",
+  "ganho": -6,
+  "sinc": 0,
+  "dura": 0.59,
+  "origem": "SFX Kit by Wyzowl: transform-stretch"
+ },
+ "impacto-2": {
+  "para": "a palavra forte do hook",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 0.14,
+  "origem": "SFX Kit by Wyzowl: impact-medium-firm"
+ },
+ "impacto-3": {
+  "para": "a palavra forte do hook",
+  "ganho": -3,
+  "sinc": 0,
+  "dura": 0.18,
+  "origem": "game-sound-effects: impactWood_medium_001"
+ },
+ "faca": {
+  "para": "cortar legumes na tábua",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.16,
+  "origem": "game-sound-effects: chop_food-1"
+ },
+ "mastigar": {
+  "para": "comer, trincar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.46,
+  "origem": "game-sound-effects: eat-1"
+ },
+ "beber": {
+  "para": "beber, golo",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.21,
+  "origem": "game-sound-effects: drink-1"
+ },
+ "suspiro": {
+  "para": "respirar, relaxar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.43,
+  "origem": "game-sound-effects: breath-1"
+ },
+ "mocho": {
+  "para": "noite, sono",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.6,
+  "origem": "game-sound-effects: owl-1"
+ },
+ "grilos": {
+  "para": "noite de verão, silêncio",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.6,
+  "origem": "game-sound-effects: crickets-1"
+ },
+ "chuva": {
+  "para": "chuva",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: rain-1"
+ },
+ "mar": {
+  "para": "mar, calma",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: ocean_wave-1"
+ },
+ "floresta": {
+  "para": "árvores, natureza",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: forest-1"
+ },
+ "galinha": {
+  "para": "humor",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1,
+  "origem": "game-sound-effects: chicken-1"
+ },
+ "ra": {
+  "para": "humidade, humor",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.82,
+  "origem": "game-sound-effects: frog-1"
+ },
+ "fosforo": {
+  "para": "acender, lume",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.2,
+  "origem": "game-sound-effects: matchstick-1"
+ },
+ "fogueira": {
+  "para": "lume, inverno",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: campfire-1"
+ },
+ "porta": {
+  "para": "abrir, entrar",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.87,
+  "origem": "game-sound-effects: doorOpen_1"
+ },
+ "frigorifico": {
+  "para": "abrir o frigorífico",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.4,
+  "origem": "game-sound-effects: fridge-1"
+ },
+ "borrifar": {
+  "para": "borrifador, humidade",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.46,
+  "origem": "game-sound-effects: spray-1"
+ },
+ "ramo": {
+  "para": "partir um ramo",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.28,
+  "origem": "game-sound-effects: twig_snap-1"
+ },
+ "tacho": {
+  "para": "tacho, panela",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.28,
+  "origem": "game-sound-effects: metalPot1"
+ },
+ "prato": {
+  "para": "loiça, mesa posta",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.2,
+  "origem": "game-sound-effects: dishes-1"
+ },
+ "tambor": {
+  "para": "antes de uma revelação",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 1.8,
+  "origem": "game-sound-effects: drumroll-1"
+ },
+ "fanfarra": {
+  "para": "número um de um top",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.49,
+  "origem": "SFX Kit by Wyzowl: notification-success-fanfare"
+ },
+ "mola": {
+  "para": "humor, algo que salta",
+  "ganho": -5,
+  "sinc": 0,
+  "dura": 0.88,
+  "origem": "SFX Kit by Wyzowl: move-spring"
  }
 }

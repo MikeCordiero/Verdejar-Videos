@@ -35,7 +35,8 @@ Responde e escreve os commits em português de Portugal. As falas do vídeo são
    `docs/agente-educativo.md` (o Reel educativo diário, que não tem nada a ver com os artigos).
    Faz no máximo um vídeo educativo (o plano **e as cenas ilustradas**), se faltar algum para hoje
    ou os dois dias seguintes, e garante que o de hoje sai; commit à parte e push para o `main`. Termina.
-   (É a única altura em que escreves em `remotion/`: só o ficheiro das cenas desse vídeo.)
+   (É a única altura em que escreves em `remotion/`, só o ficheiro das cenas desse vídeo, e em
+   `assets/sons/`, só pelo `scripts/som-novo.mjs`.)
 
 Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrevas no Rega-WEB (só o lês).
 
@@ -74,16 +75,19 @@ Não toques em `scripts/`, `motor/`, `.github/` nem neste manual, e nunca escrev
 
 ## Os efeitos sonoros
 
-**Ainda desligados** (o Miguel está a avaliá-los): por agora não uses o campo `som`.
-
-São automáticos: uma passagem suave entre cenas, um impacto na palavra forte do hook, o som do
-que se diz (água, tesoura, terra, coração…), um «pop» nas palavras em ênfase e uma nota por cada item de um top. Não tens de fazer nada, mas podes
-mandar no som de uma fala com `som`, quando o automático não serve ou a cena pede outro:
+O Miguel aprovou-os com uma regra: **usar, mas sem exagerar**. São automáticos e poucos (em média um a
+cada 5 s, no máximo, sem dois colados): um impacto na palavra forte do hook, o som do que se diz (água,
+tesoura, terra…), uma passagem onde muda a parte do vídeo, uma nota por item de um top e o som da mensagem no fim.
+Podes escolher o som de uma fala com `som`:
 
 - `"som": "tesoura"` toca no princípio da fala; `"som": {"som": "gota", "em": "water"}` toca quando
-  se diz essa palavra (tem de estar no texto); uma lista `[…]` põe vários; `[]` deixa a fala só com a voz.
-- Usa pouco (1 ou 2 por fala, só onde se vê acontecer) e só o que combina com a imagem.
-- Sons: `impacto` (a palavra forte do hook) · `suspense` (antes de uma revelação (acaba na palavra)) · `brilho` (sol, luz, magia) · `certo` (boa notícia, o gesto certo) · `errado` (erro, perigo, mito) · `ding` (uma ideia, um número) · `murchar` (planta a murchar, algo que falha) · `crescer` (planta a crescer) · `toque` (dedo no telemóvel) · `mensagem` (chega uma mensagem) · `enviar` (partilhar) · `guardar` (guardar o vídeo) · `seguir` (seguir a conta) · `gota` (gotas) · `chape` (água a mais) · `agua` (regar, deitar água, chá ou azeite) · `bolhas` (ferver, chá, sopa) · `fritar` (frigideira) · `tesoura` (cortar, podar) · `folhas` (folhas, ervas, salada) · `terra` (terra, vaso, raízes) · `coracao` (coração, sangue) · `vento` (frio, corrente de ar, respirar) · `passaros` (manhã, primavera, rua) · `abelha` (abelhas) · `gato` (gato) · `gelo` (gelo, frigorífico) · `vidro` (copo, frasco, tampa) · `pagina` (calendário, livro) · `relogio` (minutos, esperar) · `interruptor` (candeeiro, desligar) · `cadeado` (preso, fechado) · `moeda` (dinheiro, poupar) · `lapis` (escrever, lista) · `foto` (fotografia).
+  se diz essa palavra (tem de estar no texto); `[]` deixa a fala só com a voz.
+- No máximo 2 por fala, e em 1 a 3 falas do vídeo; só onde a imagem o mostra. Os que escolhes contam
+  para o total, por isso tiram lugar aos automáticos. Numa fala séria (saúde, medicamentos), nada de sons cómicos.
+- Sons: `impacto` (a palavra forte do hook) · `suspense` (antes de uma revelação (acaba na palavra)) · `brilho` (sol, luz, magia) · `certo` (boa notícia, o gesto certo) · `errado` (erro, perigo, mito) · `ding` (uma ideia, um número) · `murchar` (planta a murchar, algo que falha) · `crescer` (planta a crescer) · `toque` (dedo no telemóvel) · `mensagem` (chega uma mensagem) · `enviar` (partilhar) · `guardar` (guardar o vídeo) · `seguir` (seguir a conta) · `gota` (gotas) · `chape` (água a mais) · `agua` (regar, deitar água, chá ou azeite) · `bolhas` (ferver, chá, sopa) · `fritar` (frigideira) · `tesoura` (cortar, podar) · `folhas` (folhas, ervas, salada) · `terra` (terra, vaso, raízes) · `coracao` (coração, sangue) · `vento` (frio, corrente de ar, respirar) · `passaros` (manhã, primavera, rua) · `abelha` (abelhas) · `gato` (gato) · `gelo` (gelo, frigorífico) · `vidro` (copo, frasco, tampa) · `pagina` (calendário, livro) · `relogio` (minutos, esperar) · `interruptor` (candeeiro, desligar) · `cadeado` (preso, fechado) · `moeda` (dinheiro, poupar) · `lapis` (escrever, lista) · `foto` (fotografia) · `faca` (cortar legumes na tábua) · `mastigar` (comer, trincar) · `beber` (beber, golo) · `suspiro` (respirar, relaxar) · `mocho` (noite, sono) · `grilos` (noite de verão, silêncio) · `chuva` (chuva) · `mar` (mar, calma) · `floresta` (árvores, natureza) · `galinha` (humor) · `ra` (humidade, humor) · `fosforo` (acender, lume) · `fogueira` (lume, inverno) · `porta` (abrir, entrar) · `frigorifico` (abrir o frigorífico) · `borrifar` (borrifador, humidade) · `ramo` (partir um ramo) · `tacho` (tacho, panela) · `prato` (loiça, mesa posta) · `tambor` (antes de uma revelação) · `fanfarra` (número um de um top) · `mola` (humor, algo que salta). (A lista atual está sempre em `assets/sons/sons.json`.)
+
+As experiências com sons novos fazem-se nos educativos (ver `docs/agente-educativo.md`). Nos artigos,
+usa `som` só quando houver um momento que o peça.
 
 ## O hook
 

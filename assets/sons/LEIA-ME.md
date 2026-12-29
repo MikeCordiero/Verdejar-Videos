@@ -1,7 +1,5 @@
 # Efeitos sonoros dos vídeos
 
-**Desligados até o Miguel aprovar**: ligam-se com `LIGADOS = true` em `scripts/audio.mjs`.
-
 Os sons que o `scripts/audio.mjs` põe em **todos** os vídeos (clássico, cartoon e educativos).
 São todos **CC0** (domínio público: uso comercial livre, sem créditos), de duas coleções:
 
@@ -16,4 +14,6 @@ São todos **CC0** (domínio público: uso comercial livre, sem créditos), de d
 - Todos mais altos ou mais baixos: `VOLUME` em `scripts/audio.mjs`. Um só: o `ganho` dele aqui.
 - Ver a lista de um vídeo: `node scripts/audio.mjs saida/<pasta>` (com o `tempos.json` da voz).
 - À mão: `SONS=nenhuns` faz o vídeo sem efeitos.
-- Som novo: um `.flac` aqui e uma entrada no `sons.json`. Só sons CC0 (ou da Meta Sound Collection).
+- Mais ou menos efeitos por vídeo: `CADA` e `DISTANCIA` em `scripts/audio.mjs`.
+- Som novo: `node scripts/som-novo.mjs` (procura, apara, iguala e regista). Só sons CC0.
+- Para banir um som: tirar daqui o `.flac` e a entrada no `sons.json` (e o nome base das regras de `audio.mjs`).

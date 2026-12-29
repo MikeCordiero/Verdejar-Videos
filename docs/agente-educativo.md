@@ -46,7 +46,7 @@ execução faz **no máximo um** vídeo (plano e cenas).
 7. Desenha as cenas em `remotion/src/ilustra/cenas/<endereco>.tsx` (secção «As cenas
    ilustradas») e **vê-as com os teus olhos** antes de publicar (secção «Ver e corrigir»).
 8. Acrescenta uma linha a `docs/registo-educativos.md` (a data é o dia em que sai).
-9. Faz commit **só** desses três ficheiros (`Educativo AAAA-MM-DD: <título>`) e push para o
+9. Faz commit **só** desses três ficheiros e dos sons (secção «Os efeitos sonoros») (`Educativo AAAA-MM-DD: <título>`) e push para o
    `main`. Se o push for recusado por haver commits novos, `git pull --rebase origin main` e
    push outra vez. Nunca toques em `planos/` (isso republica vídeos dos artigos), em `scripts/`,
    `.github/`, nem no resto de `remotion/` (as peças comuns servem todos os vídeos; o que
@@ -118,16 +118,26 @@ simples e com pontuação normal: é ela que dá a entoação. Um nome que se le
 
 ## Os efeitos sonoros
 
-**Ainda desligados** (o Miguel está a avaliá-los): por agora não uses o campo `som`.
-
-São automáticos: uma passagem suave entre cenas, um impacto na palavra forte do hook, o som do
-que se diz (água, tesoura, terra, coração…), um «pop» nas palavras em ênfase, uma nota por passo na `lista` e sons próprios no «save», «send» e «follow». Não tens de fazer nada, mas podes
-mandar no som de uma fala com `som`, quando o automático não serve ou a cena pede outro:
+O Miguel aprovou-os com uma regra: **usar, mas sem exagerar**. São automáticos e poucos (em média um a
+cada 5 s, no máximo, sem dois colados): um impacto na palavra forte do hook, o som do que se diz (água,
+tesoura, terra…), uma passagem onde muda a parte do vídeo, notas na `lista` e sons próprios no fim.
+Podes escolher o som de uma fala com `som`:
 
 - `"som": "tesoura"` toca no princípio da fala; `"som": {"som": "gota", "em": "water"}` toca quando
-  se diz essa palavra (tem de estar no texto); uma lista `[…]` põe vários; `[]` deixa a fala só com a voz.
-- Usa pouco (1 ou 2 por fala, só onde se vê acontecer) e só o que combina com a imagem.
-- Sons: `impacto` (a palavra forte do hook) · `suspense` (antes de uma revelação (acaba na palavra)) · `brilho` (sol, luz, magia) · `certo` (boa notícia, o gesto certo) · `errado` (erro, perigo, mito) · `ding` (uma ideia, um número) · `murchar` (planta a murchar, algo que falha) · `crescer` (planta a crescer) · `toque` (dedo no telemóvel) · `mensagem` (chega uma mensagem) · `enviar` (partilhar) · `guardar` (guardar o vídeo) · `seguir` (seguir a conta) · `gota` (gotas) · `chape` (água a mais) · `agua` (regar, deitar água, chá ou azeite) · `bolhas` (ferver, chá, sopa) · `fritar` (frigideira) · `tesoura` (cortar, podar) · `folhas` (folhas, ervas, salada) · `terra` (terra, vaso, raízes) · `coracao` (coração, sangue) · `vento` (frio, corrente de ar, respirar) · `passaros` (manhã, primavera, rua) · `abelha` (abelhas) · `gato` (gato) · `gelo` (gelo, frigorífico) · `vidro` (copo, frasco, tampa) · `pagina` (calendário, livro) · `relogio` (minutos, esperar) · `interruptor` (candeeiro, desligar) · `cadeado` (preso, fechado) · `moeda` (dinheiro, poupar) · `lapis` (escrever, lista) · `foto` (fotografia).
+  se diz essa palavra (tem de estar no texto); `[]` deixa a fala só com a voz.
+- No máximo 2 por fala, e em 1 a 3 falas do vídeo; só onde a imagem o mostra. Os que escolhes contam
+  para o total, por isso tiram lugar aos automáticos. Numa fala séria (saúde, medicamentos), nada de sons cómicos.
+- Sons: `impacto` (a palavra forte do hook) · `suspense` (antes de uma revelação (acaba na palavra)) · `brilho` (sol, luz, magia) · `certo` (boa notícia, o gesto certo) · `errado` (erro, perigo, mito) · `ding` (uma ideia, um número) · `murchar` (planta a murchar, algo que falha) · `crescer` (planta a crescer) · `toque` (dedo no telemóvel) · `mensagem` (chega uma mensagem) · `enviar` (partilhar) · `guardar` (guardar o vídeo) · `seguir` (seguir a conta) · `gota` (gotas) · `chape` (água a mais) · `agua` (regar, deitar água, chá ou azeite) · `bolhas` (ferver, chá, sopa) · `fritar` (frigideira) · `tesoura` (cortar, podar) · `folhas` (folhas, ervas, salada) · `terra` (terra, vaso, raízes) · `coracao` (coração, sangue) · `vento` (frio, corrente de ar, respirar) · `passaros` (manhã, primavera, rua) · `abelha` (abelhas) · `gato` (gato) · `gelo` (gelo, frigorífico) · `vidro` (copo, frasco, tampa) · `pagina` (calendário, livro) · `relogio` (minutos, esperar) · `interruptor` (candeeiro, desligar) · `cadeado` (preso, fechado) · `moeda` (dinheiro, poupar) · `lapis` (escrever, lista) · `foto` (fotografia) · `faca` (cortar legumes na tábua) · `mastigar` (comer, trincar) · `beber` (beber, golo) · `suspiro` (respirar, relaxar) · `mocho` (noite, sono) · `grilos` (noite de verão, silêncio) · `chuva` (chuva) · `mar` (mar, calma) · `floresta` (árvores, natureza) · `galinha` (humor) · `ra` (humidade, humor) · `fosforo` (acender, lume) · `fogueira` (lume, inverno) · `porta` (abrir, entrar) · `frigorifico` (abrir o frigorífico) · `borrifar` (borrifador, humidade) · `ramo` (partir um ramo) · `tacho` (tacho, panela) · `prato` (loiça, mesa posta) · `tambor` (antes de uma revelação) · `fanfarra` (número um de um top) · `mola` (humor, algo que salta). (A lista atual está sempre em `assets/sons/sons.json`.)
+
+**Em cada vídeo, uma experiência** (o Miguel quer que vás adicionando e experimentando sons):
+1. Vê as últimas linhas de `docs/registo-de-sons.md`. O que o Miguel lá disse que não gosta, não se usa.
+2. Escolhe **um** momento do vídeo em que um som concreto faça sorrir ou perceber melhor a imagem, e
+   põe-lhe um `som` que não esteja nas últimas 5 linhas.
+3. Mais ou menos uma vez por semana, junta à biblioteca um som que ainda não haja:
+   `node scripts/som-novo.mjs --procurar owl` e depois `node scripts/som-novo.mjs mocho-2 owl-2 "noite, sono"`
+   (nome igual com `-2`, `-3`… = variante, que o automático passa a usar). Se o comando falhar (rede ou
+   `ffmpeg`), segue com os que há.
+4. Acrescenta uma linha ao registo e leva no commit `docs/registo-de-sons.md` e, se juntaste algum, `assets/sons/`.
 
 ## O hook
 
