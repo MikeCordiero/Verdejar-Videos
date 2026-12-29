@@ -1,0 +1,31 @@
+{
+  "tipo": "educativo",
+  "endereco": "tomatoes-cooked-with-olive-oil",
+  "data": "2026-12-30",
+  "tema": "comida",
+  "titulo": "Tomatoes: raw or cooked?",
+  "capa": {"texto": "Cooked tomatoes BEAT raw ones", "destaque": "BEAT"},
+  "padrao": "segredo",
+  "voz": "af_heart",
+  "fala": "narrador",
+  "planta": {"nome": "Tomato", "forma": "folhas", "cor": "vermelho"},
+  "pronuncia": {"lycopene": "LY kuh peen"},
+  "legenda": "Tomatoes get their red from a pigment called lycopene. In a raw tomato much of it stays locked inside the cells. Gentle cooking loosens it, and a little olive oil helps your body take it in.\n\nRaw tomatoes still win on vitamin C, so there's no need to choose. Simmer some into a sauce, and dress the rest with olive oil or avocado.",
+  "beats": [
+    {"texto": "Your tomato sauce beats raw tomatoes at one thing!", "cena": "planta", "enfase": ["beats"], "choque": true},
+    {"texto": "It's lycopene, the pigment that makes them red. Cooking helps your body get more of it.", "cena": "molecula", "rotulo": "Lycopene", "enfase": ["lycopene,"]},
+    {"texto": "In a raw tomato, much of it stays locked inside tiny cells.", "cena": "frase", "frase": "Locked inside tiny cells", "enfase": ["locked"], "secao": "Why it works"},
+    {"texto": "Heat softens the cell walls, and the red spills out.", "cena": "antes-depois", "antes": "Raw: locked in", "depois": "Cooked: set free", "enfase": ["spills"]},
+    {"texto": "But lycopene dissolves in fat, not in water. So a spoon of olive oil helps you absorb much more.", "cena": "grafico", "barras": [{"rotulo": "Without oil", "valor": 0.3}, {"rotulo": "With olive oil", "valor": 0.9}], "eixo": "Lycopene absorbed", "enfase": ["fat,", "oil"]},
+    {"texto": "It's an antioxidant, and some of it even settles in your skin.", "cena": "corpo", "orgao": "pele", "enfase": ["skin."]},
+    {"texto": "So, no more raw tomatoes? Not at all! Cooking loses some vitamin C, so enjoy both.", "cena": "mito", "mito": "Raw tomatoes are pointless", "facto": "Raw keeps more vitamin C", "enfase": ["both."]},
+    {"texto": "Now here's how to use it this week.", "cena": "frase", "frase": "How to use it this week", "enfase": ["week."]},
+    {"texto": "Pasta night? Simmer chopped tomatoes in olive oil, until they turn thick and glossy.", "cena": "exemplo", "local": "cozinha", "rotulo": "Pasta night", "enfase": ["Simmer"], "secao": "In real life"},
+    {"texto": "No time? Tomato paste is already cooked. Fry a spoonful in oil, then stir it into soup.", "cena": "exemplo", "local": "cozinha", "rotulo": "Busy evening", "enfase": ["paste"]},
+    {"texto": "Eating them raw? Add olive oil, or avocado, to your salad.", "cena": "exemplo", "local": "cozinha", "rotulo": "Quick lunch", "enfase": ["avocado,"]},
+    {"texto": "Still pale and hard? Leave them on the counter. A cold fridge stops them ripening.", "cena": "exemplo", "local": "cozinha", "rotulo": "After shopping", "enfase": ["counter."]},
+    {"texto": "Want your own? In spring, give a cherry tomato a big pot and your sunniest spot.", "cena": "exemplo", "local": "janela", "rotulo": "On your balcony", "enfase": ["sunniest"]},
+    {"texto": "Cook some, add olive oil, and keep some raw.", "cena": "lista", "itens": ["Cook some", "Add olive oil", "Keep some raw"], "enfase": ["oil,"], "secao": "Try this"},
+    {"texto": "Save this for your next tomato sauce. And follow for more!", "cena": "fim", "enfase": ["Save", "follow"]}
+  ]
+}
