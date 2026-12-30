@@ -1,0 +1,40 @@
+{
+  "artigo": {"endereco": "how-to-increase-humidity-for-houseplants", "titulo": "How to increase humidity for houseplants", "planta": "Calathea"},
+  "modelo": "erros",
+  "padrao": "ranking",
+  "titulo": "Humidity hacks, ranked",
+  "capa": {"texto": "STOP misting your calathea", "destaque": "STOP"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "rosa"},
+  "pronuncia": {"calathea": "kal-uh-THEE-uh", "calathea's": "kal-uh-THEE-uhz"},
+  "legenda": "Misting is gone in minutes, and a pebble tray barely helps. Grouping your plants, a bright bathroom or a humidifier does more for a crispy calathea. Check your air first: plenty of plants are fine as they are.",
+  "beats": [
+    {"texto": "Your calathea's humidity hacks, ranked from useless to genius!", "cena": "ar-seco", "enfase": ["useless", "genius!"], "choque": true},
+    {"texto": "If the edges go crispy while the soil is still damp, dry air is a likely reason.", "cena": "dedo", "seco": false, "enfase": ["dry"]},
+    {"texto": "In last place is misting, because the water is gone within minutes.", "cena": "copo", "lugar": "janela", "enfase": ["misting,"], "som": "borrifar"},
+    {"texto": "Next is a tray of wet pebbles, and that only helps a little, if at all.", "cena": "calma", "lugar": "cozinha", "enfase": ["pebbles,"]},
+    {"texto": "Grouping your plants is free, and they share the moisture from their leaves.", "cena": "feliz", "lugar": "sala", "enfase": ["free,"]},
+    {"texto": "A bathroom with a bright window is even better, because the air is often humid.", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["bathroom"]},
+    {"texto": "Know someone who's always misting? Send them this!", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["Send"]},
+    {"texto": "And the winner is a humidifier, close to your plants and always clean.", "cena": "feliz", "lugar": "quarto", "enfase": ["humidifier,"], "choque": true},
+    {"texto": "Before you buy one, check your air with a small humidity meter. It may be fine already.", "cena": "calma", "lugar": "escritorio", "enfase": ["check"]},
+    {"texto": "Every plant is different, and there's an app that helps you care for yours.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Misting your calathea?",
+    "capa": {"texto": "You spray me, I still go CRISPY", "destaque": "CRISPY"},
+    "beats": [
+      {"texto": "You keep spraying me, and I'm still drying out!", "cena": "ar-seco", "enfase": ["still"], "choque": true, "som": "borrifar"},
+      {"texto": "I'm a calathea, and I come from forests where the air is really humid.", "cena": "calma", "enfase": ["forests"], "etiqueta": "Loves humid air"},
+      {"texto": "Your little mist is gone in minutes, and then my leaves are dry again.", "cena": "ar-seco", "lugar": "janela", "enfase": ["minutes,"], "etiqueta": "Gone in minutes", "carimbo": "Poof!"},
+      {"texto": "And please don't drown me instead. Dry air doesn't mean my soil is dry.", "cena": "afogar", "lugar": "cozinha", "enfase": ["drown"], "etiqueta": "Dry air, not soil"},
+      {"texto": "Put me near my friends, because we share the moisture from our leaves.", "cena": "feliz", "lugar": "sala", "enfase": ["friends,"], "etiqueta": "Better together"},
+      {"texto": "Or get me a humidifier, close by, but without soaking my leaves all day.", "cena": "feliz", "lugar": "quarto", "enfase": ["humidifier,"], "etiqueta": "Humidifier wins", "carimbo": "Spa day!"},
+      {"texto": "My crispy edges won't turn green again, but watch how my new leaves open.", "cena": "feliz", "lugar": "janela", "enfase": ["new"], "etiqueta": "Watch my new leaves"},
+      {"texto": "Never sure what I need? There's an app that helps you.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
