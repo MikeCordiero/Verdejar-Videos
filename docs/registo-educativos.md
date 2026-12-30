@@ -25,3 +25,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2026-12-28 | red-cabbage-microgreens-vitamin-c | comida | numero | 177 | narrador | Six times the vitamin C, from your own windowsill! |
 | 2026-12-30 | tomatoes-cooked-with-olive-oil | comida | segredo | 195 | narrador | Your tomato sauce beats raw tomatoes at one thing! |
 | 2026-12-31 | chamomile-tea-with-a-lid | mente | pergunta | 156 | planta | Mind racing at bedtime? Put a lid on me! |
+| 2027-01-01 | olive-oil-is-not-for-dry-skin | pele | proibido | 210 | planta | Never rub olive oil into your dry, flaky skin! |

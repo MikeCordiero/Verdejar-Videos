@@ -5,3 +5,4 @@ O que o Miguel disser de um som fica na coluna «Veredito» (sem nada = ainda n�
 
 | Data | Vídeo | Som | Onde | Porquê | Veredito |
 |---|---|---|---|---|---|
+| 2027-01-01 | olive-oil-is-not-for-dry-skin | chuva | fala 8, em «shower» | o duche a cair sobre a pessoa: ouve-se o que se vê |  |

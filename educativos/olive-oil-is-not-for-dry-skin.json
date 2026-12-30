@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "olive-oil-is-not-for-dry-skin",
+  "data": "2027-01-01",
+  "tema": "pele",
+  "titulo": "Olive oil on dry skin?",
+  "capa": {"texto": "Olive oil on your skin? STOP", "destaque": "STOP"},
+  "padrao": "proibido",
+  "voz": "af_heart",
+  "fala": "planta",
+  "planta": {"nome": "Sunflower", "forma": "flor", "cor": "amarelo"},
+  "pronuncia": {"linoleic": "lin uh LAY ik", "oleic": "oh LAY ik"},
+  "legenda": "Olive oil is wonderful in food, but on dry skin it can do the opposite of what you want. It's rich in oleic acid, which can loosen the natural fats that hold your skin together. Sunflower oil that's high in linoleic acid tends to be kinder.\n\nSmooth a few drops onto damp skin after a short, warm shower, and test a small patch first. Don't use it if you're allergic to sunflower seeds, ask a doctor before putting any oil on a newborn, and see one if your skin is cracked, sore or won't settle.",
+  "beats": [
+    {"texto": "Never rub olive oil into your dry, flaky skin!", "cena": "planta", "enfase": ["Never"], "choque": true},
+    {"texto": "It feels soft, but it can leave your skin weaker. I'm sunflower, and my oil is kinder.", "cena": "frase", "frase": "It can leave your skin weaker", "enfase": ["weaker."]},
+    {"texto": "Your skin is built like a brick wall. Cells are the bricks, and natural fats are the mortar.", "cena": "corpo", "orgao": "pele", "enfase": ["mortar."], "secao": "Why it matters"},
+    {"texto": "Olive oil is mostly oleic acid. After a few weeks, it can loosen that mortar and leave skin a little red.", "cena": "molecula", "rotulo": "Oleic acid", "enfase": ["loosen"]},
+    {"texto": "My oil can be rich in linoleic acid, a fat your skin already uses to build its wall.", "cena": "molecula", "rotulo": "Linoleic acid", "enfase": ["linoleic"]},
+    {"texto": "So with me, the wall stays strong, and your skin holds on to more water.", "cena": "antes-depois", "antes": "Leaky wall", "depois": "Strong wall", "enfase": ["strong,"]},
+    {"texto": "At the shop, read my label. You want high linoleic. High oleic is closer to olive oil.", "cena": "exemplo", "local": "cozinha", "rotulo": "At the shop", "enfase": ["label."], "secao": "In real life"},
+    {"texto": "After a short, warm shower, pat yourself dry. Smooth on a few drops of me while your skin's still damp.", "cena": "exemplo", "local": "banho", "rotulo": "After your shower", "enfase": ["damp."], "som": {"som": "chuva", "em": "shower"}},
+    {"texto": "First time? Test me on your inner arm, and wait a few days. Allergic to sunflower seeds? Skip me.", "cena": "exemplo", "local": "cama", "rotulo": "The first time", "enfase": ["Test"]},
+    {"texto": "And I'm not for newborn babies. Their skin is still building its wall.", "cena": "frase", "frase": "Not for newborn babies", "enfase": ["newborn"]},
+    {"texto": "So where does olive oil belong? On your salad, where it's hard to beat.", "cena": "exemplo", "local": "cozinha", "rotulo": "Lunch time", "enfase": ["salad,"]},
+    {"texto": "Read the label, use it on damp skin, and save the olive oil for lunch.", "cena": "lista", "itens": ["Read the label", "Use it on damp skin", "Olive oil is for lunch"], "enfase": ["damp"], "secao": "Try this"},
+    {"texto": "Send this to a friend who moisturises with olive oil. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
