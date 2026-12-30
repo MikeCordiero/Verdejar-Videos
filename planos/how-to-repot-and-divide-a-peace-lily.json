@@ -1,0 +1,40 @@
+{
+  "artigo": {"endereco": "how-to-repot-and-divide-a-peace-lily", "titulo": "How to repot and divide a peace lily?", "planta": "Peace lily"},
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Repotting a peace lily?",
+  "capa": {"texto": "Your peace lily LIKES it tight", "destaque": "LIKES"},
+  "natal": false,
+  "lugar": "janela",
+  "planta": {"forma": "folhagem", "vaso": "lilas"},
+  "legenda": "A peace lily is happy with snug roots, so there's no rush to repot. Wait for roots at the drainage hole, go only one size up, and in spring you can even split a big clump into two plants.",
+  "beats": [
+    {"texto": "Your peace lily doesn't want a bigger pot!", "cena": "triste", "enfase": ["bigger"], "choque": true},
+    {"texto": "It's happy with snug roots, and a pot that's too big can even hurt it.", "cena": "calma", "enfase": ["snug"]},
+    {"texto": "All that extra soil stays wet for longer, so the roots can rot.", "cena": "afogar", "enfase": ["rot."]},
+    {"texto": "Wait for a real sign: roots circling on top or coming out of the hole.", "cena": "secura", "lugar": "varanda", "enfase": ["sign:"]},
+    {"texto": "Then, in spring, go one size up, with a hole for the water to drain.", "cena": "regar", "lugar": "janela", "enfase": ["one"]},
+    {"texto": "But here's the best part. A big clump can become two plants!", "cena": "feliz", "lugar": "sala", "enfase": ["two"], "choque": true},
+    {"texto": "Slide it out, and gently wiggle the two halves apart with your hands.", "cena": "calma", "lugar": "cozinha", "enfase": ["gently"]},
+    {"texto": "If they won't let go, cut through the roots with a clean, very sharp knife.", "cena": "secura", "enfase": ["clean,"]},
+    {"texto": "Each half needs roots, leaves, and its own snug pot.", "cena": "feliz", "lugar": "janela", "enfase": ["roots,", "leaves,"]},
+    {"texto": "Water lightly, and give it time. It looks still, but it's growing roots.", "cena": "regar", "enfase": ["time."]},
+    {"texto": "Not sure when to water next? There's an app that helps.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Repotting your peace lily?",
+    "capa": {"texto": "That BIG pot could kill me", "destaque": "BIG"},
+    "beats": [
+      {"texto": "Put me in a huge pot and I'll rot!", "cena": "afogar", "enfase": ["huge"], "choque": true},
+      {"texto": "I'm a peace lily, and I actually love a snug pot.", "cena": "calma", "enfase": ["snug"], "etiqueta": "Loves a snug pot"},
+      {"texto": "Too much soil stays wet around me, and then my roots can rot.", "cena": "afogar", "lugar": "cozinha", "enfase": ["wet"], "etiqueta": "Too much wet soil", "carimbo": "Soggy!"},
+      {"texto": "Are my roots poking out of the hole? Okay, now we can talk.", "cena": "secura", "lugar": "varanda", "enfase": ["poking"], "etiqueta": "Roots poking out"},
+      {"texto": "In spring, move me to a pot that's just one size up.", "cena": "feliz", "lugar": "janela", "enfase": ["one"], "etiqueta": "One size up"},
+      {"texto": "Or give me a twin! Split my clump, with roots and leaves on both sides.", "cena": "feliz", "lugar": "sala", "enfase": ["twin!"], "etiqueta": "Two plants from one", "carimbo": "It's a twin!"},
+      {"texto": "Then let me settle in. I may look lazy, but I'm busy growing roots.", "cena": "regar", "enfase": ["lazy,"], "etiqueta": "Growing new roots"},
+      {"texto": "Never sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

@@ -109,3 +109,4 @@
 | 2026-12-29 | how-to-care-for-a-jade-plant | erros (cozinha) | ranking | Your jade plant habits ranked: fine, risky or deadly! |
 | 2026-12-29 | why-does-a-poinsettia-turn-red | erros (sala) | segredo | Your poinsettia stays green for one sneaky reason! |
 | 2026-12-29 | houseplant-not-growing | sintoma (escritorio) | lista | 4 reasons your monstera stopped growing! |
+| 2026-12-30 | how-to-repot-and-divide-a-peace-lily | erros (janela) | mito | Your peace lily doesn't want a bigger pot! |
