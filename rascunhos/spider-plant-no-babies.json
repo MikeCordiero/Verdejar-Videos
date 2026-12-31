@@ -1,0 +1,39 @@
+{
+  "artigo": {"endereco": "spider-plant-no-babies", "titulo": "Spider plant not making babies: why?", "planta": "Spider plant"},
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Spider plant, no babies?",
+  "capa": {"texto": "Stop cutting off the BABIES", "destaque": "BABIES"},
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "Spider plant babies grow on the long flower stems, so trimming those stems takes the babies away too. No stems yet? It's often a young plant, a dim corner or a pot that's far too big.",
+  "beats": [
+    {"texto": "Stop cutting the babies off your spider plant!", "cena": "triste", "enfase": ["babies"], "choque": true, "som": {"som": "tesoura", "em": "cutting"}},
+    {"texto": "They grow at the tips of those long, messy stems, after the little white flowers.", "cena": "feliz", "enfase": ["tips"]},
+    {"texto": "So when you trim them to tidy up, the babies never get to form.", "cena": "calma", "enfase": ["never"]},
+    {"texto": "No stems at all? It may just be young, because most need a year or more.", "cena": "calendario", "lugar": "sala", "enfase": ["young,"]},
+    {"texto": "It could also be too dark, and then it gets floppy and skips the flowers.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["dark,"]},
+    {"texto": "Move it to a bright window, but keep the midday sun off its leaves.", "cena": "feliz", "lugar": "janela", "enfase": ["bright"]},
+    {"texto": "And here's the surprising one. A pot that's too big can hold the babies back.", "cena": "secura", "lugar": "escritorio", "enfase": ["big"], "choque": true},
+    {"texto": "It likes to be a little snug, so go up just one size when the roots push it out.", "cena": "calma", "lugar": "varanda", "enfase": ["snug,"]},
+    {"texto": "Then leave the long stems alone, and give it time.", "cena": "feliz", "lugar": "janela", "enfase": ["alone,"]},
+    {"texto": "Every plant is different, and there's an app that helps you care for yours.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Spider plant, no babies?",
+    "capa": {"texto": "Hands off my BABIES", "destaque": "BABIES"},
+    "beats": [
+      {"texto": "Put the scissors down, those are my babies!", "cena": "triste", "enfase": ["babies!"], "choque": true},
+      {"texto": "I'm a spider plant, and I grow them at the tips of my long stems.", "cena": "feliz", "enfase": ["tips"], "etiqueta": "Babies grow here"},
+      {"texto": "First I open my little white flowers, and then my tiny babies appear.", "cena": "feliz", "lugar": "janela", "enfase": ["flowers,"], "etiqueta": "Flowers first"},
+      {"texto": "If I have no stems yet, I'm probably too young, because I need at least a year.", "cena": "calendario", "lugar": "sala", "enfase": ["young,"], "etiqueta": "Still growing up"},
+      {"texto": "And please don't hide me in a dark corner, because I need light to flower.", "cena": "pouca-luz", "lugar": "quarto", "enfase": ["light"], "etiqueta": "Bright, no midday sun", "carimbo": "Too dark!"},
+      {"texto": "I also get lost in a huge pot, because I like my roots a little snug.", "cena": "secura", "lugar": "escritorio", "enfase": ["snug."], "etiqueta": "A little snug", "carimbo": "Too big!"},
+      {"texto": "So give me light, leave my stems alone, and let me take my time.", "cena": "feliz", "lugar": "janela", "enfase": ["time."], "etiqueta": "Light, stems, time", "carimbo": "Hello, babies!"},
+      {"texto": "Never sure what I need? There's an app that helps you.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
