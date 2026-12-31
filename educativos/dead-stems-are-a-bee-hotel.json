@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "dead-stems-are-a-bee-hotel",
+  "data": "2027-01-02",
+  "tema": "ambiente",
+  "titulo": "Dead stems, living bees",
+  "capa": {"texto": "Your dead stems are a BEE HOTEL", "destaque": "BEE"},
+  "padrao": "segredo",
+  "voz": "af_heart",
+  "fala": "narrador",
+  "planta": {"nome": "Coneflower", "forma": "flor", "cor": "rosa"},
+  "legenda": "Some of the smallest wild bees raise their young inside old plant stems. The brown stalks that look like a job for the bin can be a nursery, and the seed heads on top feed birds through the cold months.\n\nLeave them up for winter. In spring, cut them about knee high, some a little shorter, and let the stubs stand. New leaves will hide them, and small bees can move in.",
+  "beats": [
+    {"texto": "Your dead flower stems are a secret bee hotel!", "cena": "planta", "enfase": ["bee", "hotel!"], "choque": true, "som": {"som": "porta", "em": "hotel"}},
+    {"texto": "Some small wild bees never live in a hive. They raise their young inside old plant stems.", "cena": "mito", "mito": "All bees live in hives", "facto": "Some nest inside stems", "enfase": ["inside"]},
+    {"texto": "Many stems are hollow, or soft in the middle, and that makes a snug little tunnel.", "cena": "antes-depois", "antes": "Hollow stem", "depois": "Soft middle", "enfase": ["tunnel."], "secao": "Why it works"},
+    {"texto": "A mother bee goes in through the open end, packs a ball of pollen, and lays one egg on it.", "cena": "molecula", "rotulo": "Pollen and an egg", "enfase": ["pollen,"]},
+    {"texto": "Then she builds a wall and starts again, one little room after another.", "cena": "numero", "numero": "1 egg", "rotulo": "In every room", "enfase": ["room"]},
+    {"texto": "Many of those young bees spend the whole winter in there, so that dry stem may be full of life.", "cena": "frase", "frase": "A dry stem may be full of life", "enfase": ["life."]},
+    {"texto": "And the seed heads on top are winter food for finches.", "cena": "planta", "enfase": ["finches."]},
+    {"texto": "So here's what to do, season by season.", "cena": "frase", "frase": "What to do, season by season", "enfase": ["season"]},
+    {"texto": "In winter, leave your coneflowers and sunflowers standing, and let the birds eat first.", "cena": "exemplo", "local": "rua", "rotulo": "This winter", "enfase": ["standing,"], "secao": "In real life"},
+    {"texto": "In spring, cut the stems about knee high, and some a little shorter.", "cena": "exemplo", "local": "rua", "rotulo": "In spring", "enfase": ["knee"]},
+    {"texto": "Then let those stubs stand. New leaves soon hide them, and small bees can move in.", "cena": "exemplo", "local": "rua", "rotulo": "In summer", "enfase": ["stubs"]},
+    {"texto": "When autumn comes, don't cut the stubs down, because the next bees may be asleep inside.", "cena": "mito", "mito": "Cut it all to the ground", "facto": "Bees may be asleep inside", "enfase": ["asleep"]},
+    {"texto": "Leave the seeds, cut knee high, and let the stubs stand.", "cena": "lista", "itens": ["Leave the seeds", "Cut knee high", "Let the stubs stand"], "enfase": ["seeds,"], "secao": "Try this"},
+    {"texto": "Send this to someone who tidies the garden too early. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}

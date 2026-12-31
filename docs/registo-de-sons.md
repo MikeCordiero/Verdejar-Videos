@@ -6,3 +6,4 @@ O que o Miguel disser de um som fica na coluna «Veredito» (sem nada = ainda n�
 | Data | Vídeo | Som | Onde | Porquê | Veredito |
 |---|---|---|---|---|---|
 | 2027-01-01 | olive-oil-is-not-for-dry-skin | chuva | fala 8, em «shower» | o duche a cair sobre a pessoa: ouve-se o que se vê |  |
+| 2027-01-02 | dead-stems-are-a-bee-hotel | porta | fala 1, em «hotel» | a porta do caule-hotel abre-se nesse instante: a graça da imagem ouve-se |  |
