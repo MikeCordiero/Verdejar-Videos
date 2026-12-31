@@ -1,0 +1,40 @@
+{
+  "artigo": {"endereco": "why-do-monstera-leaves-have-holes", "titulo": "Why do Monstera leaves have holes?", "planta": "Monstera"},
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Why monsteras have holes",
+  "capa": {"texto": "Who made these HOLES?", "destaque": "HOLES"},
+  "natal": false,
+  "lugar": "cozinha",
+  "planta": {"forma": "folhagem", "vaso": "azul"},
+  "legenda": "Those holes aren't damage. A monstera makes them while each leaf is still rolled up, and what they're for is still a bit of a mystery. Want more of them? Watch the new leaves, and give your plant good light.",
+  "beats": [
+    {"texto": "Who's been punching holes in your monstera's leaves?!", "cena": "triste", "enfase": ["holes"], "choque": true},
+    {"texto": "It wasn't the cat, because your monstera makes those holes itself.", "cena": "calma", "enfase": ["itself."], "som": {"som": "gato", "em": "cat"}},
+    {"texto": "While a new leaf is still tiny and rolled up, small groups of cells die on purpose.", "cena": "feliz", "enfase": ["on purpose."]},
+    {"texto": "That leaves a gap, and the gap grows along with the leaf.", "cena": "feliz", "lugar": "janela", "enfase": ["grows"]},
+    {"texto": "But what are the holes actually for?! Nobody knows for sure.", "cena": "calma", "enfase": ["Nobody"]},
+    {"texto": "The best-known idea is light. On a forest floor, the sun lands in small patches that come and go.", "cena": "pouca-luz", "enfase": ["patches"]},
+    {"texto": "A leaf with holes can spread wider, so it may meet more of those patches.", "cena": "feliz", "enfase": ["wider,"]},
+    {"texto": "If yours has no holes yet, it may simply be too young.", "cena": "calma", "lugar": "quarto", "enfase": ["young."]},
+    {"texto": "And a leaf that opened whole will always stay whole.", "cena": "calendario", "lugar": "sala", "enfase": ["whole."]},
+    {"texto": "So watch the new leaves, and give it good light and something to climb.", "cena": "feliz", "lugar": "janela", "enfase": ["light", "climb."]},
+    {"texto": "Not sure when to water it? There's an app that helps.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Monstera holes: who did it?",
+    "capa": {"texto": "I did this to MYSELF", "destaque": "MYSELF"},
+    "beats": [
+      {"texto": "I'm full of holes, and I did it myself!", "cena": "triste", "enfase": ["myself!"], "choque": true},
+      {"texto": "I'm a monstera, so this isn't damage. It's just how I grow.", "cena": "calma", "enfase": ["grow."], "etiqueta": "Not damage"},
+      {"texto": "While my new leaf is still rolled up, I let a few tiny spots die.", "cena": "feliz", "enfase": ["rolled up,"], "etiqueta": "Still rolled up"},
+      {"texto": "Then I slowly open it, and ta-da, the holes are already there!", "cena": "feliz", "lugar": "janela", "enfase": ["ta-da,"], "etiqueta": "Born with holes", "carimbo": "Ta-da!", "som": {"som": "fanfarra", "em": "ta-da"}},
+      {"texto": "Why do I do it? Maybe to catch more sun in the forest, but nobody knows for sure.", "cena": "pouca-luz", "enfase": ["Maybe"], "etiqueta": "Still a mystery"},
+      {"texto": "My old whole leaves won't ever get holes, so please stop staring at them.", "cena": "calendario", "lugar": "sala", "enfase": ["staring"], "etiqueta": "Whole stays whole"},
+      {"texto": "Give me good light and a pole to climb, and watch my next leaf instead.", "cena": "feliz", "lugar": "janela", "enfase": ["next"], "etiqueta": "Watch the next leaf", "carimbo": "Here it comes!"},
+      {"texto": "Never sure when I'm thirsty? There's an app that tells you.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

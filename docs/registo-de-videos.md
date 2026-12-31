@@ -111,3 +111,4 @@
 | 2026-12-29 | houseplant-not-growing | sintoma (escritorio) | lista | 4 reasons your monstera stopped growing! |
 | 2026-12-30 | how-to-repot-and-divide-a-peace-lily | erros (janela) | mito | Your peace lily doesn't want a bigger pot! |
 | 2026-12-30 | how-to-increase-humidity-for-houseplants | erros (sala) | ranking | Your calathea's humidity hacks, ranked from useless to genius! |
+| 2026-12-31 | why-do-monstera-leaves-have-holes | erros (cozinha) | pergunta | Who's been punching holes in your monstera's leaves?! |
