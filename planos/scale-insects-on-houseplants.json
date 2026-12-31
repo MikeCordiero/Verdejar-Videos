@@ -1,0 +1,40 @@
+{
+  "artigo": {"endereco": "scale-insects-on-houseplants", "titulo": "Scale insects on houseplants: signs and how to remove them", "planta": "Fiddle-leaf fig"},
+  "modelo": "sintoma",
+  "padrao": "segredo",
+  "titulo": "Brown bumps on your fig?",
+  "capa": {"texto": "Those bumps are ALIVE", "destaque": "ALIVE"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "creme"},
+  "legenda": "Brown bumps on a stem or under a leaf may be scale insects. If they lift off with a fingernail, move the plant away from the others, take them off by hand, follow with insecticidal soap, and keep repeating.",
+  "beats": [
+    {"texto": "Those brown bumps on your fiddle-leaf fig are alive!", "cena": "triste", "enfase": ["alive!"], "choque": true},
+    {"texto": "They're scale insects, drinking the sap, and a few are easy to fix.", "cena": "calma", "enfase": ["scale", "insects,"]},
+    {"texto": "Push one with your fingernail. If it flakes off, it's scale. If it won't budge, it's just the plant.", "cena": "triste", "lugar": "janela", "enfase": ["fingernail."]},
+    {"texto": "First, move your fig away from the others, because the young ones travel.", "cena": "calma", "enfase": ["away"]},
+    {"texto": "Spray alone won't work, because the adults' shell works like an umbrella.", "cena": "triste", "lugar": "cozinha", "enfase": ["umbrella."]},
+    {"texto": "So lift them off with a cotton bud dipped in rubbing alcohol.", "cena": "feliz", "enfase": ["cotton", "bud"]},
+    {"texto": "Test one small corner first, and give it a day or two.", "cena": "calma", "lugar": "quarto", "enfase": ["corner"]},
+    {"texto": "Then insecticidal soap catches the tiny young ones.", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["soap"], "som": {"som": "borrifar", "em": "soap"}},
+    {"texto": "Repeat it weekly, at least three times, because the eggs don't all hatch together.", "cena": "calendario", "lugar": "sala", "enfase": ["Repeat"]},
+    {"texto": "Did it work?! Squash one. A live bug is wet, a dead one crumbles.", "cena": "feliz", "lugar": "cozinha", "enfase": ["crumbles."]},
+    {"texto": "Check under a leaf each time you water. There's an app that reminds you.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Fig with brown bumps?",
+    "capa": {"texto": "That's NOT bark on me", "destaque": "NOT"},
+    "beats": [
+      {"texto": "Something is drinking me, and you think it's bark!", "cena": "triste", "enfase": ["drinking"], "choque": true},
+      {"texto": "I'm a fiddle-leaf fig, and those brown bumps aren't part of me.", "cena": "calma", "enfase": ["aren't"], "etiqueta": "Not part of me"},
+      {"texto": "Push one with your fingernail. If it flakes off, I've got scale insects.", "cena": "triste", "lugar": "janela", "enfase": ["flakes"], "etiqueta": "Fingernail test", "carimbo": "Found one!"},
+      {"texto": "Look under my leaves too, because they love to hide along the middle.", "cena": "triste", "lugar": "quarto", "enfase": ["under"], "etiqueta": "Look underneath"},
+      {"texto": "Move me away from my friends, and lift the bugs off me by hand.", "cena": "calma", "lugar": "cozinha", "enfase": ["hand."], "etiqueta": "Off by hand"},
+      {"texto": "Then use insecticidal soap on me, and come back every week, because their eggs hatch late.", "cena": "feliz", "lugar": "casa-de-banho", "enfase": ["soap"], "etiqueta": "Soap, then repeat", "som": {"som": "bolhas", "em": "soap"}},
+      {"texto": "When my new leaves open clean and stay clean, we're winning.", "cena": "feliz", "lugar": "janela", "enfase": ["clean"], "etiqueta": "Clean new leaves", "carimbo": "Bug free!"},
+      {"texto": "Never sure when to check on me? There's an app that reminds you.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
