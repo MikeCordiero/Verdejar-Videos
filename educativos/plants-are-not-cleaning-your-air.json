@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "plants-are-not-cleaning-your-air",
+  "data": "2027-01-03",
+  "tema": "mitos",
+  "titulo": "Do plants clean your air?",
+  "capa": {"texto": "Your plants DON'T clean your air", "destaque": "DON'T"},
+  "padrao": "mito",
+  "voz": "af_heart",
+  "fala": "narrador",
+  "planta": {"nome": "Peace lily", "forma": "folhas"},
+  "legenda": "A houseplant does take in tiny amounts of what floats in the air. But in a real home, the air that slips in and out through gaps, doors and windows does that job far faster than any leaf can.\n\nFor fresher air, use the hood when you cook and open the windows when you paint or clean, as long as the air outside is good. And keep your plants for what they really give you: a calmer, greener room.",
+  "beats": [
+    {"texto": "Your plants are NOT cleaning your air!", "cena": "planta", "enfase": ["NOT"], "choque": true},
+    {"texto": "They do take in a little pollution, but far too little to notice in a real room.", "cena": "mito", "mito": "Plants purify your air", "facto": "Far too little to notice", "enfase": ["little"]},
+    {"texto": "Inside a small sealed box, a plant really can clear the air, and that's where the story began.", "cena": "molecula", "rotulo": "Sealed box", "enfase": ["sealed"], "secao": "What happens"},
+    {"texto": "But your home isn't a sealed box. Air slips in and out all day, through gaps, doors and windows.", "cena": "antes-depois", "antes": "Sealed box", "depois": "Your home", "enfase": ["slips"], "som": {"som": "vento", "em": "slips"}},
+    {"texto": "And that moving air carries pollution away much faster than leaves ever could.", "cena": "grafico", "barras": [{"rotulo": "Plants", "valor": 0.05}, {"rotulo": "Moving air", "valor": 1}], "eixo": "How fast it clears", "enfase": ["faster"]},
+    {"texto": "To keep up, you'd need at least ten plants on every square metre. Good luck finding your sofa!", "cena": "numero", "numero": "10+", "rotulo": "Plants per square metre", "enfase": ["ten"], "som": {"som": "mola", "em": "sofa"}},
+    {"texto": "So here's what really freshens the air at home.", "cena": "frase", "frase": "What really freshens your air", "enfase": ["really"]},
+    {"texto": "Cooking dinner? Turn on the hood, or open a window if you don't have one.", "cena": "exemplo", "local": "cozinha", "rotulo": "Cooking dinner", "enfase": ["hood,"], "secao": "In real life"},
+    {"texto": "Painting a wall, or using strong cleaners? Open the windows wide while you work.", "cena": "exemplo", "local": "sala", "rotulo": "Painting day", "enfase": ["wide"]},
+    {"texto": "And is the bedroom stuffy in the morning? Let some fresh air in, even in winter.", "cena": "exemplo", "local": "cama", "rotulo": "Stuffy morning", "enfase": ["fresh"]},
+    {"texto": "But keep your plants, because a bit of green can help you feel calmer.", "cena": "exemplo", "local": "sala", "rotulo": "Your green corner", "enfase": ["calmer."]},
+    {"texto": "Use the hood, open a window, and keep the plants for joy.", "cena": "lista", "itens": ["Use the hood", "Open a window", "Keep plants for joy"], "enfase": ["joy."], "secao": "Try this"},
+    {"texto": "Send this to your friend with forty plants. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
