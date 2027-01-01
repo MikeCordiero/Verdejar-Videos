@@ -114,3 +114,4 @@
 | 2026-12-31 | why-do-monstera-leaves-have-holes | erros (cozinha) | pergunta | Who's been punching holes in your monstera's leaves?! |
 | 2026-12-31 | scale-insects-on-houseplants | sintoma (sala) | segredo | Those brown bumps on your fiddle-leaf fig are alive! |
 | 2027-01-01 | how-to-water-a-peperomia | erros (escritorio) | erro | Your Sunday watering is drowning your peperomia! |
+| 2027-01-01 | grow-lights-for-houseplants | erros (quarto) | mito | Your pothos is starving under that bright lamp! |

@@ -1,0 +1,40 @@
+{
+  "artigo": {"endereco": "grow-lights-for-houseplants", "titulo": "Grow lights for houseplants: what do you need?", "planta": "Pothos"},
+  "modelo": "erros",
+  "padrao": "mito",
+  "titulo": "Is your lamp strong enough?",
+  "capa": {"texto": "Your lamp is NOT enough light", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "quarto",
+  "planta": {"forma": "folhagem", "vaso": "lilas"},
+  "legenda": "A lamp that looks bright in the evening gives a plant far less light than a window by day. A white, full-spectrum LED, hung close and switched off at night, makes a dark corner livable for a pothos.",
+  "beats": [
+    {"texto": "Your pothos is starving under that bright lamp!", "cena": "pouca-luz", "enfase": ["starving"], "choque": true},
+    {"texto": "Our eyes adjust to it, but a window by day gives far more light.", "cena": "calma", "enfase": ["far", "more"]},
+    {"texto": "Without enough, its stems grow long, with wide gaps and small, pale leaves.", "cena": "triste", "lugar": "sala", "enfase": ["gaps", "pale"]},
+    {"texto": "The free fix is moving it next to a window.", "cena": "feliz", "lugar": "janela", "enfase": ["window."]},
+    {"texto": "No window?! Then get a white, full-spectrum LED, which stays cool near the leaves.", "cena": "feliz", "lugar": "escritorio", "enfase": ["full-spectrum", "LED,"]},
+    {"texto": "The most common mistake is hanging it too far away, because light fades fast.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["too", "far"]},
+    {"texto": "Keep it one to two feet above the leaves, and raise it as they grow.", "cena": "feliz", "lugar": "sala", "enfase": ["feet"]},
+    {"texto": "Plug it into a timer, for twelve to fourteen hours a day.", "cena": "calma", "lugar": "cozinha", "enfase": ["timer,"], "som": {"som": "relogio", "em": "timer"}},
+    {"texto": "Then let it go dark at night, because plants need that too.", "cena": "calma", "enfase": ["dark"], "som": {"som": "interruptor", "em": "dark"}},
+    {"texto": "Bleached leaves mean it's too close, and stretching stems mean it's too far.", "cena": "triste", "lugar": "escritorio", "enfase": ["close,", "far."]},
+    {"texto": "More light also makes it thirstier. There's an app that tells you when to water.", "cena": "app", "lugar": "sala", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Grow light for your pothos?",
+    "capa": {"texto": "Your lamp is STARVING me", "destaque": "STARVING"},
+    "beats": [
+      {"texto": "That cute lamp of yours is starving me!", "cena": "pouca-luz", "enfase": ["starving"], "choque": true},
+      {"texto": "I'm a pothos, and I'm easy to please, but cozy light doesn't feed me.", "cena": "calma", "enfase": ["feed"], "etiqueta": "Cozy isn't enough"},
+      {"texto": "Look how long and skinny I'm getting, because I'm reaching for the light.", "cena": "triste", "lugar": "sala", "enfase": ["reaching"], "etiqueta": "Stretching for light"},
+      {"texto": "Get me a white, full-spectrum LED, and I'll keep my real colors too.", "cena": "feliz", "lugar": "escritorio", "enfase": ["full-spectrum", "LED,"], "etiqueta": "White, full spectrum"},
+      {"texto": "But not on the ceiling, because the light fades long before it reaches me.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["ceiling,"], "etiqueta": "Too far away", "carimbo": "So far!"},
+      {"texto": "Bring it one to two feet above my leaves, and now I'm a star!", "cena": "feliz", "lugar": "classico", "enfase": ["star!"], "etiqueta": "1–2 feet above me", "carimbo": "Spotlight!"},
+      {"texto": "Then switch it off at night, because I need my beauty sleep.", "cena": "calma", "enfase": ["beauty", "sleep."], "etiqueta": "Dark at night", "som": {"som": "mocho", "em": "beauty"}},
+      {"texto": "With more light I drink more, and there's an app that tells you when I'm thirsty.", "cena": "app", "lugar": "escritorio", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
