@@ -113,3 +113,4 @@
 | 2026-12-30 | how-to-increase-humidity-for-houseplants | erros (sala) | ranking | Your calathea's humidity hacks, ranked from useless to genius! |
 | 2026-12-31 | why-do-monstera-leaves-have-holes | erros (cozinha) | pergunta | Who's been punching holes in your monstera's leaves?! |
 | 2026-12-31 | scale-insects-on-houseplants | sintoma (sala) | segredo | Those brown bumps on your fiddle-leaf fig are alive! |
+| 2027-01-01 | how-to-water-a-peperomia | erros (escritorio) | erro | Your Sunday watering is drowning your peperomia! |

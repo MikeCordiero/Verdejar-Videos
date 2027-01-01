@@ -1,0 +1,39 @@
+{
+  "artigo": {"endereco": "how-to-water-a-peperomia", "titulo": "How to water a peperomia", "planta": "Peperomia"},
+  "modelo": "erros",
+  "padrao": "erro",
+  "titulo": "Drowning your peperomia?",
+  "capa": {"texto": "Your peperomia is NOT thirsty", "destaque": "NOT"},
+  "natal": false,
+  "lugar": "escritorio",
+  "planta": {"forma": "folhagem", "vaso": "rosa"},
+  "legenda": "A peperomia stores water in its thick leaves and stems, so it forgives a missed watering far more easily than an extra one. Feel the soil first, and water only when it has partly dried out.",
+  "beats": [
+    {"texto": "Your Sunday watering is drowning your peperomia!", "cena": "afogar", "enfase": ["drowning"], "choque": true},
+    {"texto": "It's an easy habit to fix, because this plant carries its own water.", "cena": "calma", "enfase": ["own", "water."]},
+    {"texto": "Its thick leaves and stems store it, so a missed watering is no big deal.", "cena": "feliz", "lugar": "janela", "enfase": ["store"]},
+    {"texto": "What it can't handle is soil that stays wet, because the roots start to rot.", "cena": "afogar", "lugar": "cozinha", "enfase": ["rot."]},
+    {"texto": "So forget the calendar, and push a finger an inch into the soil.", "cena": "dedo", "enfase": ["finger"]},
+    {"texto": "If it's damp, wait. If it's dry, water.", "cena": "dedo", "lugar": "quarto", "enfase": ["damp,", "dry,"]},
+    {"texto": "Then water until it drains, and empty the saucer a few minutes later.", "cena": "regar", "lugar": "cozinha", "enfase": ["empty"]},
+    {"texto": "Bright light dries the soil faster, and a dark corner keeps it wet longer.", "cena": "pouca-luz", "lugar": "sala", "enfase": ["faster,", "longer."]},
+    {"texto": "And careful, because a limp plant can be thirsty or drowning.", "cena": "triste", "lugar": "quarto", "enfase": ["limp"]},
+    {"texto": "If the soil is wet, slide it out of the pot and check the roots.", "cena": "afogar", "lugar": "varanda", "enfase": ["roots."]},
+    {"texto": "Every home dries at its own speed. There's an app that tells you when.", "cena": "app", "lugar": "escritorio", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Overwatered peperomia?",
+    "capa": {"texto": "I'm FULL. Stop pouring!", "destaque": "FULL"},
+    "beats": [
+      {"texto": "One more watering and I'm a goner!", "cena": "afogar", "enfase": ["goner!"], "choque": true},
+      {"texto": "I'm a peperomia, and I'm not thirsty, I'm just full.", "cena": "calma", "enfase": ["full."], "etiqueta": "Not thirsty"},
+      {"texto": "My chubby leaves are my water bottles, and I sip from them slowly.", "cena": "feliz", "lugar": "janela", "enfase": ["water", "bottles,"], "etiqueta": "Water in my leaves", "som": {"som": "beber", "em": "sip"}},
+      {"texto": "When my soil never dries, my roots rot, and my leaves turn yellow.", "cena": "afogar", "lugar": "cozinha", "enfase": ["rot,"], "etiqueta": "Soil always wet", "carimbo": "Root rot!"},
+      {"texto": "So stick a finger in my soil, and if it's damp, just walk away.", "cena": "dedo", "lugar": "quarto", "enfase": ["damp,"], "etiqueta": "Damp? Wait"},
+      {"texto": "If it's dry, give me a good long drink, and don't leave me sitting in the saucer.", "cena": "regar", "lugar": "varanda", "enfase": ["saucer."], "etiqueta": "Empty the saucer", "carimbo": "Much better!"},
+      {"texto": "I need less in winter, and there's an app that tells you when I'm ready.", "cena": "app", "lugar": "escritorio", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
