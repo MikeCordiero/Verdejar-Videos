@@ -1,0 +1,29 @@
+{
+  "tipo": "educativo",
+  "endereco": "carrots-do-not-give-night-vision",
+  "data": "2027-01-10",
+  "tema": "mitos",
+  "titulo": "Carrots and night vision",
+  "capa": {"texto": "Carrots WON'T give night vision", "destaque": "WON'T"},
+  "padrao": "mito",
+  "voz": "af_heart",
+  "fala": "planta",
+  "planta": {"nome": "Carrot", "forma": "erva"},
+  "legenda": "Carrots can't give you night vision. The idea took off during the war, when carrots got the credit for what radar was doing. What's true is that their orange colour becomes vitamin A, which your eyes need in dim light. Once you have enough, more won't sharpen your sight.\n\nCook them until soft, or eat them raw with something a little fatty, like hummus. And if you find it hard to see at night, don't wait for the carrots to work: get your eyes checked.",
+  "beats": [
+    {"texto": "I can't help you see in the dark!", "cena": "planta", "enfase": ["can't"], "choque": true, "som": {"som": "mocho", "em": "dark"}},
+    {"texto": "I'm a carrot, and that story is mostly wartime spin. But I do help your eyes.", "cena": "mito", "mito": "Carrots give you night vision", "facto": "They only top up vitamin A", "enfase": ["wartime"]},
+    {"texto": "British pilots got very good at finding planes at night, and people were told that carrots did it.", "cena": "frase", "frase": "People were told carrots did it", "enfase": ["told"], "secao": "Where it began"},
+    {"texto": "The real secret was radar. I just made a better story.", "cena": "antes-depois", "antes": "The story: carrots", "depois": "The secret: radar", "enfase": ["radar."]},
+    {"texto": "Here's the true part. My orange colour is beta-carotene, and your body turns some of it into vitamin A.", "cena": "molecula", "rotulo": "Beta-carotene", "enfase": ["beta-carotene,"], "secao": "Why it works"},
+    {"texto": "Your eyes use vitamin A to make the pigment that catches dim light.", "cena": "molecula", "rotulo": "Vitamin A", "enfase": ["dim", "light."]},
+    {"texto": "Get too little, and nights turn dark and hard to read. But once you have enough, extra carrots change nothing.", "cena": "antes-depois", "antes": "Too little", "depois": "Enough", "enfase": ["enough,"]},
+    {"texto": "Making soup? Cook me until I'm soft, because heat lets more of the orange out.", "cena": "exemplo", "local": "cozinha", "rotulo": "Soup night", "enfase": ["soft."], "secao": "In real life"},
+    {"texto": "Eating me raw? Dip me in hummus, because beta-carotene needs a little fat to get in.", "cena": "exemplo", "local": "sala", "rotulo": "Snack time", "enfase": ["fat"]},
+    {"texto": "Tired of me? Sweet potato, pumpkin and spinach bring it too.", "cena": "exemplo", "local": "rua", "rotulo": "At the market", "enfase": ["spinach"]},
+    {"texto": "If your palms turn a little orange, you've had a lot of me. It's harmless, and it slowly fades.", "cena": "exemplo", "local": "cozinha", "rotulo": "Too many carrots", "enfase": ["harmless,"]},
+    {"texto": "But if you struggle to see at night, get your eyes checked. Don't just eat more of me.", "cena": "exemplo", "local": "secretaria", "rotulo": "At the optician", "enfase": ["checked."]},
+    {"texto": "Cook me soft, add a little fat, and let a professional check your eyes.", "cena": "lista", "itens": ["Cook me soft", "Add a little fat", "Get your eyes checked"], "enfase": ["soft,"], "secao": "Try this"},
+    {"texto": "Send this to someone who still believes it. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
