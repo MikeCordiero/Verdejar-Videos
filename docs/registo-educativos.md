@@ -28,3 +28,4 @@ do hook do dia anterior. Ver `docs/agente-educativo.md`.
 | 2027-01-01 | olive-oil-is-not-for-dry-skin | pele | proibido | 210 | planta | Never rub olive oil into your dry, flaky skin! |
 | 2027-01-02 | dead-stems-are-a-bee-hotel | ambiente | segredo | 198 | narrador | Your dead flower stems are a secret bee hotel! |
 | 2027-01-03 | plants-are-not-cleaning-your-air | mitos | mito | 184 | narrador | Your plants are NOT cleaning your air! |
+| 2027-01-04 | fern-pattern-calms-your-mind | mente | corpo | 201 | planta | Stare at my leaves, and your brain unwinds! |

@@ -1,0 +1,28 @@
+{
+  "tipo": "educativo",
+  "endereco": "fern-pattern-calms-your-mind",
+  "data": "2027-01-04",
+  "tema": "mente",
+  "titulo": "Ferns and your busy mind",
+  "capa": {"texto": "This leaf can calm your BRAIN", "destaque": "BRAIN"},
+  "padrao": "corpo",
+  "voz": "af_heart",
+  "fala": "planta",
+  "planta": {"nome": "Fern", "forma": "folhas"},
+  "legenda": "Fern leaves repeat one shape at smaller and smaller sizes. Patterns like that are easy on the eyes, and looking at them can help you feel calm and still awake.\n\nPut a fern where your eyes land when you look up from your screen, and trace one frond slowly when your head is full. No fern at home? The bare branches outside your window follow the same kind of pattern.",
+  "beats": [
+    {"texto": "Stare at my leaves, and your brain unwinds!", "cena": "planta", "enfase": ["unwinds!"], "choque": true},
+    {"texto": "I'm a fern, and my secret is one small shape, repeated over and over.", "cena": "frase", "frase": "One small shape, over and over", "enfase": ["repeated"]},
+    {"texto": "Look closer at my lacy cousins, and every little leaf is a copy of the whole frond.", "cena": "molecula", "rotulo": "Same shape", "enfase": ["copy"], "secao": "Why it works"},
+    {"texto": "That's called a fractal, and nature is full of them, from trees to clouds to snowflakes.", "cena": "prato", "itens": ["Trees", "Clouds", "Snowflakes"], "enfase": ["fractal,"]},
+    {"texto": "Your eyes meet these patterns all your life, so your brain seems to read me with very little effort.", "cena": "corpo", "orgao": "cerebro", "enfase": ["effort."]},
+    {"texto": "And that easy kind of looking can help you feel calm, but still awake.", "cena": "antes-depois", "antes": "Busy mind", "depois": "Calm, still awake", "enfase": ["calm,"]},
+    {"texto": "More isn't better, though. A very busy pattern pleases fewer people, while my simple fronds are easy on your eyes.", "cena": "mito", "mito": "More detail is more calming", "facto": "Simple patterns are easier", "enfase": ["simple"]},
+    {"texto": "So put me right where your eyes land when you look up from your screen.", "cena": "exemplo", "local": "secretaria", "rotulo": "At your desk", "enfase": ["up"], "secao": "In real life"},
+    {"texto": "Before bed, leave your phone alone, and trace one of my fronds with your eyes, nice and slowly.", "cena": "exemplo", "local": "cama", "rotulo": "Before bed", "som": {"som": "mocho", "em": "bed"}, "enfase": ["trace"]},
+    {"texto": "No fern at home? Look at the bare branches outside your window, because they're fractals too.", "cena": "exemplo", "local": "janela", "rotulo": "On a winter day", "enfase": ["branches"]},
+    {"texto": "To keep me lush, give me bright light without direct sun, and water when my soil feels dry on top.", "cena": "exemplo", "local": "janela", "rotulo": "On your windowsill", "enfase": ["lush,"]},
+    {"texto": "Keep me close, look up often, and trace one frond slowly.", "cena": "lista", "itens": ["Keep me close", "Look up often", "Trace one frond"], "enfase": ["slowly."], "secao": "Try this"},
+    {"texto": "Send this to a friend with a busy mind. And follow for more!", "cena": "fim", "enfase": ["Send", "follow"]}
+  ]
+}
