@@ -1,0 +1,41 @@
+{
+  "artigo": {"endereco": "does-talking-to-plants-help-them-grow", "titulo": "Does talking to plants help them grow?", "planta": "Peace lily"},
+  "modelo": "erros",
+  "padrao": "pergunta",
+  "titulo": "Does talking to plants work?",
+  "capa": {"texto": "Is your plant even listening?", "destaque": "listening?"},
+  "natal": false,
+  "lugar": "sala",
+  "planta": {"forma": "folhagem", "vaso": "lilas"},
+  "legenda": "Talking to your plants won't hurt them, but nobody has shown it makes them grow. What may help is the closer look you take while you're there.",
+  "beats": [
+    {"texto": "Talking to your peace lily? Does it even help?!", "cena": "feliz", "enfase": ["help?!"], "choque": true},
+    {"texto": "You can keep chatting, because there's no sign that it does any harm.", "cena": "calma", "enfase": ["chatting,"]},
+    {"texto": "Plants have no ears, but they can sense vibrations, and sound is a vibration.", "cena": "feliz", "enfase": ["vibrations,"]},
+    {"texto": "One small plant felt a caterpillar munching, and it built up its defences.", "cena": "feliz", "lugar": "varanda", "enfase": ["munching,"]},
+    {"texto": "And when evening primroses heard a bee, their nectar turned sweeter within minutes.", "cena": "feliz", "lugar": "varanda", "enfase": ["sweeter"], "som": {"som": "abelha", "em": "bee"}},
+    {"texto": "But your voice isn't a bee, and nobody has shown it makes plants grow.", "cena": "calma", "enfase": ["nobody"]},
+    {"texto": "Your breath won't do it either, unless you talk for several hours a day.", "cena": "calendario", "lugar": "escritorio", "enfase": ["hours"]},
+    {"texto": "Talkers may have better plants simply because they look at them more.", "cena": "feliz", "lugar": "janela", "enfase": ["look"]},
+    {"texto": "Next time you chat, turn a leaf over and check for pests.", "cena": "feliz", "lugar": "cozinha", "enfase": ["leaf"]},
+    {"texto": "Then feel the soil, because that's the clearest answer it can give.", "cena": "dedo", "lugar": "cozinha", "enfase": ["soil"]},
+    {"texto": "Not sure when to water? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "titulo": "Talking to plants: does it work?",
+    "capa": {"texto": "You talk, but you never LOOK", "destaque": "LOOK"},
+    "lugar": "quarto",
+    "beats": [
+      {"texto": "You keep talking, but you never look at me!", "cena": "triste", "enfase": ["never"], "choque": true},
+      {"texto": "I like the company, but nobody has shown that your voice makes me grow.", "cena": "calma", "enfase": ["grow."], "etiqueta": "Not proven"},
+      {"texto": "I have no ears, although we plants can sense vibrations.", "cena": "feliz", "enfase": ["vibrations."], "etiqueta": "No ears", "carimbo": "Fact!"},
+      {"texto": "And to feed me with your breath, you'd have to talk for several hours a day.", "cena": "calendario", "enfase": ["hours"], "etiqueta": "Hours of talking", "carimbo": "Overblown!"},
+      {"texto": "What may really help me is that you stop by, and notice when something is wrong.", "cena": "feliz", "lugar": "janela", "enfase": ["notice"], "etiqueta": "Look closely"},
+      {"texto": "If I droop, I could be thirsty, or I could have had too much water.", "cena": "triste", "lugar": "janela", "enfase": ["droop,"], "etiqueta": "Thirsty or soaked?"},
+      {"texto": "So feel my soil first, because that's how I give you a clear answer.", "cena": "dedo", "lugar": "janela", "enfase": ["soil"], "etiqueta": "Check the soil", "carimbo": "Good listener!"},
+      {"texto": "Not sure what I'm telling you? There's an app that helps you understand me.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}
