@@ -1,0 +1,41 @@
+{
+  "artigo": {"endereco": "wildflowers-blooming-in-january", "titulo": "Wildflowers in January: why do they bloom in winter?", "planta": "Pansy"},
+  "modelo": "lista",
+  "padrao": "lista",
+  "titulo": "3 flowers blooming in January",
+  "capa": {"texto": "Flowers in January? Look down!", "destaque": "January?"},
+  "natal": false,
+  "lugar": "varanda",
+  "planta": {"forma": "flor", "corFlor": "roxo", "vaso": "terracota"},
+  "pronuncia": {"Groundsel": "GROUND-sul"},
+  "legenda": "Daisies, dandelions and groundsel were the wildflowers seen most in last year's New Year count in Britain and Ireland. Is your winter pansy all leaves right now? It's probably just waiting for a mild spell.",
+  "beats": [
+    {"texto": "You're walking past 3 flowers blooming in January!", "cena": "item", "item": {"nome": "Daisy", "forma": "flor", "corFlor": "branco", "vaso": "azul"}, "enfase": ["3", "January!"], "choque": true},
+    {"texto": "Every New Year, Britain and Ireland count them, and last year they found 663 species.", "cena": "feliz", "enfase": ["663"], "som": {"som": "lapis", "em": "count"}},
+    {"texto": "The one they saw most was the daisy, which can flower all year when winters are mild.", "cena": "item", "item": {"nome": "Daisy", "forma": "flor", "corFlor": "branco", "vaso": "azul"}, "enfase": ["daisy,"]},
+    {"texto": "Next came the dandelion, the bright yellow one you probably step over.", "cena": "item", "item": {"nome": "Dandelion", "forma": "flor", "corFlor": "amarelo", "vaso": "verde"}, "enfase": ["dandelion,"]},
+    {"texto": "Send this to your favorite walking buddy! And the third?", "cena": "item", "item": {"nome": "Dandelion", "forma": "flor", "corFlor": "amarelo", "vaso": "verde"}, "enfase": ["Send", "third?"]},
+    {"texto": "It's groundsel, a tiny yellow flower that most of us never notice.", "cena": "item", "item": {"nome": "Groundsel", "forma": "flor", "corFlor": "amarelo", "vaso": "lilas"}, "enfase": ["groundsel,"]},
+    {"texto": "Many aren't early at all, they're autumn plants that simply never stopped.", "cena": "calma", "enfase": ["autumn"]},
+    {"texto": "And the milder the end of autumn, the more flowers there tend to be.", "cena": "feliz", "enfase": ["milder"]},
+    {"texto": "Your balcony pansy is similar: it pauses in frost and blooms again when it's mild.", "cena": "frio", "enfase": ["pauses", "blooms"]},
+    {"texto": "Feel the soil first, because cold, soggy soil is worse than a little thirst.", "cena": "dedo", "enfase": ["soil"]},
+    {"texto": "Not sure when to water? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+    {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+  ],
+  "cartoon": {
+    "modelo": "erros",
+    "titulo": "Drowning your winter pansy?",
+    "capa": {"texto": "You're drowning me in January", "destaque": "drowning"},
+    "beats": [
+      {"texto": "I'm freezing, and you keep drowning me!", "cena": "afogar", "enfase": ["drowning"], "choque": true},
+      {"texto": "I'm a winter pansy, and when it freezes I may simply stop and wait.", "cena": "frio", "enfase": ["wait."], "etiqueta": "Just waiting"},
+      {"texto": "Give me a mild spell, and I can bloom again, even in January.", "cena": "feliz", "enfase": ["bloom"], "etiqueta": "Mild days, new flowers", "carimbo": "I'm back!"},
+      {"texto": "I'd rather be a little thirsty than sit in cold, soggy soil, so feel it first.", "cena": "dedo", "enfase": ["feel"], "etiqueta": "Check the soil"},
+      {"texto": "Take my saucer away too, so I don't stand in water all winter.", "cena": "regar", "enfase": ["saucer"], "etiqueta": "No saucer in winter", "carimbo": "Dry feet!"},
+      {"texto": "Then pick off my faded flowers, and I'll keep making new ones for you.", "cena": "feliz", "enfase": ["faded"], "etiqueta": "Pick faded flowers"},
+      {"texto": "Not sure when I'm thirsty? There's an app that tells you.", "cena": "app", "enfase": ["app"]},
+      {"texto": "Comment APP and I'll send you the link!", "cena": "link"}
+    ]
+  }
+}

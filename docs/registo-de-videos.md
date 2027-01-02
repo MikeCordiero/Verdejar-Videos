@@ -116,3 +116,4 @@
 | 2027-01-01 | how-to-water-a-peperomia | erros (escritorio) | erro | Your Sunday watering is drowning your peperomia! |
 | 2027-01-01 | grow-lights-for-houseplants | erros (quarto) | mito | Your pothos is starving under that bright lamp! |
 | 2027-01-02 | does-talking-to-plants-help-them-grow | erros (sala) | pergunta | Talking to your peace lily? Does it even help?! |
+| 2027-01-02 | wildflowers-blooming-in-january | lista (varanda) | lista | You're walking past 3 flowers blooming in January! |
